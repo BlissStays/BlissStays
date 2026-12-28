@@ -75,6 +75,8 @@
   /* ── Date picker ── */
   function dates() {
     window.flatpickr('#q-dates', {
+      prevArrow: '<svg class="icon" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg>',
+      nextArrow: '<svg class="icon" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg>',
       mode: 'range', dateFormat: 'd M Y', ariaDateFormat: 'F j, Y', minDate: 'today',
       showMonths: window.innerWidth < 700 ? 1 : 2, disableMobile: true,
       onClose(picked, text, self) {

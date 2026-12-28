@@ -142,11 +142,6 @@
         width: 44px; height: 44px;
         border: none; background: transparent; cursor: pointer;
       }
-      .mnav-btn span {
-        display: block; width: 22px; height: 2px;
-        background: var(--stone); margin: 4px 0;
-        border-radius: 2px; transition: transform .2s, opacity .2s;
-      }
     }
 
     /* Mobile sheet */
@@ -543,6 +538,7 @@
       details.faq-item summary { font-size: 1rem; padding: 14px 16px; }
     }
   </style>
+  <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
@@ -559,7 +555,7 @@
     <nav class="main-nav" aria-label="Primary">
       <ul>
         <li class="has-dropdown">
-          <a href="#">Locations <span>▾</span></a>
+          <a href="#">Locations<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/maida-vale">Maida Vale</a>
             <a href="/paddington">Paddington</a>
@@ -569,7 +565,7 @@
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="#">Menu <span>▾</span></a>
+          <a href="#">Menu<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/faq">FAQs</a>
             <a href="/terms">Terms &amp; Conditions</a>
@@ -579,9 +575,7 @@
       </ul>
     </nav>
     <a class="btn-book" href="/book">Book now</a>
-    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false"><svg class="icon icon-24 when-closed" aria-hidden="true"><use href="icons/material/sprite.svg#menu"></use></svg><svg class="icon icon-24 when-open" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
   </div>
 </header>
 
@@ -591,7 +585,7 @@
   <div class="mnav-panel" role="dialog" aria-modal="true">
     <div class="mnav-head">
       Bliss Living
-      <button id="mnavClose" class="mnav-close" aria-label="Close">&#x2715;</button>
+      <button id="mnavClose" class="mnav-close" aria-label="Close"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     </div>
     <div class="mnav-body">
       <div class="mnav-group">
@@ -632,9 +626,7 @@
     <div class="contact-channels">
       <a class="channel-card" href="tel:+447365208676" aria-label="Call Bliss Living">
         <div class="ch-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.1-.23 11.7 11.7 0 0 0 3.7.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 8a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1 11.7 11.7 0 0 0 .6 3.7 1 1 0 0 1-.23 1.1Z"/>
-          </svg>
+          <svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#call"></use></svg>
         </div>
         <div class="ch-body">
           <div class="ch-title">Phone</div>
@@ -645,9 +637,7 @@
 
       <a class="channel-card" href="mailto:operations@blissstays.co.uk" aria-label="Email Bliss Living">
         <div class="ch-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20 4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 4.2-8 5.3L4 8.2V18h16ZM4 6l8 5.3L20 6Z"/>
-          </svg>
+          <svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#mail"></use></svg>
         </div>
         <div class="ch-body">
           <div class="ch-title">Email</div>
@@ -664,7 +654,7 @@
         </div>
         <div class="ch-body">
           <div class="ch-title">WhatsApp</div>
-          <div class="ch-main">+44 73 6520 8676</div>
+          <div class="ch-main">+44 73 6520 8676<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></div>
           <div class="ch-sub">Instant, for urgent queries</div>
         </div>
       </a>
@@ -708,7 +698,7 @@
                 <option>Group booking</option>
                 <option>Other</option>
               </select>
-              <span class="sel-caret">▾</span>
+              <span class="sel-caret"><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
             </div>
           </div>
         </div>
@@ -739,9 +729,9 @@
           <div class="field">
             <label>Check-in &amp; Check-out</label>
             <div class="dates-wrap">
-              <input type="text" id="check_in" name="check_in" placeholder="Check-in" autocomplete="off" readonly>
-              <span class="dates-arrow">→</span>
-              <input type="text" id="check_out" name="check_out" placeholder="Check-out" autocomplete="off" readonly>
+              <span class="field-icon"><input type="text" id="check_in" name="check_in" placeholder="Check-in" autocomplete="off" readonly><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg></span>
+              <span class="dates-arrow"><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#arrow_forward"></use></svg></span>
+              <span class="field-icon"><input type="text" id="check_out" name="check_out" placeholder="Check-out" autocomplete="off" readonly><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg></span>
             </div>
           </div>
         </div>
@@ -766,10 +756,9 @@
           <button class="btn btn-primary" type="submit">Send Enquiry</button>
           <a class="btn btn-outline" id="waBtn" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.74 11.74 0 0 0 3.48 20.52L2 22l1.62-.47 2.87-.82a11.72 11.72 0 0 0 5.51 1.4A11.5 11.5 0 0 0 22 11.6c0-3.07-1.2-5.95-3.48-8.12zm-8.52 17a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.04.88.87-2.95-.23-.38A9.8 9.8 0 1 1 21.8 11.6c0 5.39-4.42 8.8-9.8 8.8zm5.58-6.52c-.3-.15-1.77-.89-2.05-.99-.28-.1-.48-.15-.68.15s-.8 1.1-1 1.3c-.18.2-.36.2-.66.1-.3-.1-1.26-.46-2.4-1.46-.88-.78-1.48-1.72-1.66-2.02-.18-.3 0-.46.13-.63.13-.16.3-.4.45-.6.15-.2.2-.35.3-.57.1-.22.05-.41 0-.57-.05-.15-.56-1.35-.76-1.86-.2-.5-.41-.44-.57-.45l-.49-.01c-.16 0-.43.06-.65.3-.22.24-.85.83-.85 2.03 0 1.2.88 2.48 1.01 2.66.13.18 1.72 2.63 4.18 3.69.58.26 1.03.43 1.38.53.58.19 1.09.17 1.51.1.46-.07 1.75-.71 2-1.4.25-.69.25-1.28.17-1.4-.08-.12-.27-.2-.57-.35z"/></svg>
-            WhatsApp
-          </a>
+            WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></a>
           <a class="btn btn-outline" href="tel:+447365208676">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.1-.23 11.7 11.7 0 0 0 3.7.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 8a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1 11.7 11.7 0 0 0 .6 3.7 1 1 0 0 1-.23 1.1Z"/></svg>
+            <svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#call"></use></svg>
             Call Us
           </a>
         </div>
@@ -794,14 +783,14 @@
     <svg viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/></svg>
   </a>
   <div id="wa-card" role="dialog" aria-label="WhatsApp quick chat">
-    <button id="wa-close" aria-label="Dismiss">&#215;</button>
+    <button id="wa-close" aria-label="Dismiss"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     <div class="wa-row">
       <div class="wa-icon-wrap">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 13.6c-.2-.1-1.1-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.6.7c-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.3.2-.4s0-.3-.1-.5-.5-1.2-.7-1.7c-.2-.4-.4-.3-.6-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.7-.8 1.8s.8 2.1.9 2.2c.1.1 1.5 2.3 3.7 3.3.5.2.9.4 1.2.5.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.3 2 11.6c0 2 .6 3.9 1.6 5.4L2 22l5.1-1.3c1.5.8 3.2 1.2 4.9 1.2 5.5 0 10-4.3 10-9.6S17.5 2 12 2z"/></svg>
       </div>
       <div>
-        <div class="wa-title">Have a question? &#x1F44B;</div>
-        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on WhatsApp</a>
+        <div class="wa-title">Have a question?<svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#waving_hand"></use></svg></div>
+        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>
       </div>
     </div>
   </div>
@@ -894,6 +883,8 @@
 
   // ─── Flatpickr date pickers
   const fpConfig = {
+    prevArrow: '<svg class="icon" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg>',
+    nextArrow: '<svg class="icon" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg>',
     dateFormat: 'd M Y',
     minDate: 'today',
     disableMobile: false,
@@ -930,9 +921,9 @@
           <span class="rank">${i + 1}.</span>
           <span class="name">${name}</span>
           <span class="loc-actions">
-            <button type="button" class="loc-btn up" aria-label="Move up">↑</button>
-            <button type="button" class="loc-btn down" aria-label="Move down">↓</button>
-            <button type="button" class="loc-btn rm" aria-label="Remove">✕</button>
+            <button type="button" class="loc-btn up" aria-label="Move up"><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_up"></use></svg></button>
+            <button type="button" class="loc-btn down" aria-label="Move down"><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></button>
+            <button type="button" class="loc-btn rm" aria-label="Remove"><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
           </span>`;
         li.querySelector('.up').onclick  = () => { if (i > 0) { swap(i, i - 1); } };
         li.querySelector('.down').onclick = () => { if (i < selected.length - 1) { swap(i, i + 1); } };

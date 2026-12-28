@@ -9,13 +9,14 @@
   <link rel="preload" href="fonts/coconat/Coconat-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <link rel="stylesheet" href="css/apartment.css?v=3">
+  <link rel="stylesheet" href="css/apartment.css?v=4">
+  <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
   <script src="js/whatsapp.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr" id="flatpickr-js" async></script>
-  <script src="js/apartment.js?v=2" defer></script>
+  <script src="js/apartment.js?v=3" defer></script>
 </head>
 
 <body>
@@ -28,7 +29,7 @@
     <nav class="main-nav">
       <ul>
         <li class="has-dropdown">
-          <a href="#">Locations <span>▾</span></a>
+          <a href="#">Locations<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/maida-vale">Maida Vale</a>
             <a href="/paddington">Paddington</a>
@@ -38,7 +39,7 @@
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="#">Menu <span>▾</span></a>
+          <a href="#">Menu<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/faq">FAQs</a>
             <a href="/terms">Terms &amp; Conditions</a>
@@ -48,9 +49,7 @@
       </ul>
     </nav>
     <a class="btn-book" href="/book">Book now</a>
-    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false"><svg class="icon icon-24 when-closed" aria-hidden="true"><use href="icons/material/sprite.svg#menu"></use></svg><svg class="icon icon-24 when-open" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
   </div>
 </header>
 
@@ -60,7 +59,7 @@
   <div class="mnav-panel" role="dialog" aria-modal="true">
     <div class="mnav-head">
       Bliss Living
-      <button id="mnavClose" class="mnav-close" aria-label="Close">✕</button>
+      <button id="mnavClose" class="mnav-close" aria-label="Close"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     </div>
     <div class="mnav-body">
       <div class="mnav-group">
@@ -103,7 +102,7 @@
           <a class="g-item" href="img/property2/flatk/web-9-1800.webp"><img src="img/property2/flatk/web-9-840.webp" srcset="img/property2/flatk/web-9-480.webp 480w, img/property2/flatk/web-9-840.webp 840w, img/property2/flatk/web-9-1200.webp 1200w, img/property2/flatk/web-9-1800.webp 1800w" sizes="(max-width: 768px) 82vw, 360px" loading="lazy" alt="Bathroom"></a>
           <a class="g-item" href="img/property2/flatk/web-10-1800.webp"><img src="img/property2/flatk/web-10-840.webp" srcset="img/property2/flatk/web-10-480.webp 480w, img/property2/flatk/web-10-840.webp 840w, img/property2/flatk/web-10-1200.webp 1200w, img/property2/flatk/web-10-1800.webp 1800w" sizes="(max-width: 768px) 82vw, 360px" loading="lazy" alt="Details"></a>
       </div>
-      <button class="view-all" type="button" id="bd-view">View all photos</button>
+      <button class="view-all" type="button" id="bd-view"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#photo_library"></use></svg>View all photos</button>
       <!-- Every photo in the viewer, in order -->
       <div id="bd-photos" hidden>
           <a href="img/property2/flatk/web-1-1800.webp">Living room</a>
@@ -123,10 +122,10 @@
       <div>
         <section class="apt-section" aria-label="Key facts">
           <div class="bd-facts">
-            <div class="fact"><img src="img/site/bed.webp" alt=""><span><strong>2</strong> Bedrooms</span></div>
-            <div class="fact"><img src="img/site/bath.webp" alt=""><span><strong>1</strong> Bathrooms</span></div>
-            <div class="fact"><img src="img/site/sofa.webp" alt=""><span><strong>5</strong> Beds</span></div>
-            <div class="fact"><img src="img/site/peep.webp" alt=""><span>Sleeps <strong>7</strong></span></div>
+            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><span><strong>2</strong> Bedrooms</span></div>
+            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><span><strong>1</strong> Bathrooms</span></div>
+            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#king_bed"></use></svg><span><strong>5</strong> Beds</span></div>
+            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg><span>Sleeps <strong>7</strong></span></div>
           </div>
         </section>
 
@@ -154,83 +153,83 @@
               <div class="amen-group">
                 <h4>Bathroom</h4>
                 <ul class="amen-list">
-                  <li><img loading="lazy" src="prop icon/2.png" alt=""><span>Bath</span></li>
-                  <li><img loading="lazy" src="prop icon/3.png" alt=""><span>Hair Dryer</span></li>
-                  <li><img loading="lazy" src="prop icon/5.png" alt=""><span>Shampoo</span></li>
-                  <li><img loading="lazy" src="prop icon/6.png" alt=""><span>Body Soap</span></li>
-                  <li><img loading="lazy" src="prop icon/8.png" alt=""><span>Shower Gel</span></li>
-                  <li><img loading="lazy" src="prop icon/7.png" alt=""><span>Hot Water</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><span>Bath</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#self_care"></use></svg><span>Hair Dryer</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#sanitizer"></use></svg><span>Shampoo</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#soap"></use></svg><span>Body Soap</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#shower"></use></svg><span>Shower Gel</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#water_heater"></use></svg><span>Hot Water</span></li>
                 </ul>
               </div>
               <div class="amen-group">
                 <h4>Kitchen</h4>
                 <ul class="amen-list">
-                  <li><img loading="lazy" src="prop icon/25.png" alt=""><span>Kitchen</span></li>
-                  <li><img loading="lazy" src="prop icon/32.png" alt=""><span>Cooker</span></li>
-                  <li><img loading="lazy" src="prop icon/33.png" alt=""><span>Oven</span></li>
-                  <li><img loading="lazy" src="prop icon/27.png" alt=""><span>Microwave</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/26.png" alt=""><span>Fridge</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/30.png" alt=""><span>Freezer</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/31.png" alt=""><span>Dishwasher</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/34.png" alt=""><span>Kettle</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/36.png" alt=""><span>Toaster</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/28.png" alt=""><span>Cooking basics</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/29.png" alt=""><span>Dishes and cutlery</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/35.png" alt=""><span>Wine glasses</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/37.png" alt=""><span>Dining table</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#countertops"></use></svg><span>Kitchen</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#cooking"></use></svg><span>Cooker</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#oven_gen"></use></svg><span>Oven</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#microwave"></use></svg><span>Microwave</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#kitchen"></use></svg><span>Fridge</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#ac_unit"></use></svg><span>Freezer</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#dishwasher"></use></svg><span>Dishwasher</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#kettle"></use></svg><span>Kettle</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#breakfast_dining"></use></svg><span>Toaster</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#skillet"></use></svg><span>Cooking basics</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#flatware"></use></svg><span>Dishes and cutlery</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#wine_bar"></use></svg><span>Wine glasses</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#table_restaurant"></use></svg><span>Dining table</span></li>
                 </ul>
               </div>
               <div class="amen-group is-more">
                 <h4>Bedroom and laundry</h4>
                 <ul class="amen-list">
-                  <li class="is-more"><img loading="lazy" src="prop icon/13.png" alt=""><span>Bed Linen</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/14.png" alt=""><span>Room-darkening blinds</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/12.png" alt=""><span>Hangers</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/11.png" alt=""><span>Essentials</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/19.png" alt=""><span>Heating</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/9.png" alt=""><span>Washing Machine</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/10.png" alt=""><span>Dryer</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/16.png" alt=""><span>Clothes drying rack</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/15.png" alt=""><span>Iron</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/4.png" alt=""><span>Cleaning Products</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/39.png" alt=""><span>Launderette nearby</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><span>Bed Linen</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#blinds_closed"></use></svg><span>Room-darkening blinds</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#checkroom"></use></svg><span>Hangers</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#check"></use></svg><span>Essentials</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#thermostat"></use></svg><span>Heating</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#local_laundry_service"></use></svg><span>Washing Machine</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#air"></use></svg><span>Dryer</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#dry_cleaning"></use></svg><span>Clothes drying rack</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#iron"></use></svg><span>Iron</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#household_supplies"></use></svg><span>Cleaning Products</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#laundry"></use></svg><span>Launderette nearby</span></li>
                 </ul>
               </div>
               <div class="amen-group is-more">
                 <h4>Entertainment and work</h4>
                 <ul class="amen-list">
-                  <li class="is-more"><img loading="lazy" src="prop icon/23.png" alt=""><span>Wifi</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/17.png" alt=""><span>TV</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/18.png" alt=""><span>Books and reading material</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/24.png" alt=""><span>Dedicated workspace</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#wifi"></use></svg><span>Wifi</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#tv"></use></svg><span>TV</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#menu_book"></use></svg><span>Books and reading material</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#desk"></use></svg><span>Dedicated workspace</span></li>
                 </ul>
               </div>
               <div class="amen-group is-more">
                 <h4>Safety</h4>
                 <ul class="amen-list">
-                  <li class="is-more"><img loading="lazy" src="prop icon/20.png" alt=""><span>Smoke alarm</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/21.png" alt=""><span>Carbon monoxide alarm</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/22.png" alt=""><span>First aid kit</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#detector_smoke"></use></svg><span>Smoke alarm</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#detector_co"></use></svg><span>Carbon monoxide alarm</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#medical_services"></use></svg><span>First aid kit</span></li>
                 </ul>
               </div>
               <div class="amen-group is-more">
                 <h4>Outdoor and parking</h4>
                 <ul class="amen-list">
-                  <li class="is-more"><img loading="lazy" src="prop icon/1.png" alt=""><span>Garden View</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/40.png" alt=""><span>Private back garden</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/41.png" alt=""><span>Outdoor furniture</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/42.png" alt=""><span>Parking on request</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#yard"></use></svg><span>Garden View</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#outdoor_garden"></use></svg><span>Private back garden</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#deck"></use></svg><span>Outdoor furniture</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#local_parking"></use></svg><span>Parking on request</span></li>
                 </ul>
               </div>
               <div class="amen-group is-more">
                 <h4>Your stay</h4>
                 <ul class="amen-list">
-                  <li class="is-more"><img loading="lazy" src="prop icon/38.png" alt=""><span>Private entrance</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/44.png" alt=""><span>Single level home</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/45.png" alt=""><span>Pets on request</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/46.png" alt=""><span>Luggage drop-off allowed</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/47.png" alt=""><span>Long-term stays allowed</span></li>
-                  <li class="is-more"><img loading="lazy" src="prop icon/48.png" alt=""><span>Cleaning available during stay</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#door_front"></use></svg><span>Private entrance</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#home"></use></svg><span>Single level home</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#pets"></use></svg><span>Pets on request</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#luggage"></use></svg><span>Luggage drop-off allowed</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg><span>Long-term stays allowed</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#cleaning_services"></use></svg><span>Cleaning available during stay</span></li>
                 </ul>
               </div>
           </div>
@@ -246,19 +245,19 @@
           <h3>Stay Policies</h3>
           <div class="policies">
             <div>
-              <h4><img loading="lazy" src="img/site/rule-ch-ch.webp" alt="">Check-in &amp; Check-out</h4>
+              <h4><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#schedule"></use></svg>Check-in &amp; Check-out</h4>
               <ul>
                 <li><span>Check-in time</span>3:00 PM</li>
                 <li><span>Check-out time</span>10:00 AM</li>
               </ul>
             </div>
             <div>
-              <h4><img loading="lazy" src="img/site/rule-rules.webp" alt="">House Rules</h4>
+              <h4><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#rule"></use></svg>House Rules</h4>
               <ul>
-                <li><img loading="lazy" src="img/site/rule-smoke.webp" alt="">No smoking</li>
-                <li><img loading="lazy" src="prop icon/45.png" alt="">Pets on request</li>
-                <li><img loading="lazy" src="img/site/rule-party.webp" alt="">No parties or events</li>
-                <li><img loading="lazy" src="img/site/rule-deposit.webp" alt="">Security deposit required</li>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#smoke_free"></use></svg>No smoking</li>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#pets"></use></svg>Pets on request</li>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#music_off"></use></svg>No parties or events</li>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#payments"></use></svg>Security deposit required</li>
               </ul>
             </div>
           </div>
@@ -290,11 +289,11 @@
           </div>
           <div class="f f--dates">
           <label for="q-dates">Select dates</label>
-          <input id="q-dates" name="dates" type="text" placeholder="e.g., 14–17 Oct (3 nights)">
+          <span class="field-icon"><input id="q-dates" name="dates" type="text" placeholder="e.g., 14–17 Oct (3 nights)"><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg></span>
           </div>
           <div class="f f--guests">
           <label for="q-guests">Guests</label>
-          <select id="q-guests" name="guests">
+          <span class="field-icon field-icon--select"><select id="q-guests" name="guests">
           <option>1</option>
           <option>2</option>
           <option>3</option>
@@ -302,7 +301,7 @@
           <option>5</option>
           <option>6</option>
           <option selected>7</option>
-          </select>
+          </select><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
           </div>
           <div class="f">
           <label for="q-msg">Message</label>
@@ -323,9 +322,9 @@
 <div class="lb" id="bd-lb" role="dialog" aria-modal="true" aria-label="Photos" aria-hidden="true">
   <div class="lb-stage"></div>
   <p class="lb-count" aria-live="polite"></p>
-  <button class="lb-prev" id="lb-prev" type="button" aria-label="Previous photo">‹</button>
-  <button class="lb-next" id="lb-next" type="button" aria-label="Next photo">›</button>
-  <button class="lb-close" id="lb-close" type="button" aria-label="Close photos">✕</button>
+  <button class="lb-prev" id="lb-prev" type="button" aria-label="Previous photo"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg></button>
+  <button class="lb-next" id="lb-next" type="button" aria-label="Next photo"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg></button>
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close photos"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
 </div>
 
 <!-- ═══ WHATSAPP ══════════════════════════════════════════════ -->
@@ -334,14 +333,14 @@
     <svg viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/></svg>
   </a>
   <div id="wa-card" role="dialog" aria-label="WhatsApp quick chat">
-    <button id="wa-close" aria-label="Dismiss">×</button>
+    <button id="wa-close" aria-label="Dismiss"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     <div class="wa-row">
       <div class="wa-icon">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 13.6c-.2-.1-1.1-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.6.7c-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.3.2-.4s0-.3-.1-.5-.5-1.2-.7-1.7c-.2-.4-.4-.3-.6-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.7-.8 1.8s.8 2.1.9 2.2c.1.1 1.5 2.3 3.7 3.3.5.2.9.4 1.2.5.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.3 2 11.6c0 2 .6 3.9 1.6 5.4L2 22l5.1-1.3c1.5.8 3.2 1.2 4.9 1.2 5.5 0 10-4.3 10-9.6S17.5 2 12 2z"/></svg>
       </div>
       <div class="wa-text">
-        <div class="wa-title">Have a question? 👋</div>
-        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on WhatsApp</a>
+        <div class="wa-title">Have a question?<svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#waving_hand"></use></svg></div>
+        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>
       </div>
     </div>
   </div>

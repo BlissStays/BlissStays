@@ -66,7 +66,6 @@
     @media (max-width: 768px) {
       .main-nav, .btn-book { display: none !important; }
       .mnav-btn { display: grid; place-items: center; width: 44px; height: 44px; border: none; background: transparent; cursor: pointer; }
-      .mnav-btn span { display: block; width: 22px; height: 2px; background: var(--stone); margin: 4px 0; border-radius: 2px; }
     }
 
     /* ── Mobile sheet ───────────────────────────────────── */
@@ -272,6 +271,7 @@
       details.faq-item summary { font-size: 1rem; padding: 14px 16px; }
     }
   </style>
+  <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
@@ -287,7 +287,7 @@
     <nav class="main-nav">
       <ul>
         <li class="has-dropdown">
-          <a href="#">Locations <span>▾</span></a>
+          <a href="#">Locations<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/maida-vale">Maida Vale</a>
             <a href="/paddington">Paddington</a>
@@ -297,7 +297,7 @@
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="#">Menu <span>▾</span></a>
+          <a href="#">Menu<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/faq">FAQs</a>
             <a href="/terms">Terms &amp; Conditions</a>
@@ -307,9 +307,7 @@
       </ul>
     </nav>
     <a class="btn-book" href="/book">Book now</a>
-    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false"><svg class="icon icon-24 when-closed" aria-hidden="true"><use href="icons/material/sprite.svg#menu"></use></svg><svg class="icon icon-24 when-open" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
   </div>
 </header>
 
@@ -319,7 +317,7 @@
   <div class="mnav-panel" role="dialog" aria-modal="true">
     <div class="mnav-head">
       Bliss Living
-      <button id="mnavClose" class="mnav-close" aria-label="Close">✕</button>
+      <button id="mnavClose" class="mnav-close" aria-label="Close"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     </div>
     <div class="mnav-body">
       <div class="mnav-group">
@@ -418,14 +416,14 @@
     <svg viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/></svg>
   </a>
   <div id="wa-card" role="dialog" aria-label="WhatsApp quick chat">
-    <button id="wa-close" aria-label="Dismiss">×</button>
+    <button id="wa-close" aria-label="Dismiss"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     <div class="wa-row">
       <div class="wa-icon">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 13.6c-.2-.1-1.1-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.6.7c-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.3.2-.4s0-.3-.1-.5-.5-1.2-.7-1.7c-.2-.4-.4-.3-.6-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.7-.8 1.8s.8 2.1.9 2.2c.1.1 1.5 2.3 3.7 3.3.5.2.9.4 1.2.5.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.3 2 11.6c0 2 .6 3.9 1.6 5.4L2 22l5.1-1.3c1.5.8 3.2 1.2 4.9 1.2 5.5 0 10-4.3 10-9.6S17.5 2 12 2z"/></svg>
       </div>
       <div class="wa-text">
-        <div class="wa-title">Have a question? 👋</div>
-        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on WhatsApp</a>
+        <div class="wa-title">Have a question?<svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#waving_hand"></use></svg></div>
+        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>
       </div>
     </div>
   </div>

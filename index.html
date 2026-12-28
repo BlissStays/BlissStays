@@ -197,13 +197,6 @@
         width: 44px; height: 44px;
         border: none; background: transparent; cursor: pointer;
       }
-      .mnav-btn span {
-        display: block;
-        width: 22px; height: 2px;
-        background: var(--stone);
-        margin: 4px 0;
-        border-radius: 2px;
-      }
     }
 
     /* Mobile sheet */
@@ -409,7 +402,7 @@
       font-size: clamp(24px, 3.31vw, 38px);
       font-weight: 400; line-height: 1.2; color: var(--dark);
     }
-    .type::after { content: "▌"; margin-left: 4px; animation: blink 1s steps(1) infinite; color: var(--primary); }
+    .type::after { content: ""; display: inline-block; width: .42em; height: .95em; vertical-align: -.12em; margin-left: 4px; background: currentColor; animation: blink 1s steps(1) infinite; color: var(--primary); }
     .type.done::after { animation: none; opacity: 0; }
     @keyframes blink { 50% { opacity: 0; } }
     .home-message-right { flex: 1 1 440px; }
@@ -461,7 +454,6 @@
     .slide img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; display: block; transition: transform .4s ease; }
     .slide a:hover img { transform: scale(1.02); }
     .caption { display: flex; align-items: center; gap: 6px; font-size: 15px; margin-top: 8px; }
-    .caption .pin-icon { width: 18px; height: 18px; object-fit: contain; }
     .caption .name { font-weight: 400; color: var(--dark); }
     .caption .dot { color: var(--muted); }
     .caption .walk { color: var(--muted); }
@@ -496,7 +488,6 @@
     .bliss-subtext { font-size: 15px; color: rgba(255,255,255,.65); max-width: 560px; margin: 0 auto 52px; }
     .bliss-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px; max-width: 1100px; margin: 0 auto; }
     .feature-box { text-align: center; }
-    .feature-box img { width: 60px; height: 60px; margin: 0 auto 14px; filter: brightness(1000%); }
     .feature-box h4 { font-size: 16px; font-weight: 400; color: var(--white); margin-bottom: 8px; }
     .feature-box p { font-size: 15px; color: rgba(255,255,255,.6); line-height: 1.55; }
 
@@ -522,7 +513,6 @@
     .arrow:hover { opacity: 1; transform: translateY(-50%) scale(1.08); }
     .arrow.left { left: 2px; }
     .arrow.right { right: 2px; }
-    .arrow svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     .rb-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
     .rb-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--sand); border: 1.5px solid var(--accent); cursor: pointer; transition: background .2s, transform .2s; }
     .rb-dot.active { background: var(--accent); transform: scale(1.25); }
@@ -548,9 +538,7 @@
     summary::marker { display: none; }
     .faq-q { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; list-style: none; }
     .faq-icon { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: #f1f5f9; color: var(--primary); }
-    .faq-icon svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; fill: none; transition: transform .25s ease; }
-    .faq-item[open] .faq-icon svg { transform: rotate(180deg); }
-    .faq-question { flex: 1; font-size: 15px; color: var(--dark); font-weight: 400; }
+    .faq-item[open]    .faq-question { flex: 1; font-size: 15px; color: var(--dark); font-weight: 400; }
     .faq-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
     .faq-item[open] .faq-content { grid-template-rows: 1fr; }
     .faq-content > div { overflow: hidden; }
@@ -692,7 +680,6 @@
         grid-template-columns: 1fr 1fr;
         gap: 28px 20px;
       }
-      .feature-box img { width: 44px; height: 44px; margin-bottom: 10px; }
       .feature-box h4 { font-size: 14px; }
       .feature-box p { font-size: 13px; line-height: 1.5; }
 
@@ -758,6 +745,7 @@
     footer { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
     #wa-widget { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); }
   </style>
+  <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
@@ -775,7 +763,7 @@
     <nav class="main-nav" aria-label="Primary">
       <ul>
         <li class="has-dropdown">
-          <a href="#">Locations <span>▾</span></a>
+          <a href="#">Locations<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/maida-vale">Maida Vale</a>
             <a href="/paddington">Paddington</a>
@@ -785,7 +773,7 @@
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="#">Menu <span>▾</span></a>
+          <a href="#">Menu<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
           <div class="drop-panel">
             <a href="/faq">FAQs</a>
             <a href="/terms">Terms &amp; Conditions</a>
@@ -795,9 +783,7 @@
       </ul>
     </nav>
     <a class="btn-book" href="/book">Book now</a>
-    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false"><svg class="icon icon-24 when-closed" aria-hidden="true"><use href="icons/material/sprite.svg#menu"></use></svg><svg class="icon icon-24 when-open" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
   </div>
 </header>
 
@@ -807,7 +793,7 @@
   <div class="mnav-panel" role="dialog" aria-modal="true">
     <div class="mnav-head">
       Bliss Living
-      <button id="mnavClose" class="mnav-close" aria-label="Close">✕</button>
+      <button id="mnavClose" class="mnav-close" aria-label="Close"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     </div>
     <div class="mnav-body">
       <div class="mnav-group">
@@ -841,14 +827,14 @@
     </svg>
   </a>
   <div id="wa-card" role="dialog" aria-label="WhatsApp quick chat">
-    <button id="wa-close" aria-label="Dismiss">×</button>
+    <button id="wa-close" aria-label="Dismiss"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     <div class="wa-row">
       <div class="wa-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 13.6c-.2-.1-1.1-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.6.7c-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.3.2-.4s0-.3-.1-.5-.5-1.2-.7-1.7c-.2-.4-.4-.3-.6-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.7-.8 1.8s.8 2.1.9 2.2c.1.1 1.5 2.3 3.7 3.3.5.2.9.4 1.2.5.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.3 2 11.6c0 2 .6 3.9 1.6 5.4L2 22l5.1-1.3c1.5.8 3.2 1.2 4.9 1.2 5.5 0 10-4.3 10-9.6S17.5 2 12 2z"/></svg>
       </div>
       <div class="wa-text">
-        <div class="wa-title">Have any questions? Let's chat! <span class="wa-wave">👋</span></div>
-        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Click here to start a conversation</a>
+        <div class="wa-title">Have any questions? Let's chat!<svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#waving_hand"></use></svg></div>
+        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Click here to start a <span class="keep">conversation<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>
       </div>
     </div>
   </div>
@@ -992,27 +978,21 @@
     </p>
     <div class="stats-grid">
       <article class="stat-card reveal">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-8.5 8a8.5 8.5 0 0 1 17 0 1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z"/></svg>
-        </div>
+        <div class="stat-icon" aria-hidden="true"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg></div>
         <div class="stat-content">
           <div class="stat-number"><span class="count" data-target="5894">0</span>+</div>
           <div class="stat-label">Guests hosted</div>
         </div>
       </article>
       <article class="stat-card reveal" style="transition-delay:.08s">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 0 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1Z"/></svg>
-        </div>
+        <div class="stat-icon" aria-hidden="true"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bedtime"></use></svg></div>
         <div class="stat-content">
           <div class="stat-number"><span class="count" data-target="7637">0</span>+</div>
           <div class="stat-label">Nights hosted</div>
         </div>
       </article>
       <article class="stat-card reveal" style="transition-delay:.16s">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 14.93V17a1 1 0 0 1-2 0v-.07A8 8 0 0 1 4.07 9H5a1 1 0 0 1 0 2A6 6 0 0 0 13 16.93ZM12 8a2 2 0 1 1 2-2 2 2 0 0 1-2 2Z"/></svg>
-        </div>
+        <div class="stat-icon" aria-hidden="true"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg></div>
         <div class="stat-content">
           <div class="stat-number"><span class="count" data-target="4">0</span>+</div>
           <div class="stat-label">Years hosting</div>
@@ -1043,15 +1023,15 @@
     <div class="ps-wrap">
       <div class="ps-viewport" id="psViewport">
           <div class="ps-track" id="psTrack">
-            <div class="slide"><a href="/maida-vale"><img src="img/property/1-840.webp" srcset="img/property/1-480.webp 480w, img/property/1-840.webp 840w, img/property/1-1200.webp 1200w, img/property/1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Maida Vale" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Maida Vale</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/paddington"><img src="img/property1/f1/web-1-840.webp" srcset="img/property1/f1/web-1-480.webp 480w, img/property1/f1/web-1-840.webp 840w, img/property1/f1/web-1-1200.webp 1200w, img/property1/f1/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Paddington" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Paddington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/nine-elms"><img src="img/property2/web-1-840.webp" srcset="img/property2/web-1-480.webp 480w, img/property2/web-1-840.webp 840w, img/property2/web-1-1200.webp 1200w, img/property2/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Nine Elms" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Nine Elms</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/kennington"><img src="img/property3/web-1-840.webp" srcset="img/property3/web-1-480.webp 480w, img/property3/web-1-840.webp 840w, img/property3/web-1-1200.webp 1200w, img/property3/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Kennington" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Kennington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/wimbledon"><img src="img/property4/266/web-1-840.webp" srcset="img/property4/266/web-1-480.webp 480w, img/property4/266/web-1-840.webp 840w, img/property4/266/web-1-1200.webp 1200w, img/property4/266/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Wimbledon" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Wimbledon</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/maida-vale"><img src="img/property/1-840.webp" srcset="img/property/1-480.webp 480w, img/property/1-840.webp 840w, img/property/1-1200.webp 1200w, img/property/1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Maida Vale" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Maida Vale</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/paddington"><img src="img/property1/f1/web-1-840.webp" srcset="img/property1/f1/web-1-480.webp 480w, img/property1/f1/web-1-840.webp 840w, img/property1/f1/web-1-1200.webp 1200w, img/property1/f1/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Paddington" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Paddington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/nine-elms"><img src="img/property2/web-1-840.webp" srcset="img/property2/web-1-480.webp 480w, img/property2/web-1-840.webp 840w, img/property2/web-1-1200.webp 1200w, img/property2/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Nine Elms" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Nine Elms</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/kennington"><img src="img/property3/web-1-840.webp" srcset="img/property3/web-1-480.webp 480w, img/property3/web-1-840.webp 840w, img/property3/web-1-1200.webp 1200w, img/property3/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Kennington" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Kennington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/wimbledon"><img src="img/property4/266/web-1-840.webp" srcset="img/property4/266/web-1-480.webp 480w, img/property4/266/web-1-840.webp 840w, img/property4/266/web-1-1200.webp 1200w, img/property4/266/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Wimbledon" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Wimbledon</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
           </div>
       </div>
-      <button class="ps-nav ps-prev" type="button" aria-label="Previous property" hidden>&#8249;</button>
-      <button class="ps-nav ps-next" type="button" aria-label="Next property" hidden>&#8250;</button>
+      <button class="ps-nav ps-prev" type="button" aria-label="Previous property" hidden><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg></button>
+      <button class="ps-nav ps-next" type="button" aria-label="Next property" hidden><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg></button>
       <p class="ps-status" id="psStatus" aria-live="polite"></p>
     </div>
     <div class="ps-bar" id="psBar" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
@@ -1065,18 +1045,18 @@
   <h2 class="reveal">The Bliss Way</h2>
   <p class="bliss-subtext reveal" style="transition-delay:.08s">A collection of thoughtful touches that make every stay feel like home.</p>
   <div class="bliss-features">
-    <div class="feature-box reveal"><img src="img/site/apt.webp" alt="" width="60" height="60" loading="lazy"><h4>Fully Furnished Apartments</h4><p>Comfortable beds, stylish living spaces, and everything you need to unwind.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.05s"><img src="img/site/linens.webp" alt="" width="60" height="60" loading="lazy"><h4>Fresh Linens &amp; Towels</h4><p>Hotel quality bedding and towels, always freshly prepared for your stay.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.10s"><img src="img/site/toilet.webp" alt="" width="60" height="60" loading="lazy"><h4>Toiletries Provided</h4><p>Shampoo, soap, and more — all ready for your arrival so you can travel lighter.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.15s"><img src="img/site/temp.webp" alt="" width="60" height="60" loading="lazy"><h4>Comfort Control</h4><p>Adjust the space to your preference — cool, calm, and perfectly cosy.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.20s"><img src="img/site/wifi.webp" alt="" width="60" height="60" loading="lazy"><h4>Fast Wi-Fi</h4><p>Unlimited high-speed internet for work, streaming, and everything in between.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.25s"><img src="img/site/checking.webp" alt="" width="60" height="60" loading="lazy"><h4>Self Check-In</h4><p>Flexible arrival with keypad access or smart locks — arrive on your own time.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.05s"><img src="img/site/support.webp" alt="" width="60" height="60" loading="lazy"><h4>24/7 Guest Support</h4><p>Always-on help and guidance — your comfort is our priority.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.10s"><img src="img/site/key.webp" alt="" width="60" height="60" loading="lazy"><h4>Prime Central Locations</h4><p>Stay close to top attractions, restaurants, and transport links.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.15s"><img src="img/site/laundry.webp" alt="" width="60" height="60" loading="lazy"><h4>Laundry Facilities</h4><p>In-unit washer/dryer for longer, more comfortable stays.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.20s"><img src="img/site/pin.webp" alt="" width="60" height="60" loading="lazy"><h4>Heart of the City</h4><p>Be in the centre of it all with everything within walking distance.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.25s"><img src="img/site/cleaning.webp" alt="" width="60" height="60" loading="lazy"><h4>Professional Cleaning</h4><p>Hotel-grade cleaning standards between every single stay.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.30s"><img src="img/site/kitchen.webp" alt="" width="60" height="60" loading="lazy"><h4>Fully Equipped Kitchen</h4><p>Cook up your favourites anytime with our modern kitchen essentials.</p></div>
+    <div class="feature-box reveal"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#chair"></use></svg><h4>Fully Furnished Apartments</h4><p>Comfortable beds, stylish living spaces, and everything you need to unwind.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.05s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#dry_cleaning"></use></svg><h4>Fresh Linens &amp; Towels</h4><p>Hotel quality bedding and towels, always freshly prepared for your stay.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.10s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#soap"></use></svg><h4>Toiletries Provided</h4><p>Shampoo, soap, and more — all ready for your arrival so you can travel lighter.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.15s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#thermostat"></use></svg><h4>Comfort Control</h4><p>Adjust the space to your preference — cool, calm, and perfectly cosy.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.20s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#wifi"></use></svg><h4>Fast Wi-Fi</h4><p>Unlimited high-speed internet for work, streaming, and everything in between.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.25s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#key"></use></svg><h4>Self Check-In</h4><p>Flexible arrival with keypad access or smart locks — arrive on your own time.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.05s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#support_agent"></use></svg><h4>24/7 Guest Support</h4><p>Always-on help and guidance — your comfort is our priority.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.10s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#explore"></use></svg><h4>Prime Central Locations</h4><p>Stay close to top attractions, restaurants, and transport links.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.15s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#local_laundry_service"></use></svg><h4>Laundry Facilities</h4><p>In-unit washer/dryer for longer, more comfortable stays.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.20s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#location_city"></use></svg><h4>Heart of the City</h4><p>Be in the centre of it all with everything within walking distance.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.25s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#cleaning_services"></use></svg><h4>Professional Cleaning</h4><p>Hotel-grade cleaning standards between every single stay.</p></div>
+    <div class="feature-box reveal" style="transition-delay:.30s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#skillet"></use></svg><h4>Fully Equipped Kitchen</h4><p>Cook up your favourites anytime with our modern kitchen essentials.</p></div>
   </div>
 </section>
 
@@ -1088,9 +1068,7 @@
     <h2 class="reviews-title reveal">Hear From Our Previous Guests</h2>
     <p class="reviews-sub reveal" style="transition-delay:.06s">Real feedback from recent stays.</p>
     <div class="slider">
-      <button class="arrow left" aria-label="Previous review" data-dir="-1">
-        <svg viewBox="0 0 24 24"><path d="M15 19L8 12L15 5"/></svg>
-      </button>
+      <button class="arrow left" aria-label="Previous review" data-dir="-1"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg></button>
       <div class="slides" id="rb-slides">
         <article class="rb-card">
           <div class="rb-grid">
@@ -1147,9 +1125,7 @@
           </div>
         </article>
       </div>
-      <button class="arrow right" aria-label="Next review" data-dir="1">
-        <svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg>
-      </button>
+      <button class="arrow right" aria-label="Next review" data-dir="1"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg></button>
     </div>
     <div class="rb-dots" id="rbDots" aria-hidden="true"></div>
   </div>
@@ -1166,7 +1142,7 @@
     <div class="faq-list">
       <details class="faq-item reveal">
         <summary class="faq-q">
-          <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
           <span class="faq-question">What are your check-in and check-out times?</span>
         </summary>
         <div class="faq-content"><div>
@@ -1176,7 +1152,7 @@
       </details>
       <details class="faq-item reveal" style="transition-delay:.06s">
         <summary class="faq-q">
-          <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
           <span class="faq-question">How does check-in work?</span>
         </summary>
         <div class="faq-content"><div>
@@ -1186,7 +1162,7 @@
       </details>
       <details class="faq-item reveal" style="transition-delay:.12s">
         <summary class="faq-q">
-          <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
           <span class="faq-question">Can I cancel or change my booking?</span>
         </summary>
         <div class="faq-content"><div>
@@ -1196,7 +1172,7 @@
       </details>
       <details class="faq-item reveal" style="transition-delay:.18s">
         <summary class="faq-q">
-          <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
           <span class="faq-question">Do I need to provide ID at check-in?</span>
         </summary>
         <div class="faq-content"><div>
@@ -1206,7 +1182,7 @@
       </details>
       <details class="faq-item reveal" style="transition-delay:.24s">
         <summary class="faq-q">
-          <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
           <span class="faq-question">Can I store luggage before check-in or after check-out?</span>
         </summary>
         <div class="faq-content"><div>
@@ -1215,7 +1191,7 @@
         </div></div>
       </details>
     </div>
-    <p class="faq-help">Still need help? <a href="https://wa.me/447365208676" target="_blank" rel="noopener">Chat with us on WhatsApp</a>.</p>
+    <p class="faq-help">Still need help? <a href="https://wa.me/447365208676" target="_blank" rel="noopener">Chat with us on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>.</p>
   </div>
 </section>
 
