@@ -4,7 +4,7 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ── Header, menus and WhatsApp card ── */
+  /* ── Header and menus ── */
   const header = $('#site-header');
   window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
 
@@ -27,12 +27,6 @@
   }));
   document.addEventListener('click', e => { if (!e.target.closest('.main-nav')) closePanels(); });
 
-  const card = $('#wa-card'), KEY = 'waTeaserDismissedUntil'; // once a day
-  if (Date.now() > Number(localStorage.getItem(KEY) || 0)) setTimeout(() => card.classList.add('show'), 800);
-  $('#wa-close').addEventListener('click', () => {
-    localStorage.setItem(KEY, String(Date.now() + 86400000));
-    card.remove();
-  });
 
   /* ── "Read more" and "View all" ── */
   function fold(box, button, openText, shutText) {
