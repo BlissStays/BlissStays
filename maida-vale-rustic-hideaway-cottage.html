@@ -9,19 +9,21 @@
   <link rel="preload" href="fonts/coconat/Coconat-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <link rel="stylesheet" href="css/apartment.css?v=4">
+  <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
   <script src="js/whatsapp.js" defer></script>
+  <script src="js/site.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr" id="flatpickr-js" async></script>
-  <script src="js/apartment.js?v=3" defer></script>
+  <script src="js/stay.js" defer></script>
+  <script src="js/viewer.js" defer></script>
 </head>
 
 <body>
 
-<!-- ═══ HEADER ════════════════════════════════════════════════ -->
 <header id="site-header">
   <div class="header-inner">
     <a href="/" class="logo">Bliss Living</a>
@@ -83,28 +85,17 @@
   </div>
 </aside>
 
-<!-- ═══ MAIN ══════════════════════════════════════════════════ -->
 <main>
-  <article class="apt" aria-labelledby="bd-title">
-    <h2 id="bd-title" class="bd-title">Cosy Two Bedroom Living : Rustic Hideaway Cottage</h2>
-    <nav class="apt-jump" aria-label="On this page">
-      <a href="#about">About</a>
-      <a href="#amenities">Amenities</a>
-      <a href="#policies">Stay Policies</a>
-      <a href="#location">Location</a>
-    </nav>
-
-    <div class="bd-photos">
+  <article aria-labelledby="bd-title">
+    <div class="wrap stay-photos" data-photos>
       <div class="bd-gallery" id="bd-gallery">
-          <a class="g-item g-hero" href="img/property/8-1800.webp"><img src="img/property/8-840.webp" srcset="img/property/8-480.webp 480w, img/property/8-840.webp 840w, img/property/8-1200.webp 1200w, img/property/8-1800.webp 1800w" sizes="(max-width: 768px) 82vw, 660px" fetchpriority="high" alt="Living room"></a>
-          <a class="g-item" href="img/property/9-1800.webp"><img src="img/property/9-840.webp" srcset="img/property/9-480.webp 480w, img/property/9-840.webp 840w, img/property/9-1200.webp 1200w, img/property/9-1800.webp 1800w" sizes="(max-width: 768px) 82vw, 360px" loading="lazy" alt="Bedroom"></a>
-          <a class="g-item" href="img/property/10-1800.webp"><img src="img/property/10-840.webp" srcset="img/property/10-480.webp 480w, img/property/10-840.webp 840w, img/property/10-1200.webp 1200w, img/property/10-1800.webp 1800w" sizes="(max-width: 768px) 82vw, 360px" loading="lazy" alt="Kitchen"></a>
-          <a class="g-item" href="img/property/11-1800.webp"><img src="img/property/11-840.webp" srcset="img/property/11-480.webp 480w, img/property/11-840.webp 840w, img/property/11-1200.webp 1200w, img/property/11-1800.webp 1800w" sizes="(max-width: 768px) 82vw, 360px" loading="lazy" alt="Bathroom"></a>
-          <a class="g-item" href="img/property/1-1800.webp"><img src="img/property/1-840.webp" srcset="img/property/1-480.webp 480w, img/property/1-840.webp 840w, img/property/1-1200.webp 1200w, img/property/1-1800.webp 1800w" sizes="(max-width: 768px) 82vw, 360px" loading="lazy" alt="Exterior"></a>
+        <a class="photo" href="img/property/8-1800.webp"><picture><source type="image/avif" srcset="img/property/8-840.avif 840w, img/property/8-1200.avif 1200w, img/property/8-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 840px"><img src="img/property/8-1200.webp" srcset="img/property/8-840.webp 840w, img/property/8-1200.webp 1200w, img/property/8-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 840px" width="1800" height="1200" alt="Living room" fetchpriority="high"></picture></a>
+        <a class="photo" href="img/property/9-1800.webp"><picture><source type="image/avif" srcset="img/property/9-480.avif 480w, img/property/9-840.avif 840w, img/property/9-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property/9-840.webp" srcset="img/property/9-480.webp 480w, img/property/9-840.webp 840w, img/property/9-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Bedroom" loading="lazy"></picture></a>
+        <a class="photo" href="img/property/10-1800.webp"><picture><source type="image/avif" srcset="img/property/10-480.avif 480w, img/property/10-840.avif 840w, img/property/10-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property/10-840.webp" srcset="img/property/10-480.webp 480w, img/property/10-840.webp 840w, img/property/10-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Kitchen" loading="lazy"></picture></a>
       </div>
-      <button class="view-all" type="button" id="bd-view"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#photo_library"></use></svg>View all photos</button>
+      <button class="solid view" type="button" id="bd-view"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#photo_library"></use></svg>View all 9 photos</button>
       <!-- Every photo in the viewer, in order -->
-      <div id="bd-photos" hidden>
+      <div id="bd-photos" data-list hidden>
           <a href="img/property/8-1800.webp">Living room</a>
           <a href="img/property/9-1800.webp">Bedroom</a>
           <a href="img/property/10-1800.webp">Kitchen</a>
@@ -117,19 +108,30 @@
       </div>
     </div>
 
-    <div class="apt-cols">
-      <div>
-        <section class="apt-section" aria-label="Key facts">
-          <div class="bd-facts">
-            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><span><strong>2</strong> Bedrooms</span></div>
-            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><span><strong>1</strong> Bathroom</span></div>
-            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#king_bed"></use></svg><span><strong>5</strong> Beds</span></div>
-            <div class="fact"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg><span>Sleeps <strong>7</strong></span></div>
-          </div>
-        </section>
+    <div class="wrap">
+      <div class="stay-top">
+        <div>
+          <a class="where" href="/maida-vale"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg>Maida Vale, London</a>
+          <h1 id="bd-title" class="long">Cosy Two Bedroom Living<span class="vh"> : </span> <small>Rustic Hideaway Cottage</small></h1>
+        </div>
+        <div class="facts">
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><strong>2</strong>Bedrooms</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><strong>1</strong>Bathroom</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#king_bed"></use></svg><strong>5</strong>Beds</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg><strong><span class="vh">Sleeps </span>7</strong><span aria-hidden="true">Sleeps</span></div>
+        </div>
+      </div>
+      <nav class="jump" aria-label="On this page">
+        <a href="#about">About</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#policies">Stay Policies</a>
+        <a href="#location">Location</a>
+      </nav>
 
+      <div class="stay-cols">
+        <div>
         <section class="apt-section" id="about">
-          <h3>About this property</h3>
+          <h2>About this property</h2>
           <div class="fold about-fold" id="about-wrap">
             <div class="about-body">
               Tucked away in the heart of Maida Vale one of London’s most desirable and secure
@@ -146,14 +148,14 @@
             <strong>Book your stay today and experience the charm of Maida Vale with all the comforts of luxury living.</strong>
             </div>
           </div>
-          <button class="link" id="about-toggle" type="button" aria-controls="about-wrap" hidden>Read more</button>
+          <button class="link text-link" id="about-toggle" type="button" aria-controls="about-wrap" hidden>Read more</button>
         </section>
 
         <section class="apt-section" id="amenities">
-          <h3>Amenities</h3>
+          <h2>Amenities</h2>
           <div class="fold amen-fold" id="amen-wrap">
               <div class="amen-group">
-                <h4>Bathroom</h4>
+                <h3>Bathroom</h3>
                 <ul class="amen-list">
                   <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><span>Bath</span></li>
                   <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#self_care"></use></svg><span>Hair Dryer</span></li>
@@ -164,7 +166,7 @@
                 </ul>
               </div>
               <div class="amen-group">
-                <h4>Kitchen</h4>
+                <h3>Kitchen</h3>
                 <ul class="amen-list">
                   <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#countertops"></use></svg><span>Kitchen</span></li>
                   <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#cooking"></use></svg><span>Cooker</span></li>
@@ -182,7 +184,7 @@
                 </ul>
               </div>
               <div class="amen-group is-more">
-                <h4>Bedroom and laundry</h4>
+                <h3>Bedroom and laundry</h3>
                 <ul class="amen-list">
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><span>Bed Linen</span></li>
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#blinds_closed"></use></svg><span>Room-darkening blinds</span></li>
@@ -198,7 +200,7 @@
                 </ul>
               </div>
               <div class="amen-group is-more">
-                <h4>Entertainment and work</h4>
+                <h3>Entertainment and work</h3>
                 <ul class="amen-list">
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#wifi"></use></svg><span>Wifi</span></li>
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#tv"></use></svg><span>TV</span></li>
@@ -207,7 +209,7 @@
                 </ul>
               </div>
               <div class="amen-group is-more">
-                <h4>Safety</h4>
+                <h3>Safety</h3>
                 <ul class="amen-list">
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#detector_smoke"></use></svg><span>Smoke alarm</span></li>
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#detector_co"></use></svg><span>Carbon monoxide alarm</span></li>
@@ -215,7 +217,7 @@
                 </ul>
               </div>
               <div class="amen-group is-more">
-                <h4>Outdoor and parking</h4>
+                <h3>Outdoor and parking</h3>
                 <ul class="amen-list">
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#yard"></use></svg><span>Garden View</span></li>
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#outdoor_garden"></use></svg><span>Private back garden</span></li>
@@ -224,7 +226,7 @@
                 </ul>
               </div>
               <div class="amen-group is-more">
-                <h4>Your stay</h4>
+                <h3>Your stay</h3>
                 <ul class="amen-list">
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#door_front"></use></svg><span>Private entrance</span></li>
                   <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#home"></use></svg><span>Single level home</span></li>
@@ -235,21 +237,21 @@
                 </ul>
               </div>
           </div>
-          <button class="link" id="amen-toggle" type="button" aria-controls="amen-wrap" hidden>View all</button>
+          <button class="link text-link" id="amen-toggle" type="button" aria-controls="amen-wrap" hidden>View all</button>
         </section>
 
         <section class="apt-section" id="policies">
-          <h3>Stay Policies</h3>
+          <h2>Stay Policies</h2>
           <div class="policies">
             <div>
-              <h4><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#schedule"></use></svg>Check-in &amp; Check-out</h4>
+              <h3><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#schedule"></use></svg>Check-in &amp; Check-out</h3>
               <ul>
                 <li><span>Check-in time</span>3:00 PM</li>
                 <li><span>Check-out time</span>10:00 AM</li>
               </ul>
             </div>
             <div>
-              <h4><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#rule"></use></svg>House Rules</h4>
+              <h3><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#rule"></use></svg>House Rules</h3>
               <ul>
                 <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#smoke_free"></use></svg>No smoking</li>
                 <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#pets"></use></svg>Pets on request</li>
@@ -261,16 +263,16 @@
         </section>
 
         <section class="apt-section" id="location">
-          <h3>Location</h3>
+          <h2>Location</h2>
           <iframe class="map-card" title="Map of the area" loading="lazy" allowfullscreen
             referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=Maida%20Vale%20London&output=embed"></iframe>
           <p class="map-note">Exact address is shared after booking.</p>
         </section>
-      </div>
+        </div>
 
-      <aside class="book-card" id="book" aria-label="Book your stay">
-        <div class="book-head">Book your stay</div>
+        <aside class="book-card" id="book" aria-label="Book your stay">
+          <h2 class="book-head">Book your stay</h2>
           <form class="book-body" action="https://formspree.io/f/mvgqjpkv" method="POST">
           <div class="f">
           <label for="q-name">Full name</label>
@@ -305,15 +307,34 @@
           <textarea id="q-msg" name="message" rows="3" placeholder="Tell us anything helpful…"></textarea>
           </div>
           <input type="hidden" name="_subject" value="Bliss Living – Rustic Hideaway Cottage, Maida Vale enquiry">
-          <button class="btn primary" type="submit">Check availability</button>
+          <button class="solid" type="submit">Check availability</button>
           <div class="note">This is an enquiry. We'll reply to confirm availability.</div>
           </form>
-      </aside>
+        </aside>
+      </div>
     </div>
+
+    <section class="band more" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 class="big" id="more-title">Explore your next stay</h2>
+        <div class="more-two">
+          <a href="/paddington-heights">
+            <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property1/f1/web-1-840.avif 840w, img/property1/f1/web-1-1200.avif 1200w, img/property1/f1/web-1-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 780px"><img src="img/property1/f1/web-1-1200.webp" srcset="img/property1/f1/web-1-840.webp 840w, img/property1/f1/web-1-1200.webp 1200w, img/property1/f1/web-1-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 780px" width="1800" height="1200" alt="Paddington Heights" loading="lazy"></picture></span>
+            <h3>Paddington Heights</h3>
+            <p>Paddington, 1 Bedroom, Sleeps 4</p>
+          </a>
+          <a href="/paddington-luxury-stays">
+            <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property1/f2/web-1-840.avif 840w, img/property1/f2/web-1-1200.avif 1200w, img/property1/f2/web-1-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 720px"><img src="img/property1/f2/web-1-1200.webp" srcset="img/property1/f2/web-1-840.webp 840w, img/property1/f2/web-1-1200.webp 1200w, img/property1/f2/web-1-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 720px" width="1800" height="1200" alt="Paddington Luxury Stays" loading="lazy"></picture></span>
+            <h3>Paddington Luxury Stays</h3>
+            <p>Paddington, 1 Bedroom, Sleeps 5</p>
+          </a>
+        </div>
+      </div>
+    </section>
   </article>
 </main>
 
-<a class="book-jump" href="#book">Book your stay</a>
+<a class="solid book-jump" href="#book">Enquire</a>
 
 <!-- Photo viewer -->
 <div class="lb" id="bd-lb" role="dialog" aria-modal="true" aria-label="Photos" aria-hidden="true">
@@ -324,7 +345,6 @@
   <button class="lb-close" id="lb-close" type="button" aria-label="Close photos"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
 </div>
 
-<!-- ═══ WHATSAPP ══════════════════════════════════════════════ -->
 <div id="wa-widget" aria-live="polite">
   <a id="wa-fab" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays!%20I%20have%20a%20question." target="_blank" rel="noopener" aria-label="WhatsApp chat">
     <svg viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/></svg>
@@ -343,12 +363,26 @@
   </div>
 </div>
 
-<!-- ═══ FOOTER ════════════════════════════════════════════════ -->
-<footer>
-  <div class="footer-container">
-    <div class="footer-links-group">
-      <div class="footer-column">
-        <h4>Bliss Living</h4>
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="label">Stay Updated</p>
+        <h2>Newsletter</h2>
+        <p>Subscribe for exclusive deals and local tips from Bliss Living.</p>
+        <form class="news" id="newsletterForm" action="https://formspree.io/f/mvgqjpkv" method="POST" novalidate>
+      <input type="text" id="nl-firstName" aria-label="First Name" name="firstName" placeholder="First Name" required />
+        <input type="text" id="nl-surname" aria-label="Surname" name="surname" placeholder="Surname" required />
+      <input type="email" id="nl-email" aria-label="Email" name="email" placeholder="Enter your email address" required />
+      <button type="submit" class="outline">Sign up</button>
+      <input type="text" name="_gotcha" class="nl-hp" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_subject" value="New Newsletter Signup – Bliss Living" />
+      <p>By clicking Sign Up you agree to our <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="nl-status" id="nlStatus" aria-live="polite"></p>
+    </form>
+      </div>
+      <div>
+        <h3>Bliss Living</h3>
         <ul>
           <li><a href="/maida-vale">Properties</a></li>
           <li><a href="/terms">Terms &amp; Conditions</a></li>
@@ -356,8 +390,8 @@
           <li><a href="/privacy">Privacy Policy</a></li>
         </ul>
       </div>
-      <div class="footer-column">
-        <h4>Enquiries</h4>
+      <div>
+        <h3>Enquiries</h3>
         <ul>
           <li><a href="/book">Corporate Bookings</a></li>
           <li><a href="/book">Group Bookings</a></li>
@@ -365,15 +399,15 @@
         </ul>
       </div>
     </div>
-    <div class="footer-logo-section">
+    <div class="foot-end">
       <img src="img/site/logo-footer.webp" alt="Bliss Living" class="footer-logo" width="200" loading="lazy">
+      <p>&copy; Bliss Living. All rights reserved.</p>
       <div class="social-icons">
-        <a href="#" aria-label="Instagram"><img loading="lazy" src="img/site/insta.webp" alt="Instagram" width="22" height="22"></a>
-        <a href="#" aria-label="Facebook"><img loading="lazy" src="img/site/fb.webp" alt="Facebook" width="22" height="22"></a>
+        <a href="#" aria-label="Instagram"><img loading="lazy" src="img/site/insta.webp" alt="" width="22" height="22"></a>
+        <a href="#" aria-label="Facebook"><img loading="lazy" src="img/site/fb.webp" alt="" width="22" height="22"></a>
       </div>
     </div>
   </div>
-  <p class="footer-bottom">&copy; Bliss Living. All rights reserved.</p>
 </footer>
 
 </body>

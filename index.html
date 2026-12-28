@@ -1,766 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/site/favicon-64.png" />
   <meta name="theme-color" content="#faf8f4" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <link rel="icon" type="image/png" sizes="64x64" href="img/site/favicon-64.png" />
   <title>Bliss Living – Serviced Apartments in London</title>
-
-
   <link rel="preload" href="fonts/coconat/Coconat-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
-  <style>
-    /* =====================================================================
-       GLOBAL RESET & TOKENS
-    ===================================================================== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      /* ── Unified palette (matches paddington.html) ── */
-      --ink:       #1e1e1b;
-      --stone:     #3a3a30;
-      --warm:      #5c5843;
-      --mist:      #f5f2ec;
-      --cream:     #faf8f4;
-      --parch:     #ece8dd;
-      --gold:      #b8a47a;
-      --gold-lt:   #d4c5a0;
-      --white:     #ffffff;
-
-      /* Legacy aliases kept for existing section styles */
-      --primary:   #3a3a30;
-      --accent:    #5c5843;
-      --sand:      #ede8dc;
-      --dark:      #2d2c24;
-      --muted:     #6b7280;
-      --charcoal:  #3e3a35;
-
-      --font-display: 'Coconat', Georgia, serif;
-      --font-body:    'Coconat', Georgia, serif;
-
-      --radius:     14px;
-      --shadow:     0 20px 40px rgba(0,0,0,.10), 0 6px 12px rgba(0,0,0,.06);
-      --transition: .25s cubic-bezier(.2,.7,.3,1);
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: var(--white);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-    img { display: block; max-width: 100%; height: auto; }
-
-    /* =====================================================================
-       SCROLL REVEAL
-    ===================================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px) scale(.98);
-      transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.3,1);
-    }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    }
-
-    /* =====================================================================
-       HEADER — glassmorphic pill (matches paddington.html exactly)
-    ===================================================================== */
-    header {
-      position: fixed;
-      top: 0; left: 0; width: 100%;
-      z-index: 1000;
-      padding: 10px 20px;
-      transition: padding .25s;
-    }
-    .header-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 28px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      background: rgba(250,248,244,.92);
-      border: 1px solid rgba(184,164,122,.18);
-      border-radius: 18px;
-      box-shadow: 0 8px 32px rgba(30,30,27,.12);
-      backdrop-filter: blur(10px) saturate(160%);
-      transition: box-shadow .25s;
-    }
-    header.scrolled { padding: 6px 20px; }
-    header.scrolled .header-inner {
-      background: rgba(250,248,244,.97);
-      box-shadow: 0 2px 12px rgba(30,30,27,.08);
-    }
-
-    /* Logo */
-    .logo {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 400;
-      color: var(--stone);
-      letter-spacing: .5px;
-      white-space: nowrap;
-    }
-    .spacer { flex: 1; }
-
-    /* Desktop nav */
-    .main-nav ul { display: flex; list-style: none; gap: 36px; }
-    .main-nav a {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--stone);
-      letter-spacing: .3px;
-      padding-bottom: 2px;
-      position: relative;
-      transition: color .2s;
-    }
-    .main-nav a::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: 0;
-      width: 0; height: 1px;
-      background: var(--gold);
-      transition: width .25s;
-    }
-    .main-nav a:hover { color: var(--warm); }
-    .main-nav a:hover::after { width: 100%; }
-
-    /* Dropdown */
-    .main-nav .has-dropdown { position: relative; }
-    /* hover-bridge: prevents gap between link and panel from closing it */
-    .main-nav .has-dropdown::after {
-      content: "";
-      position: absolute;
-      left: 0; top: 100%;
-      width: 100%; height: 14px;
-    }
-    .main-nav .has-dropdown > a { display: inline-flex; align-items: center; padding: 10px 0; }
-    .main-nav .drop-panel {
-      display: none;
-      position: absolute;
-      top: 100%;
-      margin-top: 12px;
-      left: 0;
-      min-width: 200px;
-      background: var(--white);
-      border: 1px solid rgba(184,164,122,.2);
-      border-radius: 10px;
-      box-shadow: 0 8px 32px rgba(30,30,27,.12);
-      padding: 12px 0;
-      z-index: 999;
-    }
-    .main-nav .has-dropdown:hover .drop-panel,
-    .main-nav .has-dropdown:focus-within .drop-panel { display: block; }
-    .main-nav .drop-panel.open { display: block; }
-    .drop-panel a {
-      display: block;
-      padding: 9px 18px;
-      font-size: 14.5px;
-      color: var(--stone);
-      transition: background .15s;
-    }
-    .drop-panel a:hover { background: var(--mist); }
-
-    /* Book now button */
-    .btn-book {
-      background: var(--stone);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: 15px;
-      padding: 10px 22px;
-      border-radius: 8px;
-      letter-spacing: .3px;
-      transition: background .2s, transform .15s, box-shadow .2s;
-      box-shadow: 0 2px 10px rgba(58,58,48,.2);
-      white-space: nowrap;
-    }
-    .btn-book:hover {
-      background: var(--warm);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(58,58,48,.25);
-    }
-
-    /* Mobile hamburger */
-    .mnav-btn { display: none; }
-    @media (max-width: 768px) {
-      .main-nav, .btn-book { display: none !important; }
-      .mnav-btn {
-        display: grid;
-        place-items: center;
-        width: 44px; height: 44px;
-        border: none; background: transparent; cursor: pointer;
-      }
-    }
-
-    /* Mobile sheet */
-    .mnav-sheet { display: none; pointer-events: none; position: fixed; inset: 0; z-index: 1500; }
-    @media (max-width: 768px) {
-      .mnav-sheet { display: block; }
-      .mnav-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .25s; }
-      .mnav-panel {
-        position: absolute; top: 0; right: 0;
-        height: 100%; width: min(90vw, 380px);
-        background: var(--white);
-        border-top-left-radius: 20px; border-bottom-left-radius: 20px;
-        transform: translateX(100%);
-        transition: transform .28s cubic-bezier(.4,0,.2,1);
-        box-shadow: -12px 0 40px rgba(0,0,0,.18);
-        display: flex; flex-direction: column;
-      }
-      .mnav-sheet.open { pointer-events: auto; }
-      .mnav-sheet.open .mnav-backdrop { opacity: 1; }
-      .mnav-sheet.open .mnav-panel { transform: translateX(0); }
-      .mnav-head {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 20px 22px;
-        border-bottom: 1px solid var(--parch);
-        font-family: var(--font-display);
-        font-size: 17px; font-weight: 400; color: var(--stone);
-      }
-      .mnav-close {
-        all: unset; width: 34px; height: 34px;
-        display: grid; place-items: center;
-        cursor: pointer; font-size: 22px; border-radius: 50%; color: var(--warm);
-      }
-      .mnav-close:hover { background: var(--mist); }
-      .mnav-body {
-        flex: 1; overflow-y: auto;
-        padding: 22px 22px 100px;
-        display: grid; gap: 28px;
-      }
-      .mnav-label {
-        font-size: 12px; font-weight: 400;
-        text-transform: uppercase; letter-spacing: .1em;
-        color: var(--gold); margin-bottom: 8px;
-      }
-      .mnav-group { display: grid; gap: 2px; }
-      .mnav-item {
-        display: block; padding: 13px 0;
-        font-size: 16px; color: var(--stone); font-weight: 400;
-        border-bottom: 1px solid var(--parch);
-      }
-      .mnav-cta {
-        position: sticky; bottom: 0;
-        padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
-        background: var(--white); border-top: 1px solid var(--parch);
-      }
-      .mnav-book {
-        display: block; width: 100%; text-align: center;
-        background: var(--stone); color: var(--white);
-        font-weight: 400; font-size: 16px; padding: 16px;
-        border-radius: 12px; letter-spacing: .3px;
-        box-shadow: 0 8px 32px rgba(30,30,27,.12);
-      }
-    }
-    @media (max-width: 768px) {
-      body.menu-open #wa-widget { display: none !important; }
-    }
-
-    /* =====================================================================
-       WHATSAPP WIDGET (unchanged)
-    ===================================================================== */
-    #wa-widget { position: fixed; right: 18px; bottom: 18px; z-index: 9000; font-family: var(--font-body); }
-    #wa-fab {
-      display: grid; place-items: center;
-      width: 64px; height: 64px; border-radius: 999px;
-      background: #22c55e; color: #0b4126;
-      box-shadow: 0 12px 30px rgba(0,0,0,.25), inset 0 -6px 0 rgba(0,0,0,.08);
-      animation: wa-bounce 1.4s ease infinite;
-    }
-    #wa-fab svg { width: 34px; height: 34px; }
-    #wa-card {
-      position: absolute; right: 88px; bottom: 6px;
-      width: 340px;
-      background: var(--white); border-radius: 20px;
-      box-shadow: 0 18px 50px rgba(0,0,0,.25);
-      padding: 16px 18px;
-      display: none; opacity: 0; transform: translateY(10px);
-    }
-    #wa-card.show { display: block; animation: wa-in .35s cubic-bezier(.2,.7,.2,1) forwards; }
-    #wa-close {
-      all: unset; position: absolute; top: 8px; right: 10px;
-      width: 26px; height: 26px; border-radius: 999px;
-      display: grid; place-items: center; cursor: pointer; color: #64748b; font-weight: 400;
-    }
-    .wa-row { display: flex; gap: 12px; align-items: center; }
-    .wa-icon { width: 36px; height: 36px; background: #22c55e; color: #0b4126; border-radius: 999px; display: grid; place-items: center; flex: 0 0 36px; }
-    .wa-icon svg { width: 20px; height: 20px; }
-    .wa-title { font-size: 17px; font-weight: 400; color: #111827; margin: 0 22px 6px 0; }
-    .wa-cta { color: #3e3a35; font-size: 15px; }
-    .wa-cta:hover { text-decoration: underline; }
-    .wa-wave { display: inline-block; animation: wa-wave 1.6s ease-in-out infinite; transform-origin: 70% 70%; }
-    @keyframes wa-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-    @keyframes wa-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
-    @keyframes wa-wave { 0%{transform:rotate(0)} 10%{transform:rotate(14deg)} 20%{transform:rotate(-8deg)} 30%{transform:rotate(14deg)} 40%{transform:rotate(-4deg)} 50%{transform:rotate(10deg)} 60%,100%{transform:rotate(0)} }
-    @media (max-width: 520px) { #wa-card { right: 0; bottom: 76px; width: min(92vw, 360px); } }
-
-    /* =====================================================================
-       OPENING — photo frame that expands with the scroll
-       Plain HTML/CSS/JS version of ScrollExpand from React Bits
-       (reactbits.dev). Without JavaScript, or with reduced motion on, it is
-       a normal full-width photo with the same content and no pinning.
-    ===================================================================== */
-    html { scroll-padding-top: 96px; }
-    .expand { --frame-x: 18%; --frame-y: 17%; --frame-r: 20px; background: var(--cream); color: var(--white); }
-    .expand-stage {
-      position: relative; overflow: hidden;
-      min-height: 100vh; min-height: 100svh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
-      padding: 120px 24px 72px; text-align: center;
-    }
-    .expand-frame { position: absolute; inset: 0; background: var(--stone); }
-    .expand-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
-    .expand-scrim { position: absolute; inset: 0; background: rgba(30,30,27,.56); }
-    .expand h1 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, min(5.57vw, 10.01vh), 80px);
-      font-weight: 400; line-height: 1.02; letter-spacing: -.015em;
-    }
-    .expand h1 span { display: block; animation: expand-rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
-    .expand h1 span:nth-child(1) { animation-delay: .08s; }
-    .expand h1 span:nth-child(2) { animation-delay: .26s; }
-    .expand h1 span:nth-child(3) { animation-delay: .44s; }
-    @keyframes expand-rise { from { opacity: 0; transform: translateY(20px); } }
-    .expand-title, .expand-content { position: relative; }
-    .expand-title .expand-enquire { display: none; margin-top: 30px; }
-    .expand-lead { max-width: 27em; margin: 0 auto; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; text-wrap: balance; }
-    .expand-actions { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; }
-    .expand-enquire {
-      display: inline-flex; align-items: center; min-height: 50px; padding: 0 28px;
-      background: var(--cream); color: var(--ink);
-      font-size: 15px; font-weight: 400; border-radius: 8px; transition: background .2s;
-    }
-    .expand-enquire:hover { background: var(--parch); }
-    .expand-explore { display: inline-flex; align-items: center; min-height: 50px; font-size: 15px; font-weight: 400; }
-    .expand-explore, .expand-places a:hover { text-decoration: underline; text-decoration-color: var(--gold-lt); text-decoration-thickness: 1px; text-underline-offset: 7px; }
-    .expand-places { margin-top: 44px; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(24px, 3.4vw, 48px); }
-    .expand-places a { display: inline-flex; align-items: center; min-height: 48px; font-family: var(--font-display); font-size: clamp(19px, 1.83vw, 24px); font-weight: 400; }
-    .expand a:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; border-radius: 6px; }
-    .expand-hint { display: none; }
-
-    /* Scroll-driven version, switched on by the script */
-    .expand.is-live { height: 255vh; height: 255lvh; }
-    .expand.is-live .expand-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; padding: 0; }
-    .expand.is-live .expand-frame { clip-path: inset(var(--frame-y) var(--frame-x) round var(--frame-r)); will-change: clip-path; }
-    .expand.is-live .expand-frame img { transform: scale(1.35); will-change: transform; }
-    .expand.is-live .expand-scrim { opacity: .8; }
-    .expand.is-live .expand-title,
-    .expand.is-live .expand-content {
-      position: absolute; inset: 0; padding: 0 24px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      will-change: opacity, transform;
-    }
-    .expand.is-live .expand-title .expand-enquire { display: inline-flex; }
-    .expand.is-live .expand-content { padding-top: 60px; opacity: 0; visibility: hidden; }
-    .expand.is-live .expand-hint {
-      display: block; position: absolute; left: 0; right: 0;
-      bottom: 28px; bottom: calc(100lvh - 100svh + 28px);
-      font-size: 15px; color: var(--warm); pointer-events: none;
-    }
-
-    @media (max-width: 768px) {
-      .expand { --frame-x: 7%; --frame-y: 14%; }
-      .expand h1 { font-size: clamp(35px, 10.79vw, 59px); }
-      .expand-places { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 28px; }
-      .expand-places a { font-size: 21px; }
-      .expand-places li:last-child { grid-column: 1 / -1; }
-    }
-    @media (max-height: 520px) and (orientation: landscape) {
-      .expand { --frame-y: 6%; }
-      .expand h1 { font-size: 33px; }
-      .expand.is-live .expand-title { padding-top: 62px; }
-      .expand.is-live .expand-title .expand-enquire { margin-top: 18px; }
-      .expand.is-live .expand-hint { display: none; }
-      .expand-places { margin-top: 16px; }
-    }
-
-    html.menu-lock { overflow: hidden; }
-
-    /* Reduced motion: nothing on this page moves by itself */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      #wa-card.show { opacity: 1; transform: none; }
-    }
-
-    /* =====================================================================
-       HOME MESSAGE (unchanged)
-    ===================================================================== */
-    .home-message-wrapper { background: var(--sand); width: 100%; }
-    .home-message { max-width: 1200px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) 20px; }
-    .home-message-inner { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-    .home-message-left { flex: 1 1 300px; }
-    .home-message-left h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 3.31vw, 38px);
-      font-weight: 400; line-height: 1.2; color: var(--dark);
-    }
-    .type::after { content: ""; display: inline-block; width: .42em; height: .95em; vertical-align: -.12em; margin-left: 4px; background: currentColor; animation: blink 1s steps(1) infinite; color: var(--primary); }
-    .type.done::after { animation: none; opacity: 0; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .home-message-right { flex: 1 1 440px; }
-    .home-message-right p { font-size: 15px; line-height: 1.75; color: var(--dark); margin-bottom: 14px; }
-    .home-message-right p:last-child { margin-bottom: 0; }
-    @media (max-width: 768px) {
-      .home-message-inner { flex-direction: column; gap: 16px; align-items: flex-start; }
-      .home-message-left { flex: 0 0 auto; width: 100%; min-width: 0; }
-      .home-message-right { flex: 0 0 auto; width: 100%; min-width: 0; }
-      .home-message-left h2 { font-size: clamp(23px, 6.09vw, 30px); }
-    }
-
-    /* =====================================================================
-       ABOUT US (unchanged)
-    ===================================================================== */
-    .about-us-section { background: var(--white); padding: clamp(56px, 7vw, 96px) 20px; }
-    .about-us-wrap { max-width: 1200px; margin: 0 auto; text-align: center; }
-    .section-title { font-family: var(--font-display); font-size: clamp(28px, 3.65vw, 45px); font-weight: 400; color: var(--dark); margin-bottom: 16px; }
-    .about-lead { font-size: 15px; line-height: 1.75; color: var(--accent); max-width: 860px; margin: 0 auto 40px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto 16px; }
-    @media (max-width: 640px) { .stats-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-    .stat-card { display: flex; align-items: center; gap: 16px; padding: 24px; border: 1.5px solid rgba(107,107,80,.4); border-radius: 16px; box-shadow: 0 0 0 3px rgba(107,107,80,.07), 0 12px 28px rgba(107,107,80,.12); background: transparent; text-align: left; }
-    .stat-icon { color: var(--primary); background: rgba(75,75,56,.08); border-radius: 12px; width: 52px; height: 52px; display: grid; place-items: center; flex: 0 0 52px; }
-    .stat-number { font-family: var(--font-display); font-size: clamp(24px, 3.48vw, 35px); font-weight: 400; color: var(--dark); line-height: 1.1; }
-    .stat-label { font-size: 15px; color: var(--accent); margin-top: 4px; }
-    .as-of-text { font-size: 14px; font-style: normal; color: var(--muted); margin-top: 12px; }
-
-    /* =====================================================================
-       PROPERTIES SLIDER (unchanged)
-    ===================================================================== */
-    #properties-section { background: var(--white); padding: clamp(56px, 7vw, 96px) 0; }
-    #properties-section .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .props-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px; margin-bottom: 48px; }
-    .props-header-left { flex: 1 1 320px; }
-    .props-header-right { flex: 1 1 480px; max-width: 580px; }
-    .eyebrow { font-size: 12px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-    .props-header-left .section-title { text-align: left; margin-bottom: 4px; }
-    .lead { font-size: 15px; line-height: 1.75; color: var(--muted); margin-bottom: 10px; }
-    .ps-wrap { position: relative; }
-    /* Without the script this is a plain row that scrolls sideways */
-    .ps-viewport { overflow-x: auto; overflow-y: hidden; }
-    .ps-viewport.is-live { overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
-    .ps-viewport.is-dragging, .ps-viewport.is-dragging a { cursor: grabbing; }
-    .ps-track { display: flex; align-items: stretch; width: max-content; }
-    .ps-viewport.is-live .ps-track { will-change: transform; }
-    .slide { flex: 0 0 294px; padding: 0 12px; }
-    .slide a { text-decoration: none; color: inherit; display: block; -webkit-user-drag: none; }
-    .slide img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; display: block; transition: transform .4s ease; }
-    .slide a:hover img { transform: scale(1.02); }
-    .caption { display: flex; align-items: center; gap: 6px; font-size: 15px; margin-top: 8px; }
-    .caption .name { font-weight: 400; color: var(--dark); }
-    .caption .dot { color: var(--muted); }
-    .caption .walk { color: var(--muted); }
-    .ps-nav { position: absolute; top: 140px; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #ddd; background: var(--white); color: var(--dark); display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.10); cursor: pointer; font-size: 22px; line-height: 1; transition: border-color .2s, box-shadow .2s; z-index: 3; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
-    .ps-nav:hover { border-color: var(--dark); box-shadow: 0 4px 14px rgba(0,0,0,.15); }
-    .ps-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .ps-nav[hidden], .ps-bar[hidden] { display: none; }
-    .ps-prev { left: -14px; }
-    .ps-next { right: -14px; }
-    /* Which of the five photos is in the centre */
-    .ps-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 360px; margin: 28px auto 0; }
-    .ps-bar span { height: 3px; border-radius: 2px; background: #ddd8ca; }
-    .ps-bar span.is-current { background: var(--stone); }
-    .ps-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-    @media (max-width: 768px) {
-      .ps-viewport { margin: 0 -16px; }
-      .slide { flex: 0 0 calc(min(72vw, 260px) + 14px); padding: 0 7px; }
-      .slide img { height: 200px; border-radius: 10px; }
-      .caption { font-size: 14px; }
-      .ps-nav { top: 100px; }
-      .ps-prev { left: -8px; }
-      .ps-next { right: -8px; }
-      .ps-bar { margin-top: 20px; }
-    }
-
-    /* =====================================================================
-       THE BLISS WAY (unchanged)
-    ===================================================================== */
-    #bliss-way { background: var(--charcoal); padding: clamp(56px, 7vw, 96px) 20px; text-align: center; }
-    #bliss-way h2 { font-family: var(--font-display); font-size: clamp(26px, 3.48vw, 42px); font-weight: 400; color: var(--white); margin-bottom: 12px; }
-    .bliss-subtext { font-size: 15px; color: rgba(255,255,255,.65); max-width: 560px; margin: 0 auto 52px; }
-    .bliss-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px; max-width: 1100px; margin: 0 auto; }
-    .feature-box { text-align: center; }
-    .feature-box h4 { font-size: 16px; font-weight: 400; color: var(--white); margin-bottom: 8px; }
-    .feature-box p { font-size: 15px; color: rgba(255,255,255,.6); line-height: 1.55; }
-
-    /* =====================================================================
-       REVIEWS (unchanged)
-    ===================================================================== */
-    #reviews-banner { background: var(--white); padding: clamp(56px, 7vw, 88px) 0; overflow: hidden; }
-    .reviews-wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; position: relative; }
-    .reviews-title { font-family: var(--font-display); font-size: clamp(24px, 3.13vw, 37px); font-weight: 400; text-align: center; margin-bottom: 8px; color: var(--dark); }
-    .reviews-sub { color: var(--muted); text-align: center; margin-bottom: 36px; font-size: 15px; }
-    .slider { position: relative; overflow: hidden; }
-    .slides { display: flex; transition: transform .55s cubic-bezier(.4,0,.2,1); }
-    .rb-card { min-width: 100%; padding: 10px 40px; }
-    .rb-grid { display: grid; grid-template-columns: 1fr 180px 180px; align-items: center; gap: 20px; min-height: 160px; padding: 28px 32px; background: var(--sand); border-radius: 18px; }
-    .rb-quote { font-family: var(--font-display); font-size: 17px; line-height: 1.6; font-style: normal; color: var(--dark); }
-    .rb-center { text-align: center; display: flex; flex-direction: column; gap: 6px; }
-    .rb-name { font-weight: 400; font-size: 18px; color: var(--dark); }
-    .rb-date { color: var(--muted); font-size: 15px; }
-    .rb-flag img { width: 120px; height: auto; display: block; margin: 0 auto; }
-    .rb-src { text-align: right; margin-top: 12px; }
-    .rb-src img { width: 100px; margin-left: auto; opacity: .8; }
-    .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: transparent; border: 0; color: var(--dark); cursor: pointer; z-index: 2; display: flex; align-items: center; justify-content: center; opacity: .75; transition: opacity .2s, transform .2s; }
-    .arrow:hover { opacity: 1; transform: translateY(-50%) scale(1.08); }
-    .arrow.left { left: 2px; }
-    .arrow.right { right: 2px; }
-    .rb-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
-    .rb-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--sand); border: 1.5px solid var(--accent); cursor: pointer; transition: background .2s, transform .2s; }
-    .rb-dot.active { background: var(--accent); transform: scale(1.25); }
-    @media (max-width: 860px) {
-      .rb-grid { grid-template-columns: 1fr; text-align: center; }
-      .rb-flag img { margin: 0 auto; }
-      .rb-src { text-align: center; }
-      .rb-src img { margin: 0 auto; }
-      .rb-card { padding: 10px 20px; }
-    }
-
-    /* =====================================================================
-       FAQ (unchanged)
-    ===================================================================== */
-    #faq { background: #f3f3f4; padding: clamp(56px, 7vw, 96px) 20px; }
-    .faq-inner { max-width: 860px; margin: 0 auto; }
-    .faq-eyebrow { font-size: 12px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 8px; }
-    #faq-title { font-family: var(--font-display); font-size: clamp(24px, 3.31vw, 37px); font-weight: 400; text-align: center; margin-bottom: 10px; color: var(--dark); }
-    .faq-sub { text-align: center; color: var(--muted); margin-bottom: 36px; font-size: 15px; }
-    .faq-list { display: grid; gap: 12px; }
-    .faq-item { background: var(--white); border: 1px solid rgba(0,0,0,.09); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,.06); overflow: hidden; }
-    summary::-webkit-details-marker { display: none; }
-    summary::marker { display: none; }
-    .faq-q { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; list-style: none; }
-    .faq-icon { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: #f1f5f9; color: var(--primary); }
-    .faq-item[open]    .faq-question { flex: 1; font-size: 15px; color: var(--dark); font-weight: 400; }
-    .faq-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
-    .faq-item[open] .faq-content { grid-template-rows: 1fr; }
-    .faq-content > div { overflow: hidden; }
-    .faq-a { padding: 0 18px 18px 64px; font-size: 15px; color: #374151; line-height: 1.65; }
-    .faq-a p { margin-bottom: 8px; }
-    .faq-divider { height: 1px; background: rgba(0,0,0,.06); margin: 0 18px 12px; }
-    .faq-help { text-align: center; margin-top: 24px; color: var(--muted); font-size: 15px; }
-    .faq-help a { color: var(--dark); font-weight: 400; border-bottom: 1px dashed rgba(0,0,0,.3); }
-
-    /* =====================================================================
-       NEWSLETTER (unchanged)
-    ===================================================================== */
-    .newsletter-section { background: var(--white); padding: clamp(56px, 7vw, 96px) 20px; }
-    .newsletter-content { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); align-items: flex-start; }
-    .newsletter-text { flex: 1; min-width: 240px; }
-    .newsletter-text .label { font-size: 12px; font-weight: 400; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-    .newsletter-text h2 { font-family: var(--font-display); font-size: clamp(23px, 3.13vw, 35px); font-weight: 400; color: var(--dark); margin-bottom: 10px; }
-    .newsletter-text p { font-size: 15px; color: var(--muted); }
-    .newsletter-form { flex: 2; min-width: 280px; display: flex; flex-direction: column; gap: 16px; }
-    .newsletter-form .input-group { display: flex; gap: 20px; flex-wrap: wrap; }
-    .newsletter-form .input-group input { flex: 1 1 200px; }
-    .newsletter-form input[type="text"], .newsletter-form input[type="email"] { width: 100%; padding: 12px 4px 10px; border: none; border-bottom: 2px solid rgba(0,0,0,.2); background: transparent; color: var(--dark); font-size: 16px; font-family: var(--font-body); outline: none; transition: border-color .2s; }
-    .newsletter-form input:focus { border-color: var(--primary); }
-    .newsletter-form input::placeholder { color: rgba(0,0,0,.4); }
-    .disclaimer { font-size: 13px; color: var(--muted); }
-    .disclaimer a { color: var(--dark); font-weight: 400; }
-    .nl-btn { background: var(--primary); color: var(--white); font-weight: 400; font-size: 15px; font-family: var(--font-body); padding: 12px 28px; border: none; cursor: pointer; border-radius: 8px; align-self: flex-start; box-shadow: 0 8px 18px rgba(0,0,0,.12); transition: background .2s, transform .15s, box-shadow .2s; }
-    .nl-btn:hover { background: var(--dark); transform: translateY(-1px); box-shadow: 0 12px 24px rgba(0,0,0,.16); }
-    .nl-hp { position: absolute; left: -10000px; opacity: 0; }
-    .nl-status { font-size: 14px; min-height: 1.2em; }
-    .nl-status.ok { color: #1f6d3b; }
-    .nl-status.err { color: #8b2e2e; }
-    @media (max-width: 768px) {
-      .newsletter-section { padding: 44px 20px; }
-      .newsletter-content { flex-direction: column; gap: 20px; }
-      .newsletter-text { flex: 0 0 auto; width: 100%; min-width: 0; }
-      .newsletter-text h2 { font-size: clamp(21px, 5.22vw, 26px); margin-bottom: 6px; }
-      .newsletter-form { flex: 0 0 auto; width: 100%; min-width: 0; gap: 12px; }
-      .newsletter-form .input-group { flex-direction: column; gap: 12px; }
-      .newsletter-form .input-group input { flex: none; width: 100%; }
-      .newsletter-form input[type="text"], .newsletter-form input[type="email"] { padding: 10px 4px 8px; }
-      .nl-btn { width: 100%; text-align: center; padding: 14px; align-self: stretch; }
-    }
-
-    /* =====================================================================
-       FOOTER — dark stone, matches paddington.html exactly
-    ===================================================================== */
-    footer {
-      background: var(--stone);
-      color: rgba(255,255,255,.7);
-      padding: 56px 20px 28px;
-    }
-    .footer-container {
-      max-width: 1240px;
-      margin: 0 auto 18px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 40px;
-      align-items: start;
-    }
-    .footer-links-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-    .footer-column h4 {
-      font-family: var(--font-display);
-      font-size: 14px; font-weight: 400;
-      letter-spacing: .1em; text-transform: uppercase;
-      color: var(--gold-lt);
-      margin-bottom: 14px; padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255,255,255,.12);
-    }
-    .footer-column ul { list-style: none; display: grid; gap: 9px; }
-    .footer-column a { font-size: 15px; color: rgba(255,255,255,.62); transition: color .2s; }
-    .footer-column a:hover { color: var(--gold-lt); }
-    .footer-logo-section { text-align: right; display: grid; gap: 14px; justify-items: end; }
-    .footer-logo { opacity: .85; height: auto; }
-    .social-icons { display: flex; gap: 12px; justify-content: flex-end; }
-    .social-icons img { width: 20px; height: 20px; opacity: .55; transition: opacity .2s; }
-    .social-icons img:hover { opacity: .9; }
-    .footer-bottom {
-      max-width: 1240px; margin: 0 auto;
-      padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1);
-      text-align: center; font-size: 14px; color: rgba(255,255,255,.35);
-    }
-    @media (max-width: 700px) {
-      .footer-container { grid-template-columns: 1fr; }
-      .footer-links-group { grid-template-columns: 1fr 1fr; }
-      .footer-logo-section { text-align: left; justify-items: start; }
-      .social-icons { justify-content: flex-start; }
-    }
-
-    /* =====================================================================
-       MOBILE OPTIMISATION — iPhone (≤430px) + general phone (≤768px)
-       Covers: safe areas, tap targets, type scale, spacing, all sections
-    ===================================================================== */
-
-    /* ── Safe area + body ── */
-    @supports (padding-bottom: env(safe-area-inset-bottom)) {
-      body { padding-bottom: env(safe-area-inset-bottom); }
-    }
-
-    @media (max-width: 768px) {
-
-      /* ── Header: tighter pill on phone ── */
-      header { padding: 8px 12px; }
-      .header-inner { padding: 11px 16px; border-radius: 14px; gap: 12px; }
-      .logo { font-size: 17px; }
-
-      /* ── Home message: stack cleanly ── */
-      .home-message { padding: 44px 20px; }
-      .home-message-inner { gap: 16px; }
-      .home-message-left h2 { font-size: clamp(23px, 6.09vw, 30px); }
-      .home-message-right p { font-size: 15px; }
-
-      /* ── About section ── */
-      .about-us-section { padding: 52px 20px; }
-      .about-lead { font-size: 15px; margin-bottom: 28px; }
-
-      /* ── Stat cards: full width single column on phones ── */
-      .stats-grid { grid-template-columns: 1fr !important; gap: 14px; }
-      .stat-card { padding: 18px 20px; border-radius: 14px; }
-      .stat-icon { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px; }
-      .stat-number { font-size: clamp(23px, 5.22vw, 30px); }
-
-      /* ── Properties section header: stack ── */
-      #properties-section { padding: 48px 0; }
-      #properties-section .container { padding: 0 16px; }
-      .props-header { gap: 16px; margin-bottom: 28px; }
-      .props-header-left .section-title { font-size: clamp(23px, 5.66vw, 31px); }
-      .lead { font-size: 15px; }
-
-      /* ── Bliss Way: 2-col grid on phone ── */
-      #bliss-way { padding: 52px 20px; }
-      #bliss-way h2 { font-size: clamp(23px, 5.66vw, 31px); margin-bottom: 8px; }
-      .bliss-subtext { font-size: 15px; margin-bottom: 36px; }
-      .bliss-features {
-        grid-template-columns: 1fr 1fr;
-        gap: 28px 20px;
-      }
-      .feature-box h4 { font-size: 14px; }
-      .feature-box p { font-size: 13px; line-height: 1.5; }
-
-      /* ── Reviews: tighter card ── */
-      #reviews-banner { padding: 48px 0; }
-      .reviews-title { font-size: clamp(21px, 5.22vw, 28px); }
-      .rb-card { padding: 8px 12px; }
-      .rb-grid {
-        padding: 20px 18px;
-        border-radius: 14px;
-        gap: 14px;
-      }
-      .rb-quote { font-size: 15px; line-height: 1.55; }
-      .rb-name { font-size: 15px; }
-      /* hide flag on small phones — saves space */
-      .rb-flag { display: none; }
-      /* keep arrow buttons large enough to tap */
-      .arrow { width: 44px; height: 44px; }
-      .arrow.left { left: 0; }
-      .arrow.right { right: 0; }
-
-      /* ── FAQ: larger tap targets ── */
-      #faq { padding: 48px 16px; }
-      .faq-q { padding: 16px 14px; gap: 10px; }
-      .faq-question { font-size: 15px; }
-      .faq-icon { width: 30px; height: 30px; flex: 0 0 30px; }
-      .faq-a { padding: 0 14px 16px 52px; font-size: 14.5px; }
-
-      /* ── Footer ── */
-      footer { padding: 44px 20px 32px; }
-      .footer-column h4 { font-size: 13px; }
-      .footer-column a { font-size: 15px; padding: 4px 0; display: inline-block; }
-      .footer-logo { width: 160px; }
-      .social-icons img { width: 22px; height: 22px; opacity: .7; }
-      .footer-bottom { font-size: 13px; margin-top: 28px; }
-
-      /* ── WhatsApp: smaller on phone, stays out of the way ── */
-      #wa-widget { right: 14px; bottom: 14px; }
-      #wa-fab { width: 52px; height: 52px; }
-      #wa-fab svg { width: 26px; height: 26px; }
-    }
-
-    /* ── iPhone-specific: very small screens (≤390px SE/mini) ── */
-    @media (max-width: 390px) {
-      .home-message { padding: 36px 16px; }
-      .home-message-left h2 { font-size: 21px; }
-      .bliss-features { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
-      .feature-box p { display: none; } /* text too tight; icon+title enough */
-      .stat-card { flex-direction: column; text-align: center; gap: 10px; }
-      .stat-icon { margin: 0 auto; }
-    }
-
-    /* ── Ensure no horizontal overflow on any phone ── */
-    @media (max-width: 768px) {
-      html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; } /* clip: hidden would break the pinned opening */
-      * { -webkit-tap-highlight-color: transparent; } /* remove grey flash on tap */
-    }
-
-    /* ═══ INDEX MOBILE POLISH (supplement) ══════════════════════ */
-    *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
-    button, a { touch-action: manipulation; }
-    input, select, textarea { font-size: max(16px, 1em); }
-    footer { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
-    #wa-widget { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
   <script src="js/whatsapp.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
-<body>
 
-<!-- ═══════════════════════════════════════════════════════════
-     HEADER — glassmorphic pill (matches paddington.html)
-════════════════════════════════════════════════════════════ -->
+<body class="over-photo">
+
 <header id="site-header">
   <div class="header-inner">
     <a href="/" class="logo">Bliss Living</a>
     <div class="spacer"></div>
-    <nav class="main-nav" aria-label="Primary">
+    <nav class="main-nav">
       <ul>
         <li class="has-dropdown">
           <a href="#">Locations<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
@@ -817,418 +82,197 @@
   </div>
 </aside>
 
-<!-- ═══════════════════════════════════════════════════════════
-     WHATSAPP (unchanged)
-════════════════════════════════════════════════════════════ -->
+<main>
+  <section class="hero on-photo" aria-labelledby="opening-title">
+    <picture><source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="img/site/opening-phone.avif"><source media="(max-aspect-ratio: 3/4)" srcset="img/site/opening-phone.webp"><source type="image/avif" srcset="img/property4/gh6/web-main-840.avif 840w, img/property4/gh6/web-main-1200.avif 1200w, img/property4/gh6/web-main-1800.avif 1800w" sizes="max(100vw, 150vh)"><img src="img/property4/gh6/web-main-1200.webp" srcset="img/property4/gh6/web-main-840.webp 840w, img/property4/gh6/web-main-1200.webp 1200w, img/property4/gh6/web-main-1800.webp 1800w" sizes="max(100vw, 150vh)" width="1800" height="1200" alt="Bedroom at The Wimbledon Residence, with a blue throw, folded towels and bedside lamps" fetchpriority="high"></picture>
+    <div class="wrap">
+      <h1 id="opening-title"><span>Feel at home </span><span>in the heart </span><span>of London</span></h1>
+      <div>
+        <p>Fully furnished serviced apartments for short stays, whether you're here for business or leisure.</p>
+        <div class="go">
+          <a class="solid" href="/book">Enquire about a stay</a>
+          <a class="text-link" href="#properties-section">See our properties</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="properties-section" aria-labelledby="places-title">
+    <div class="wrap">
+      <div class="places-head">
+        <div>
+          <p class="label">Explore your next stay</p>
+          <h2 class="big" id="places-title">Our Properties</h2>
+        </div>
+        <div>
+          <p class="label">Where We Are</p>
+          <p>Bliss Living properties place you right where the city comes alive — within walking distance of iconic attractions, vibrant dining, and cultural landmarks.</p>
+          <p>Perfectly positioned and thoughtfully designed, each stay offers the comfort of a peaceful escape, with the best of London just moments away.</p>
+        </div>
+      </div>
+      <div class="places">
+        <a class="place" href="/maida-vale">
+          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property/1-840.avif 840w, img/property/1-1200.avif 1200w, img/property/1-1800.avif 1800w" sizes="(max-width: 600px) 100vw, (max-width: 1400px) 66vw, 930px"><img src="img/property/1-1200.webp" srcset="img/property/1-840.webp 840w, img/property/1-1200.webp 1200w, img/property/1-1800.webp 1800w" sizes="(max-width: 600px) 100vw, (max-width: 1400px) 66vw, 930px" width="1800" height="1200" alt="Living and dining room at the Maida Vale apartment" loading="lazy"></picture></span>
+          <span class="place-name"><h3>Maida Vale</h3><span>1 apartment</span></span>
+        </a>
+        <a class="place" href="/paddington">
+          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property1/f1/web-1-840.avif 840w, img/property1/f1/web-1-1200.avif 1200w, img/property1/f1/web-1-1800.avif 1800w" sizes="(max-width: 600px) 64vw, (max-width: 1400px) 62vw, 860px"><img src="img/property1/f1/web-1-1200.webp" srcset="img/property1/f1/web-1-840.webp 840w, img/property1/f1/web-1-1200.webp 1200w, img/property1/f1/web-1-1800.webp 1800w" sizes="(max-width: 600px) 64vw, (max-width: 1400px) 62vw, 860px" width="1800" height="1200" alt="Living room with tall windows in Paddington" loading="lazy"></picture></span>
+          <span class="place-name"><h3>Paddington</h3><span>2 apartments</span></span>
+        </a>
+        <a class="place" href="/nine-elms">
+          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property2/flatk/web-1-840.avif 840w, img/property2/flatk/web-1-1200.avif 1200w, img/property2/flatk/web-1-1800.avif 1800w" sizes="(max-width: 600px) 64vw, (max-width: 1400px) 54vw, 750px"><img src="img/property2/flatk/web-1-1200.webp" srcset="img/property2/flatk/web-1-840.webp 840w, img/property2/flatk/web-1-1200.webp 1200w, img/property2/flatk/web-1-1800.webp 1800w" sizes="(max-width: 600px) 64vw, (max-width: 1400px) 54vw, 750px" width="1800" height="1200" alt="Living room with a stone wall and orange sofa in Nine Elms" loading="lazy"></picture></span>
+          <span class="place-name"><h3>Nine Elms</h3><span>3 apartments</span></span>
+        </a>
+        <a class="place" href="/kennington">
+          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property3/web-6-840.avif 840w, img/property3/web-6-1200.avif 1200w, img/property3/web-6-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 780px"><img src="img/property3/web-6-1200.webp" srcset="img/property3/web-6-840.webp 840w, img/property3/web-6-1200.webp 1200w, img/property3/web-6-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 780px" width="1800" height="1200" alt="Living room with a green sofa in Kennington" loading="lazy"></picture></span>
+          <span class="place-name"><h3>Kennington</h3><span>1 apartment</span></span>
+        </a>
+        <a class="place" href="/wimbledon">
+          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property4/f2145art/web-main-840.avif 840w, img/property4/f2145art/web-main-1200.avif 1200w, img/property4/f2145art/web-main-1800.avif 1800w" sizes="(max-width: 600px) 100vw, (max-width: 1400px) 96vw, 1320px"><img src="img/property4/f2145art/web-main-1200.webp" srcset="img/property4/f2145art/web-main-840.webp 840w, img/property4/f2145art/web-main-1200.webp 1200w, img/property4/f2145art/web-main-1800.webp 1800w" sizes="(max-width: 600px) 100vw, (max-width: 1400px) 96vw, 1320px" width="1800" height="1200" alt="Living room with a large wall clock in Wimbledon" loading="lazy"></picture></span>
+          <span class="place-name"><h3>Wimbledon</h3><span>5 apartments</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band about" id="about-us" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-top">
+        <div class="pair">
+          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property1/f1/web-4-840.avif 840w, img/property1/f1/web-4-1200.avif 1200w, img/property1/f1/web-4-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 860px"><img src="img/property1/f1/web-4-1200.webp" srcset="img/property1/f1/web-4-840.webp 840w, img/property1/f1/web-4-1200.webp 1200w, img/property1/f1/web-4-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 860px" width="1800" height="1200" alt="Dining table by the windows at Paddington Heights" loading="lazy"></picture></span>
+          <span class="photo"><picture><source type="image/avif" srcset="img/property4/gh6/web-13-480.avif 480w, img/property4/gh6/web-13-840.avif 840w" sizes="(max-width: 900px) 62vw, 420px"><img src="img/property4/gh6/web-13-840.webp" srcset="img/property4/gh6/web-13-480.webp 480w, img/property4/gh6/web-13-840.webp 840w" sizes="(max-width: 900px) 62vw, 420px" width="1800" height="1200" alt="Bed with a wood-panelled wall at The Wimbledon Residence" loading="lazy"></picture></span>
+        </div>
+        <div>
+          <p class="label">About Us</p>
+          <h2 class="big" id="about-title">A Home Away From Home</h2>
+          <p>At Bliss Living, we are dedicated to providing exceptional, short-term accommodations in the heart of London. With a focus on comfort, quality, and convenience, we offer a range of thoughtfully curated properties to suit any traveller, whether on business or leisure.</p>
+          <p>Enjoy the comfort, serenity, and convenience of fully furnished apartments with hotel-style amenities in prime central London.</p>
+          <p>Whether you're here for business or leisure, we're committed to delivering a seamless and memorable stay that truly feels like home.</p>
+        </div>
+      </div>
+      <div class="figures">
+        <p><b>5,894+</b><span>Guests hosted</span></p>
+        <p><b>7,637+</b><span>Nights hosted</span></p>
+        <p><b>4+</b><span>Years hosting</span></p>
+      </div>
+      <p class="as-of">As of 28 December 2026</p>
+    </div>
+  </section>
+
+  <section class="band way" aria-labelledby="way-title">
+    <div class="wrap">
+      <div class="way-head">
+        <h2 class="big" id="way-title">The Bliss Way</h2>
+        <p>A collection of thoughtful touches that make every stay feel like home.</p>
+      </div>
+      <ul class="benefits" id="benefits">
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#chair"></use></svg><h3>Fully Furnished Apartments</h3><p>Comfortable beds, stylish living spaces, and everything you need to unwind.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#skillet"></use></svg><h3>Fully Equipped Kitchen</h3><p>Cook up your favourites anytime with our modern kitchen essentials.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#wifi"></use></svg><h3>Fast Wi-Fi</h3><p>Unlimited high-speed internet for work, streaming, and everything in between.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#key"></use></svg><h3>Self Check-In</h3><p>Flexible arrival with keypad access or smart locks — arrive on your own time.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#support_agent"></use></svg><h3>24/7 Guest Support</h3><p>Always-on help and guidance — your comfort is our priority.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#dry_cleaning"></use></svg><h3>Fresh Linens &amp; Towels</h3><p>Hotel quality bedding and towels, always freshly prepared for your stay.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#soap"></use></svg><h3>Toiletries Provided</h3><p>Shampoo, soap, and more — all ready for your arrival so you can travel lighter.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#thermostat"></use></svg><h3>Comfort Control</h3><p>Adjust the space to your preference — cool, calm, and perfectly cosy.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#explore"></use></svg><h3>Prime Central Locations</h3><p>Stay close to top attractions, restaurants, and transport links.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#local_laundry_service"></use></svg><h3>Laundry Facilities</h3><p>In-unit washer/dryer for longer, more comfortable stays.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#location_city"></use></svg><h3>Heart of the City</h3><p>Be in the centre of it all with everything within walking distance.</p></li>
+        <li><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#cleaning_services"></use></svg><h3>Professional Cleaning</h3><p>Hotel-grade cleaning standards between every single stay.</p></li>
+      </ul>
+      <button class="outline" id="wayAll" type="button" aria-controls="benefits" aria-expanded="false" hidden>View all 12</button>
+    </div>
+  </section>
+
+  <section class="band dark" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="reviews-head">
+        <div>
+          <h2 id="reviews-title">Hear From Our Previous Guests</h2>
+          <p>Real feedback from recent stays.</p>
+        </div>
+        <div class="turn">
+          <button class="round" id="quotePrev" type="button" aria-label="Previous review"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg></button>
+          <output id="quoteCount" aria-live="polite">1 / 7</output>
+          <button class="round" id="quoteNext" type="button" aria-label="Next review"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg></button>
+        </div>
+      </div>
+      <ul class="quotes">
+        <li><blockquote>"I had a wonderful experience staying here. The host was very friendly and incredibly responsive. The apartment itself was spotless — clean, well-maintained, and exactly as described. I'd happily stay again and definitely recommend it!"</blockquote><p class="who"><img class="flag" src="flags/1.png" alt="UK" width="30" height="20" loading="lazy"><span>Luke</span><time>May 2025</time><img class="from" src="logos/booking.png" alt="Booking.com" height="24" loading="lazy"></p></li>
+        <li><blockquote>"This apartment is a real gem! We had a wonderful time here and will definitely come back. The location is simply great — close to everything, an ideal base for sightseeing. The apartment offers all the amenities you could need."</blockquote><p class="who"><img class="flag" src="flags/2.png" alt="Poland" width="30" height="20" loading="lazy"><span>Kalina</span><time>May 2025</time><img class="from" src="logos/booking.png" alt="Booking.com" height="24" loading="lazy"></p></li>
+        <li><blockquote>"Spent one night at Nine Elms — booked last minute but everything was perfect. The apartment was very clean and comfortable, the location ideal, and the host quick to respond. Good price and great location, would recommend."</blockquote><p class="who"><img class="flag" src="flags/3.png" alt="Guest" width="30" height="20" loading="lazy"><span>Yiyin</span><time>Feb 2025</time><img class="from" src="logos/booking.png" alt="Booking.com" height="24" loading="lazy"></p></li>
+        <li><blockquote>"Beautiful apartment with everything you need. The host was very proactive. All parts of the city are easily accessible by metro, bus, taxi, or ferry. There are excellent restaurants and supermarkets nearby. Highly recommended."</blockquote><p class="who"><img class="flag" src="flags/4.png" alt="Spain" width="30" height="20" loading="lazy"><span>David</span><time>Jan 2025</time><img class="from" src="logos/booking.png" alt="Booking.com" height="24" loading="lazy"></p></li>
+        <li><blockquote>"Stayed here for a couple of nights and it was perfect. The space was tidy and had everything I needed. The hosts were really helpful and responsive — we loved the hospitality. Great stay overall!"</blockquote><p class="who"><img class="flag" src="flags/5.png" alt="Malaysia" width="30" height="20" loading="lazy"><span>Rozita</span><time>Apr 2025</time><img class="from" src="logos/booking.png" alt="Booking.com" height="24" loading="lazy"></p></li>
+        <li><blockquote>"Very good place, perfect for staying a few days or longer. The internet is great and all facilities were working fine. The support staff is extremely helpful and always answer very fast. I recommend this place very much!"</blockquote><p class="who"><span>Eduardo</span><time>Jun 2025</time><img class="from" src="logos/airbnb.png" alt="Airbnb" height="24" loading="lazy"></p></li>
+        <li><blockquote>"The flat was really warm and cosy. The rooms and furniture were spotless. Bed was very comfortable. The host responded quickly to my check-in queries and was very welcoming. An ideal place to stay when visiting the area."</blockquote><p class="who"><span>Craig</span><time>Jul 2025</time><img class="from" src="logos/airbnb.png" alt="Airbnb" height="24" loading="lazy"></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band ask" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div>
+        <p class="label">Good to know</p>
+        <h2 class="big" id="faq-title">Frequently Asked Questions</h2>
+        <p>Quick answers to common questions about arriving, access, and flexibility at Bliss Living.</p>
+      </div>
+      <div class="qa">
+        <details><summary>What are your check-in and check-out times?<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></summary><div class="answer"><p>Check-in is from <strong>15:00</strong>, and check-out is by <strong>10:00</strong>.</p><p>Early check-in or late check-out is available for <strong>£15 per hour</strong> (subject to availability). Please contact us in advance to arrange.</p></div></details>
+        <details><summary>How does check-in work?<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></summary><div class="answer"><p>Most stays use <strong>self-service check-in</strong> via a lockbox or smart lock. Access details are sent to you via <strong>WhatsApp</strong> before arrival.</p></div></details>
+        <details><summary>Can I cancel or change my booking?<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></summary><div class="answer"><p>Yes — policies depend on your booking type. Please check your confirmation email or contact us and we'll be happy to help.</p></div></details>
+        <details><summary>Do I need to provide ID at check-in?<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></summary><div class="answer"><p>Yes, a valid ID with <strong>proof of address</strong> is required. You may also be asked to show your booking confirmation.</p></div></details>
+        <details><summary>Can I store luggage before check-in or after check-out?<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></summary><div class="answer"><p>Yes, luggage drop-off is available for <strong>£25</strong> between <strong>11:00–15:00</strong> (subject to availability). Please contact us in advance to arrange.</p></div></details>
+        <p class="help">Still need help? <a class="text-link" href="https://wa.me/447365208676" target="_blank" rel="noopener">Chat with us on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="last on-photo" aria-labelledby="last-title">
+    <picture><source type="image/avif" srcset="img/property4/glass/web-5-840.avif 840w, img/property4/glass/web-5-1200.avif 1200w, img/property4/glass/web-5-1800.avif 1800w" sizes="max(100vw, 130vh)"><img src="img/property4/glass/web-5-1200.webp" srcset="img/property4/glass/web-5-840.webp 840w, img/property4/glass/web-5-1200.webp 1200w, img/property4/glass/web-5-1800.webp 1800w" sizes="max(100vw, 130vh)" width="1800" height="1200" alt="Table laid by the windows, looking over London from Wimbledon Park" loading="lazy"></picture>
+    <div class="wrap">
+      <h2 class="big" id="last-title">Your perfect London stay starts with us.</h2>
+      <a class="solid" href="/book">Enquire about a stay</a>
+    </div>
+  </section>
+</main>
+
 <div id="wa-widget" aria-live="polite">
-  <a id="wa-fab" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays!%20I%20have%20a%20question." target="_blank" rel="noopener" aria-label="Open WhatsApp chat">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/>
-    </svg>
+  <a id="wa-fab" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays!%20I%20have%20a%20question." target="_blank" rel="noopener" aria-label="WhatsApp chat">
+    <svg viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/></svg>
   </a>
   <div id="wa-card" role="dialog" aria-label="WhatsApp quick chat">
     <button id="wa-close" aria-label="Dismiss"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
     <div class="wa-row">
-      <div class="wa-icon" aria-hidden="true">
+      <div class="wa-icon">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 13.6c-.2-.1-1.1-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.6.7c-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.3.2-.4s0-.3-.1-.5-.5-1.2-.7-1.7c-.2-.4-.4-.3-.6-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.7-.8 1.8s.8 2.1.9 2.2c.1.1 1.5 2.3 3.7 3.3.5.2.9.4 1.2.5.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.3 2 11.6c0 2 .6 3.9 1.6 5.4L2 22l5.1-1.3c1.5.8 3.2 1.2 4.9 1.2 5.5 0 10-4.3 10-9.6S17.5 2 12 2z"/></svg>
       </div>
       <div class="wa-text">
-        <div class="wa-title">Have any questions? Let's chat!<svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#waving_hand"></use></svg></div>
-        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Click here to start a <span class="keep">conversation<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>
+        <div class="wa-title">Have a question?<svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#waving_hand"></use></svg></div>
+        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════
-     OPENING — photo frame that expands with the scroll
-════════════════════════════════════════════════════════════ -->
-<section class="expand" id="expand" aria-labelledby="opening-title">
-  <div class="expand-stage">
-    <div class="expand-frame">
-      <picture>
-        <source media="(max-aspect-ratio: 3/4)" srcset="img/site/opening-phone.webp" type="image/webp">
-        <img src="img/property4/gh6/web-main-1200.webp"
-             srcset="img/property4/gh6/web-main-840.webp 840w, img/property4/gh6/web-main-1200.webp 1200w, img/property4/gh6/web-main-1800.webp 1800w"
-             sizes="max(100vw, 150vh)"
-             alt="Bedroom at The Wimbledon Residence, with a blue throw, folded towels and bedside lamps"
-             width="1800" height="1200" fetchpriority="high">
-      </picture>
-      <div class="expand-scrim"></div>
-    </div>
-    <div class="expand-title">
-      <h1 id="opening-title"><span>Feel at home </span><span>in the heart </span><span>of London</span></h1>
-      <a class="expand-enquire" href="/book">Enquire about a stay</a>
-    </div>
-    <div class="expand-content">
-      <p class="expand-lead">Fully furnished serviced apartments for short stays, whether you're here for business or leisure.</p>
-      <div class="expand-actions">
-        <a class="expand-enquire" href="/book">Enquire about a stay</a>
-        <a class="expand-explore" href="#properties-section">See our properties</a>
-      </div>
-      <ul class="expand-places" aria-label="Our locations">
-        <li><a href="/maida-vale">Maida Vale</a></li>
-        <li><a href="/paddington">Paddington</a></li>
-        <li><a href="/nine-elms">Nine Elms</a></li>
-        <li><a href="/kennington">Kennington</a></li>
-        <li><a href="/wimbledon">Wimbledon</a></li>
-      </ul>
-    </div>
-    <div class="expand-hint" aria-hidden="true">Scroll</div>
-  </div>
-</section>
-<script>
-(function () {
-  const root = document.getElementById('expand');
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const canPin = CSS.supports('overflow', 'clip') && CSS.supports('height', '1lvh'); // older browsers stay static
-  const $ = s => root.querySelector(s);
-  const frame = $('.expand-frame'), photo = $('.expand-frame img'), scrim = $('.expand-scrim'),
-        title = $('.expand-title'), content = $('.expand-content'), hint = $('.expand-hint');
-  const SCROLL = 1.2, SMOOTHING = 0.1, ZOOM = 1.35; // scroll length in screens, follow time in seconds, resting zoom
-  // On computers Lenis already smooths the scroll, so follow it closely instead of smoothing twice
-  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const smoothing = () => mouse.matches && document.documentElement.classList.contains('lenis') ? 0.03 : SMOOTHING;
-  const clamp = v => Math.min(1, Math.max(0, v));
-  const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-  let current = 0, target = 0, raf = 0, last = 0, startX = 18, startY = 17, startR = 20;
-
-  function show(el, opacity, transform) {
-    el.style.opacity = opacity;
-    el.style.transform = transform;
-    el.style.visibility = opacity > 0.01 ? 'visible' : 'hidden';
-  }
-  function apply(p) {
-    const e = ease(0, 1, p), rest = 1 - e;
-    frame.style.clipPath = `inset(${startY * rest}% ${startX * rest}% round ${startR * rest}px)`;
-    photo.style.transform = `scale(${1 + (ZOOM - 1) * rest})`;
-    scrim.style.opacity = 0.8 + 0.2 * e;
-    const out = ease(0.4, 0.75, p), inn = ease(0.68, 1, p), gone = ease(0, 0.12, p);
-    show(title, 1 - out, `translate3d(0, ${-28 * out}px, 0) scale(${1 + 0.06 * out})`);
-    show(content, inn, `translate3d(0, ${18 * (1 - inn)}px, 0)`);
-    show(hint, 1 - gone, `translate3d(0, ${8 * gone}px, 0)`);
-  }
-  function read() {
-    return clamp(-root.getBoundingClientRect().top / (root.firstElementChild.offsetHeight * SCROLL));
-  }
-  function tick(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 1 / 60);
-    last = now;
-    current += (target - current) * (1 - Math.exp(-dt / smoothing()));
-    if (Math.abs(target - current) < 0.0004) current = target;
-    apply(current);
-    raf = current === target ? 0 : requestAnimationFrame(tick);
-  }
-  function onScroll() {
-    target = read();
-    if (!raf && target !== current) { last = performance.now(); raf = requestAnimationFrame(tick); }
-  }
-  function sync() {
-    const css = getComputedStyle(root);
-    startX = parseFloat(css.getPropertyValue('--frame-x'));
-    startY = parseFloat(css.getPropertyValue('--frame-y'));
-    startR = parseFloat(css.getPropertyValue('--frame-r'));
-    current = target = read();
-    apply(current);
-  }
-  function setup() {
-    cancelAnimationFrame(raf); raf = 0;
-    window.removeEventListener('scroll', onScroll);
-    window.removeEventListener('resize', sync);
-    const live = canPin && !motion.matches;
-    root.classList.toggle('is-live', live);
-    if (!live) {
-      [frame, photo, scrim, title, content, hint].forEach(el => el.removeAttribute('style'));
-      return;
-    }
-    sync();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', sync);
-  }
-  setup();
-  motion.addEventListener('change', setup);
-})();
-</script>
-
-<!-- ═══════════════════════════════════════════════════════════
-     HOME MESSAGE (unchanged)
-════════════════════════════════════════════════════════════ -->
-<div class="home-message-wrapper">
-  <section class="home-message">
-    <div class="home-message-inner">
-      <div class="home-message-left reveal">
-        <h2><span id="hm-type" class="type" data-text="A Home Away From Home"></span></h2>
-      </div>
-      <div class="home-message-right reveal" style="--rv-delay:80ms">
-        <p>Enjoy the comfort, serenity, and convenience of fully furnished apartments with hotel-style amenities in prime central London.</p>
-        <p>Whether you're here for business or leisure, we're committed to delivering a seamless and memorable stay that truly feels like home.</p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════
-     ABOUT US (unchanged)
-════════════════════════════════════════════════════════════ -->
-<section id="about-us" class="about-us-section" aria-labelledby="about-title">
-  <div class="about-us-wrap">
-    <h2 id="about-title" class="section-title reveal">About Us</h2>
-    <p class="about-lead reveal">
-      At Bliss Living, we are dedicated to providing exceptional, short-term accommodations in the heart of London. With a focus on comfort, quality, and convenience, we offer a range of thoughtfully curated properties to suit any traveller, whether on business or leisure.
-    </p>
-    <div class="stats-grid">
-      <article class="stat-card reveal">
-        <div class="stat-icon" aria-hidden="true"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg></div>
-        <div class="stat-content">
-          <div class="stat-number"><span class="count" data-target="5894">0</span>+</div>
-          <div class="stat-label">Guests hosted</div>
-        </div>
-      </article>
-      <article class="stat-card reveal" style="transition-delay:.08s">
-        <div class="stat-icon" aria-hidden="true"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bedtime"></use></svg></div>
-        <div class="stat-content">
-          <div class="stat-number"><span class="count" data-target="7637">0</span>+</div>
-          <div class="stat-label">Nights hosted</div>
-        </div>
-      </article>
-      <article class="stat-card reveal" style="transition-delay:.16s">
-        <div class="stat-icon" aria-hidden="true"><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg></div>
-        <div class="stat-content">
-          <div class="stat-number"><span class="count" data-target="4">0</span>+</div>
-          <div class="stat-label">Years hosting</div>
-        </div>
-      </article>
-    </div>
-    <p class="as-of-text">As of 28 December 2026</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     PROPERTIES (unchanged)
-════════════════════════════════════════════════════════════ -->
-<section id="properties-section">
-  <div class="container">
-    <div class="props-header">
-      <div class="props-header-left reveal">
-        <p class="eyebrow">Explore your next stay</p>
-        <h2 class="section-title" style="text-align:left">Our Properties</h2>
-      </div>
-      <div class="props-header-right reveal" style="transition-delay:.1s">
-        <p class="eyebrow">Where We Are</p>
-        <p class="lead">Bliss Living properties place you right where the city comes alive — within walking distance of iconic attractions, vibrant dining, and cultural landmarks.</p>
-        <p class="lead">Perfectly positioned and thoughtfully designed, each stay offers the comfort of a peaceful escape, with the best of London just moments away.</p>
-        <p class="lead" style="margin:0">Your perfect London stay starts with us.</p>
-      </div>
-    </div>
-    <div class="ps-wrap">
-      <div class="ps-viewport" id="psViewport">
-          <div class="ps-track" id="psTrack">
-            <div class="slide"><a href="/maida-vale"><img src="img/property/1-840.webp" srcset="img/property/1-480.webp 480w, img/property/1-840.webp 840w, img/property/1-1200.webp 1200w, img/property/1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Maida Vale" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Maida Vale</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/paddington"><img src="img/property1/f1/web-1-840.webp" srcset="img/property1/f1/web-1-480.webp 480w, img/property1/f1/web-1-840.webp 840w, img/property1/f1/web-1-1200.webp 1200w, img/property1/f1/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Paddington" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Paddington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/nine-elms"><img src="img/property2/web-1-840.webp" srcset="img/property2/web-1-480.webp 480w, img/property2/web-1-840.webp 840w, img/property2/web-1-1200.webp 1200w, img/property2/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Nine Elms" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Nine Elms</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/kennington"><img src="img/property3/web-1-840.webp" srcset="img/property3/web-1-480.webp 480w, img/property3/web-1-840.webp 840w, img/property3/web-1-1200.webp 1200w, img/property3/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Kennington" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Kennington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="/wimbledon"><img src="img/property4/266/web-1-840.webp" srcset="img/property4/266/web-1-480.webp 480w, img/property4/266/web-1-840.webp 840w, img/property4/266/web-1-1200.webp 1200w, img/property4/266/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Wimbledon" loading="lazy" width="270" height="280"><div class="caption"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg><span class="name">Wimbledon</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-          </div>
-      </div>
-      <button class="ps-nav ps-prev" type="button" aria-label="Previous property" hidden><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg></button>
-      <button class="ps-nav ps-next" type="button" aria-label="Next property" hidden><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg></button>
-      <p class="ps-status" id="psStatus" aria-live="polite"></p>
-    </div>
-    <div class="ps-bar" id="psBar" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     THE BLISS WAY (unchanged)
-════════════════════════════════════════════════════════════ -->
-<section id="bliss-way" aria-label="Amenities">
-  <h2 class="reveal">The Bliss Way</h2>
-  <p class="bliss-subtext reveal" style="transition-delay:.08s">A collection of thoughtful touches that make every stay feel like home.</p>
-  <div class="bliss-features">
-    <div class="feature-box reveal"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#chair"></use></svg><h4>Fully Furnished Apartments</h4><p>Comfortable beds, stylish living spaces, and everything you need to unwind.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.05s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#dry_cleaning"></use></svg><h4>Fresh Linens &amp; Towels</h4><p>Hotel quality bedding and towels, always freshly prepared for your stay.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.10s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#soap"></use></svg><h4>Toiletries Provided</h4><p>Shampoo, soap, and more — all ready for your arrival so you can travel lighter.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.15s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#thermostat"></use></svg><h4>Comfort Control</h4><p>Adjust the space to your preference — cool, calm, and perfectly cosy.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.20s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#wifi"></use></svg><h4>Fast Wi-Fi</h4><p>Unlimited high-speed internet for work, streaming, and everything in between.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.25s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#key"></use></svg><h4>Self Check-In</h4><p>Flexible arrival with keypad access or smart locks — arrive on your own time.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.05s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#support_agent"></use></svg><h4>24/7 Guest Support</h4><p>Always-on help and guidance — your comfort is our priority.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.10s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#explore"></use></svg><h4>Prime Central Locations</h4><p>Stay close to top attractions, restaurants, and transport links.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.15s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#local_laundry_service"></use></svg><h4>Laundry Facilities</h4><p>In-unit washer/dryer for longer, more comfortable stays.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.20s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#location_city"></use></svg><h4>Heart of the City</h4><p>Be in the centre of it all with everything within walking distance.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.25s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#cleaning_services"></use></svg><h4>Professional Cleaning</h4><p>Hotel-grade cleaning standards between every single stay.</p></div>
-    <div class="feature-box reveal" style="transition-delay:.30s"><svg class="icon icon-36" aria-hidden="true"><use href="icons/material/sprite.svg#skillet"></use></svg><h4>Fully Equipped Kitchen</h4><p>Cook up your favourites anytime with our modern kitchen essentials.</p></div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     REVIEWS (unchanged)
-════════════════════════════════════════════════════════════ -->
-<section id="reviews-banner" aria-label="Guest reviews">
-  <div class="reviews-wrap">
-    <h2 class="reviews-title reveal">Hear From Our Previous Guests</h2>
-    <p class="reviews-sub reveal" style="transition-delay:.06s">Real feedback from recent stays.</p>
-    <div class="slider">
-      <button class="arrow left" aria-label="Previous review" data-dir="-1"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg></button>
-      <div class="slides" id="rb-slides">
-        <article class="rb-card">
-          <div class="rb-grid">
-            <p class="rb-quote">"I had a wonderful experience staying here. The host was very friendly and incredibly responsive. The apartment itself was spotless — clean, well-maintained, and exactly as described. I'd happily stay again and definitely recommend it!"</p>
-            <div class="rb-center"><div class="rb-name">Luke</div><div class="rb-date">May 2025</div></div>
-            <div class="rb-flag"><img src="flags/1.png" alt="UK" loading="lazy" width="120" height="80"></div>
-          </div>
-          <div class="rb-src"><img src="logos/booking.png" alt="Booking.com" loading="lazy" width="100" height="30"></div>
-        </article>
-        <article class="rb-card">
-          <div class="rb-grid">
-            <p class="rb-quote">"This apartment is a real gem! We had a wonderful time here and will definitely come back. The location is simply great — close to everything, an ideal base for sightseeing. The apartment offers all the amenities you could need."</p>
-            <div class="rb-center"><div class="rb-name">Kalina</div><div class="rb-date">May 2025</div></div>
-            <div class="rb-flag"><img src="flags/2.png" alt="Poland" loading="lazy" width="120" height="80"></div>
-          </div>
-          <div class="rb-src"><img src="logos/booking.png" alt="Booking.com" loading="lazy" width="100" height="30"></div>
-        </article>
-        <article class="rb-card">
-          <div class="rb-grid">
-            <p class="rb-quote">"Spent one night at Nine Elms — booked last minute but everything was perfect. The apartment was very clean and comfortable, the location ideal, and the host quick to respond. Good price and great location, would recommend."</p>
-            <div class="rb-center"><div class="rb-name">Yiyin</div><div class="rb-date">Feb 2025</div></div>
-            <div class="rb-flag"><img src="flags/3.png" alt="Guest" loading="lazy" width="120" height="80"></div>
-          </div>
-          <div class="rb-src"><img src="logos/booking.png" alt="Booking.com" loading="lazy" width="100" height="30"></div>
-        </article>
-        <article class="rb-card">
-          <div class="rb-grid">
-            <p class="rb-quote">"Beautiful apartment with everything you need. The host was very proactive. All parts of the city are easily accessible by metro, bus, taxi, or ferry. There are excellent restaurants and supermarkets nearby. Highly recommended."</p>
-            <div class="rb-center"><div class="rb-name">David</div><div class="rb-date">Jan 2025</div></div>
-            <div class="rb-flag"><img src="flags/4.png" alt="Spain" loading="lazy" width="120" height="80"></div>
-          </div>
-          <div class="rb-src"><img src="logos/booking.png" alt="Booking.com" loading="lazy" width="100" height="30"></div>
-        </article>
-        <article class="rb-card">
-          <div class="rb-grid">
-            <p class="rb-quote">"Stayed here for a couple of nights and it was perfect. The space was tidy and had everything I needed. The hosts were really helpful and responsive — we loved the hospitality. Great stay overall!"</p>
-            <div class="rb-center"><div class="rb-name">Rozita</div><div class="rb-date">Apr 2025</div></div>
-            <div class="rb-flag"><img src="flags/5.png" alt="Malaysia" loading="lazy" width="120" height="80"></div>
-          </div>
-          <div class="rb-src"><img src="logos/booking.png" alt="Booking.com" loading="lazy" width="100" height="30"></div>
-        </article>
-        <article class="rb-card">
-          <div class="rb-grid">
-            <p class="rb-quote">"Very good place, perfect for staying a few days or longer. The internet is great and all facilities were working fine. The support staff is extremely helpful and always answer very fast. I recommend this place very much!"</p>
-            <div class="rb-center"><div class="rb-name">Eduardo</div><div class="rb-date">Jun 2025</div></div>
-            <div class="rb-flag"><img src="logos/airbnb.png" alt="Airbnb" loading="lazy" width="120" height="50"></div>
-          </div>
-        </article>
-        <article class="rb-card">
-          <div class="rb-grid">
-            <p class="rb-quote">"The flat was really warm and cosy. The rooms and furniture were spotless. Bed was very comfortable. The host responded quickly to my check-in queries and was very welcoming. An ideal place to stay when visiting the area."</p>
-            <div class="rb-center"><div class="rb-name">Craig</div><div class="rb-date">Jul 2025</div></div>
-            <div class="rb-flag"><img src="logos/airbnb.png" alt="Airbnb" loading="lazy" width="120" height="50"></div>
-          </div>
-        </article>
-      </div>
-      <button class="arrow right" aria-label="Next review" data-dir="1"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg></button>
-    </div>
-    <div class="rb-dots" id="rbDots" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     FAQ (unchanged)
-════════════════════════════════════════════════════════════ -->
-<section id="faq" aria-labelledby="faq-title">
-  <div class="faq-inner">
-    <p class="faq-eyebrow">Good to know</p>
-    <h2 id="faq-title">Frequently Asked Questions</h2>
-    <p class="faq-sub">Quick answers to common questions about arriving, access, and flexibility at Bliss Living.</p>
-    <div class="faq-list">
-      <details class="faq-item reveal">
-        <summary class="faq-q">
-          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
-          <span class="faq-question">What are your check-in and check-out times?</span>
-        </summary>
-        <div class="faq-content"><div>
-          <div class="faq-divider"></div>
-          <div class="faq-a"><p>Check-in is from <strong>15:00</strong>, and check-out is by <strong>10:00</strong>.</p><p>Early check-in or late check-out is available for <strong>£15 per hour</strong> (subject to availability). Please contact us in advance to arrange.</p></div>
-        </div></div>
-      </details>
-      <details class="faq-item reveal" style="transition-delay:.06s">
-        <summary class="faq-q">
-          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
-          <span class="faq-question">How does check-in work?</span>
-        </summary>
-        <div class="faq-content"><div>
-          <div class="faq-divider"></div>
-          <div class="faq-a"><p>Most stays use <strong>self-service check-in</strong> via a lockbox or smart lock. Access details are sent to you via <strong>WhatsApp</strong> before arrival.</p></div>
-        </div></div>
-      </details>
-      <details class="faq-item reveal" style="transition-delay:.12s">
-        <summary class="faq-q">
-          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
-          <span class="faq-question">Can I cancel or change my booking?</span>
-        </summary>
-        <div class="faq-content"><div>
-          <div class="faq-divider"></div>
-          <div class="faq-a"><p>Yes — policies depend on your booking type. Please check your confirmation email or contact us and we'll be happy to help.</p></div>
-        </div></div>
-      </details>
-      <details class="faq-item reveal" style="transition-delay:.18s">
-        <summary class="faq-q">
-          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
-          <span class="faq-question">Do I need to provide ID at check-in?</span>
-        </summary>
-        <div class="faq-content"><div>
-          <div class="faq-divider"></div>
-          <div class="faq-a"><p>Yes, a valid ID with <strong>proof of address</strong> is required. You may also be asked to show your booking confirmation.</p></div>
-        </div></div>
-      </details>
-      <details class="faq-item reveal" style="transition-delay:.24s">
-        <summary class="faq-q">
-          <span class="faq-icon"><svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
-          <span class="faq-question">Can I store luggage before check-in or after check-out?</span>
-        </summary>
-        <div class="faq-content"><div>
-          <div class="faq-divider"></div>
-          <div class="faq-a"><p>Yes, luggage drop-off is available for <strong>£25</strong> between <strong>11:00–15:00</strong> (subject to availability). Please contact us in advance to arrange.</p></div>
-        </div></div>
-      </details>
-    </div>
-    <p class="faq-help">Still need help? <a href="https://wa.me/447365208676" target="_blank" rel="noopener">Chat with us on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>.</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     NEWSLETTER (unchanged)
-════════════════════════════════════════════════════════════ -->
-<section class="newsletter-section">
-  <div class="newsletter-content">
-    <div class="newsletter-text reveal">
-      <p class="label">Stay Updated</p>
-      <h2>Newsletter</h2>
-      <p>Subscribe for exclusive deals and local tips from Bliss Living.</p>
-    </div>
-    <form class="newsletter-form reveal" style="transition-delay:.1s" id="newsletterForm"
-          action="https://formspree.io/f/mvgqjpkv" method="POST" novalidate>
-      <div class="input-group">
-        <input type="text" id="firstName" name="firstName" placeholder="First Name" required />
-        <input type="text" id="surname" name="surname" placeholder="Surname" required />
-      </div>
-      <input type="email" id="email" name="email" placeholder="Enter your email address" required />
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="label">Stay Updated</p>
+        <h2>Newsletter</h2>
+        <p>Subscribe for exclusive deals and local tips from Bliss Living.</p>
+        <form class="news" id="newsletterForm" action="https://formspree.io/f/mvgqjpkv" method="POST" novalidate>
+      <input type="text" id="nl-firstName" aria-label="First Name" name="firstName" placeholder="First Name" required />
+        <input type="text" id="nl-surname" aria-label="Surname" name="surname" placeholder="Surname" required />
+      <input type="email" id="nl-email" aria-label="Email" name="email" placeholder="Enter your email address" required />
+      <button type="submit" class="outline">Sign up</button>
       <input type="text" name="_gotcha" class="nl-hp" tabindex="-1" autocomplete="off" />
       <input type="hidden" name="_subject" value="New Newsletter Signup – Bliss Living" />
-      <p class="disclaimer">By clicking Sign Up you agree to our <a href="/privacy">Privacy Policy</a>.</p>
-      <button type="submit" class="nl-btn">Sign up</button>
+      <p>By clicking Sign Up you agree to our <a href="/privacy">Privacy Policy</a>.</p>
       <p class="nl-status" id="nlStatus" aria-live="polite"></p>
     </form>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     FOOTER — dark stone panel, matches paddington.html exactly
-════════════════════════════════════════════════════════════ -->
-<footer>
-  <div class="footer-container">
-    <div class="footer-links-group">
-      <div class="footer-column">
-        <h4>Bliss Living</h4>
+      </div>
+      <div>
+        <h3>Bliss Living</h3>
         <ul>
           <li><a href="/maida-vale">Properties</a></li>
           <li><a href="/terms">Terms &amp; Conditions</a></li>
@@ -1236,8 +280,8 @@
           <li><a href="/privacy">Privacy Policy</a></li>
         </ul>
       </div>
-      <div class="footer-column">
-        <h4>Enquiries</h4>
+      <div>
+        <h3>Enquiries</h3>
         <ul>
           <li><a href="/book">Corporate Bookings</a></li>
           <li><a href="/book">Group Bookings</a></li>
@@ -1245,319 +289,16 @@
         </ul>
       </div>
     </div>
-    <div class="footer-logo-section">
+    <div class="foot-end">
       <img src="img/site/logo-footer.webp" alt="Bliss Living" class="footer-logo" width="200" loading="lazy">
+      <p>&copy; Bliss Living. All rights reserved.</p>
       <div class="social-icons">
-        <a href="#" aria-label="Instagram"><img loading="lazy" src="img/site/insta.webp" alt="Instagram" width="22" height="22"></a>
-        <a href="#" aria-label="Facebook"><img loading="lazy" src="img/site/fb.webp" alt="Facebook" width="22" height="22"></a>
+        <a href="#" aria-label="Instagram"><img loading="lazy" src="img/site/insta.webp" alt="" width="22" height="22"></a>
+        <a href="#" aria-label="Facebook"><img loading="lazy" src="img/site/fb.webp" alt="" width="22" height="22"></a>
       </div>
     </div>
   </div>
-  <p class="footer-bottom">&copy; Bliss Living. All rights reserved.</p>
 </footer>
-
-<!-- ═══════════════════════════════════════════════════════════
-     SCRIPTS (unchanged — video init removed, everything else kept)
-════════════════════════════════════════════════════════════ -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---- Header scroll ----
-  const header = document.getElementById('site-header');
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 40);
-  }, { passive: true });
-
-  // ---- Mobile sheet ----
-  const btn   = document.getElementById('mnavBtn');
-  const sheet = document.getElementById('mnav');
-  function openSheet() {
-    document.documentElement.classList.add('menu-lock');
-    sheet.classList.add('open');
-    sheet.setAttribute('aria-hidden', 'false');
-    btn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('menu-open');
-  }
-  function closeSheet() {
-    document.documentElement.classList.remove('menu-lock');
-    sheet.classList.remove('open');
-    sheet.setAttribute('aria-hidden', 'true');
-    btn.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('menu-open');
-  }
-  btn?.addEventListener('click', openSheet, { passive: true });
-  document.getElementById('mnavClose')?.addEventListener('click', closeSheet, { passive: true });
-  sheet?.querySelector('.mnav-backdrop')?.addEventListener('click', closeSheet, { passive: true });
-  sheet?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeSheet, { passive: true }));
-
-  // ---- Dropdown click support (touch) ----
-  document.querySelectorAll('.main-nav .has-dropdown > a').forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      if (trigger.getAttribute('href') === '#') e.preventDefault();
-      const panel = trigger.parentElement.querySelector('.drop-panel');
-      const isOpen = panel?.classList.contains('open');
-      document.querySelectorAll('.main-nav .drop-panel.open').forEach(p => { if (p !== panel) p.classList.remove('open'); });
-      panel?.classList.toggle('open', !isOpen);
-    });
-  });
-  document.addEventListener('click', (e) => {
-    const nav = document.querySelector('.main-nav');
-    if (!nav || nav.contains(e.target)) return;
-    document.querySelectorAll('.main-nav .drop-panel.open').forEach(p => p.classList.remove('open'));
-  });
-
-  // ---- Scroll reveal ----
-  const reveals = document.querySelectorAll('.reveal');
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -4% 0px' });
-  reveals.forEach(el => revealObs.observe(el));
-
-  // ---- Typewriter ----
-  const tyEl = document.getElementById('hm-type');
-  if (tyEl) {
-    const text = tyEl.dataset.text || '';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) { tyEl.textContent = text; tyEl.classList.add('done'); }
-    else {
-      let i = 0;
-      function step() {
-        if (i >= text.length) { tyEl.classList.add('done'); return; }
-        tyEl.textContent += text[i++];
-        setTimeout(step, 46);
-      }
-      step();
-    }
-  }
-
-  // ---- Counter animation ----
-  const counters = document.querySelectorAll('.count');
-  const countObs = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      const target = +el.dataset.target;
-      const dur = reduceMotion ? 1 : 1400;
-      const start = performance.now();
-      const fmt = new Intl.NumberFormat();
-      function tick(now) {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt.format(Math.floor(eased * target));
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-      obs.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  counters.forEach(el => countObs.observe(el));
-
-  // ---- Properties carousel: moves only by arrow, drag or swipe ----
-  (function () {
-    const view = document.getElementById('psViewport');
-    const track = document.getElementById('psTrack');
-    const bar = document.getElementById('psBar');
-    const status = document.getElementById('psStatus');
-    const prev = document.querySelector('.ps-prev'), next = document.querySelector('.ps-next');
-    if (!view || !track || !bar || !prev || !next) return;
-    const cards = Array.from(track.children), parts = Array.from(bar.children), count = cards.length;
-    const names = cards.map(card => card.querySelector('.name').textContent);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const SLIDE_MS = 500;
-
-    // Copies on both sides so there is always a photo to show when it loops.
-    // Screen readers and Tab skip them.
-    const copy = () => cards.map(card => {
-      const c = card.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; });
-      return c;
-    });
-    track.prepend(...copy());
-    track.append(...copy());
-    track.querySelectorAll('a, img').forEach(el => { el.draggable = false; });
-    view.classList.add('is-live');
-    prev.hidden = next.hidden = bar.hidden = false;
-
-    // pos is the photo in the centre: 0 = Maida Vale, 4 = Wimbledon, 5 = Maida Vale again.
-    // The bar is always worked out from pos, so the two cannot disagree.
-    let pos = 0, target = 0, raf = 0, drag = null, blockClick = false;
-    const mod = n => ((n % count) + count) % count;
-    const cardWidth = () => cards[0].getBoundingClientRect().width; // not offsetWidth, which rounds
-
-    function render() {
-      const w = cardWidth();
-      const shown = mod(pos + 0.5) - 0.5 + count; // keeps the centre photo in the middle, original set
-      track.style.transform = `translate3d(${view.clientWidth / 2 - (shown + 0.5) * w}px, 0, 0)`;
-      const centre = mod(Math.round(pos));
-      parts.forEach((part, i) => part.classList.toggle('is-current', i === centre));
-    }
-    function slideTo(to, announce) {
-      cancelAnimationFrame(raf);
-      target = to;
-      if (announce) status.textContent = `${names[mod(to)]}, ${mod(to) + 1} of ${count}`;
-      if (reduce.matches || to === pos) { pos = to; render(); return; }
-      const from = pos, start = performance.now();
-      (function frame(now) {
-        const t = Math.min(1, Math.max(0, (now - start) / SLIDE_MS));
-        pos = t === 1 ? to : from + (to - from) * (1 - Math.pow(1 - t, 3));
-        render();
-        if (t < 1) raf = requestAnimationFrame(frame);
-      })(start);
-    }
-
-    prev.addEventListener('click', () => slideTo(target - 1, true));
-    next.addEventListener('click', () => slideTo(target + 1, true));
-
-    // Drag with the mouse, or swipe. Listens on the whole row, so a swipe can start on an arrow.
-    const row = view.parentElement;
-    row.addEventListener('pointerdown', e => {
-      if (!e.isPrimary || e.button !== 0) return;
-      blockClick = false;
-      drag = { id: e.pointerId, x: e.clientX, pos, from: Math.round(pos), moved: false, lastX: e.clientX, lastT: e.timeStamp, speed: 0 };
-    });
-    window.addEventListener('pointermove', e => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x;
-      if (!drag.moved) {
-        if (Math.abs(dx) < 6) return;
-        cancelAnimationFrame(raf);
-        drag.moved = blockClick = true;
-        drag.x = e.clientX; // start from here, so the photo doesn't jump
-        drag.pos = pos;
-        view.setPointerCapture(e.pointerId);
-        view.classList.add('is-dragging');
-        return;
-      }
-      const dt = e.timeStamp - drag.lastT;
-      if (dt > 0) drag.speed = 0.7 * (e.clientX - drag.lastX) / dt + 0.3 * drag.speed;
-      drag.lastX = e.clientX;
-      drag.lastT = e.timeStamp;
-      pos = drag.pos - dx / cardWidth();
-      render();
-    });
-    function release(e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      const { moved, from, speed, lastT } = drag;
-      drag = null;
-      view.classList.remove('is-dragging');
-      if (!moved) return;
-      let to = Math.round(pos);
-      if (to === from && e.type === 'pointerup') { // short swipes still move one
-        const flick = e.timeStamp - lastT < 80 && Math.abs(speed) > 0.3;
-        if (Math.abs(pos - from) > 0.15) to = from + Math.sign(pos - from);
-        else if (flick) to = from - Math.sign(speed);
-      }
-      slideTo(to, true);
-    }
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', release);
-    row.addEventListener('click', e => { // the end of a drag is not a click
-      if (!blockClick) return;
-      blockClick = false;
-      e.preventDefault();
-      e.stopPropagation();
-    }, true);
-
-    // Tabbing to a photo brings it to the centre
-    cards.forEach((card, i) => card.addEventListener('focusin', e => {
-      view.scrollLeft = 0;
-      if (!e.target.matches(':focus-visible')) return;
-      const step = mod(i - mod(target));
-      slideTo(target + (step > count / 2 ? step - count : step));
-    }));
-    view.addEventListener('scroll', () => { view.scrollLeft = 0; });
-
-    new ResizeObserver(render).observe(view);
-    render();
-  })();
-
-  // ---- Reviews slider + dots ----
-  const slides   = document.getElementById('rb-slides');
-  const dotsWrap = document.getElementById('rbDots');
-  if (slides && dotsWrap) {
-    const total = slides.children.length;
-    let current = 0;
-    for (let i = 0; i < total; i++) {
-      const d = document.createElement('button');
-      d.className = 'rb-dot' + (i === 0 ? ' active' : '');
-      d.setAttribute('aria-label', `Review ${i + 1}`);
-      d.addEventListener('click', () => goTo(i));
-      dotsWrap.appendChild(d);
-    }
-    function goTo(i) {
-      current = (i + total) % total;
-      slides.style.transform = `translateX(-${current * 100}%)`;
-      dotsWrap.querySelectorAll('.rb-dot').forEach((d, idx) => d.classList.toggle('active', idx === current));
-    }
-    document.querySelectorAll('#reviews-banner .arrow').forEach(btn => {
-      btn.addEventListener('click', () => goTo(current + +btn.dataset.dir));
-    });
-    let autoTimer = reduceMotion ? null : setInterval(() => goTo(current + 1), 6000);
-    slides.closest('.slider').addEventListener('mouseenter', () => clearInterval(autoTimer));
-    slides.closest('.slider').addEventListener('mouseleave', () => {
-      clearInterval(autoTimer);
-      if (!reduceMotion) autoTimer = setInterval(() => goTo(current + 1), 6000);
-    });
-  }
-
-  // ---- FAQ accordion ----
-  document.querySelectorAll('.faq-item').forEach(det => {
-    det.addEventListener('toggle', () => {
-      if (det.open) {
-        document.querySelectorAll('.faq-item[open]').forEach(other => {
-          if (other !== det) other.removeAttribute('open');
-        });
-      }
-    });
-  });
-
-  // ---- Newsletter ----
-  const form   = document.getElementById('newsletterForm');
-  const status = document.getElementById('nlStatus');
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const first = document.getElementById('firstName').value.trim();
-      const sur   = document.getElementById('surname').value.trim();
-      const mail  = document.getElementById('email').value.trim();
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
-      if (!first || !sur || !mail) { status.textContent = 'Please fill in all fields.'; status.className = 'nl-status err'; return; }
-      if (!emailOk) { status.textContent = 'Please enter a valid email address.'; status.className = 'nl-status err'; return; }
-      status.textContent = 'Signing you up…'; status.className = 'nl-status';
-      try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        if (res.ok) { form.reset(); status.textContent = "Thanks! You're on the list."; status.className = 'nl-status ok'; }
-        else { status.textContent = 'Something went wrong. Please try again.'; status.className = 'nl-status err'; }
-      } catch { status.textContent = 'Network error. Please try again.'; status.className = 'nl-status err'; }
-    });
-  }
-
-  // iOS touch events (enable :active states)
-  document.addEventListener('touchstart', () => {}, { passive: true });
-
-  // ---- Reviews slider: finger swipe ----
-  (function(){
-    const sl = document.getElementById('rb-slides');
-    if (!sl) return;
-    let x0 = null;
-    sl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    sl.addEventListener('touchend', e => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      x0 = null;
-      if (Math.abs(dx) < 40) return;
-      const btns = document.querySelectorAll('#reviews-banner .arrow');
-      (dx > 0 ? btns[0] : btns[1])?.click();
-    }, { passive: true });
-  })();
-
-});
-</script>
 
 </body>
 </html>
-
