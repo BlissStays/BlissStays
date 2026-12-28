@@ -1,0 +1,84 @@
+/*
+ * Every icon on the site: Google Material Symbols, Outlined, weight 300 (icons/material/).
+ * Colour, size and spacing are set here, in one place. Brand logos and flags are not included.
+ *
+ *   <svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#wifi"></use></svg>
+ */
+:root { --icon-color: #3a3a30; --icon-gap: 10px; }              /* the site's dark olive */
+#bliss-way, .lb, .lightbox, footer { --icon-color: #faf8f4; }   /* cream on dark backgrounds */
+
+.icon { display: inline-block; flex: none; width: 24px; height: 24px; fill: currentColor; color: var(--icon-color); vertical-align: middle; }
+svg.icon.icon-16 { width: 16px; height: 16px; }
+svg.icon.icon-18 { width: 18px; height: 18px; }
+svg.icon.icon-20 { width: 20px; height: 20px; }
+svg.icon.icon-22 { width: 22px; height: 22px; }
+svg.icon.icon-24 { width: 24px; height: 24px; }
+svg.icon.icon-28 { width: 28px; height: 28px; }
+svg.icon.icon-36 { width: 36px; height: 36px; }
+
+/* The same gap between an icon and its text everywhere */
+.bd-facts .fact, .amen-list li, .policies h4, .policies li, .prop-spec, .prop-card__loc, .caption,
+.view-all, .gallery__cta, .faq-q, .stat-card, .btn { gap: var(--icon-gap); }
+.amen-list li { grid-template-columns: 22px minmax(0, 1fr); }
+.prop-spec { justify-content: flex-start; }
+.view-all { display: inline-flex; align-items: center; }
+.icon-16, .wa-title .icon, .main-nav .icon { margin-left: var(--icon-gap); }
+.btn .icon-16 { margin-left: 0; }                               /* already spaced by the button */
+.caption .dot { margin: 0 -4px; }
+.wa-title .icon { margin-bottom: 3px; }
+
+/* Arrows that turn over when open */
+.icon-turn { transition: transform .25s ease; }
+.has-dropdown:hover .icon-turn, .has-dropdown:focus-within .icon-turn, .has-dropdown:has(.drop-panel.open) .icon-turn, details[open] .icon-turn { transform: rotate(180deg); }
+
+/* Phone menu button: menu, then close */
+.mnav-btn .when-open, .mnav-btn[aria-expanded="true"] .when-closed { display: none; }
+.mnav-btn[aria-expanded="true"] .when-open { display: block; }
+
+/* Round arrow buttons */
+.ps-nav, .arrow, .lb-prev, .lb-next, .lightbox__prev, .lightbox__next { width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+.ps-nav[hidden] { display: none; }
+#reviews-banner .arrow { background: #fff; border: 1.5px solid #ddd; opacity: 1; }
+#reviews-banner .arrow:hover { border-color: var(--icon-color); }
+
+.lightbox .lightbox__prev, .lightbox .lightbox__next, .lightbox .lightbox__close { background: rgba(18,18,15,.62); border-color: rgba(255,255,255,.4); } /* readable over bright photos */
+.lightbox .lightbox__prev:hover, .lightbox .lightbox__next:hover, .lightbox .lightbox__close:hover { background: rgba(18,18,15,.85); }
+
+/* Close buttons */
+.mnav-close, #wa-close, .lb-close, .lightbox__close { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+#wa-close { top: 4px; right: 4px; }
+.wa-title { margin-right: 34px; }
+.keep { white-space: nowrap; }                                  /* an icon never drops to a line on its own */
+
+/* Icons inside form fields */
+.field-icon { position: relative; display: block; }
+.field-icon input, .field-icon select { width: 100%; padding-right: 40px !important; }
+.field-icon .icon, .sel-caret { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.f--dates .field-icon input { padding-left: 10px !important; padding-right: 32px !important; } /* room for long date ranges */
+.f--dates .field-icon .icon { right: 8px; }
+@media (max-width: 480px) { /* leave room for the dates */
+  .dates-wrap { gap: 6px !important; }
+  .dates-wrap .field-icon input { padding-left: 10px !important; padding-right: 30px !important; }
+  .dates-wrap .field-icon .icon { right: 8px; }
+}
+.field-icon--select select { appearance: none; -webkit-appearance: none; }
+.sel-caret, .dates-arrow { display: grid; line-height: 0; }
+
+/* Homepage */
+.feature-box .icon { display: block; margin: 0 auto 14px; }
+.faq-icon { background: #f1f5f9; }
+
+/* Booking page */
+.loc-btn { width: 44px; height: 44px; }
+
+/* Date picker arrows */
+.flatpickr-calendar .flatpickr-prev-month, .flatpickr-calendar .flatpickr-next-month { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+.flatpickr-calendar .flatpickr-prev-month.flatpickr-disabled, .flatpickr-calendar .flatpickr-next-month.flatpickr-disabled { display: none; }
+.flatpickr-calendar .flatpickr-months svg.icon { width: 24px; height: 24px; fill: var(--icon-color); }
+.flatpickr-calendar .numInputWrapper span { display: none; }
+
+/* Instagram and Facebook keep their logos, made light enough to see */
+.social-icons img { filter: brightness(0) invert(.97) sepia(.08); opacity: .85; }
+.social-icons a:hover img { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .icon-turn { transition: none; } }
