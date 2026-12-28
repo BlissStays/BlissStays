@@ -971,9 +971,7 @@
   function lbCollectSrcs(galleryElId) {
     const g = document.getElementById(galleryElId);
     if (!g) return [];
-    return Array.from(g.querySelectorAll('img'))
-      .map(i => i.dataset.full || i.getAttribute('src'))
-      .filter(Boolean);
+    return [...new Set(Array.from(g.querySelectorAll('img')).map(i => i.dataset.full || i.getAttribute('src')).filter(Boolean))]; // each photo once
   }
   function lbShow(i) {
     lbIdx = (i + lbSrcs.length) % lbSrcs.length;
@@ -984,7 +982,8 @@
     lbLast = document.activeElement;
     lbSrcs = lbCollectSrcs(galleryElId);
     if (!lbSrcs.length) return;
-    lbShow(idx || 0);
+    const tile = document.getElementById(galleryElId).querySelectorAll('img')[idx || 0];
+    lbShow(Math.max(0, lbSrcs.indexOf(tile.dataset.full))); // open the photo that was clicked
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
     lbClose.focus();

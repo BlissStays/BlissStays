@@ -716,7 +716,7 @@
       </div>
 
       <aside class="prop-card">
-        <h2 class="prop-card__name">Stunning Two Bedroom Apartment<br>Wimbledon</h2>
+        <h2 class="prop-card__name">Stunning Two Bedroom Apartment<br>Wimbledon Park, London</h2>
         <div class="prop-card__loc">London · SW19</div>
         <div class="prop-card__divider"></div>
         <div class="prop-specs">
@@ -787,7 +787,7 @@
       </div>
 
       <aside class="prop-card">
-        <h2 class="prop-card__name">Modern Lux Two Bedroom Flat<br>Central London</h2>
+        <h2 class="prop-card__name">Modern Lux Two Bedroom Flat<br>Wimbledon Park, London</h2>
         <div class="prop-card__loc">London · SW19</div>
         <div class="prop-card__divider"></div>
         <div class="prop-specs">
@@ -1084,7 +1084,7 @@
   function lbCollectSrcs(galleryElId) {
     const g = document.getElementById(galleryElId);
     if (!g) return [];
-    return Array.from(g.querySelectorAll('img')).map(i => i.dataset.full || i.getAttribute('src')).filter(Boolean);
+    return [...new Set(Array.from(g.querySelectorAll('img')).map(i => i.dataset.full || i.getAttribute('src')).filter(Boolean))]; // each photo once
   }
   function lbShow(i) {
     lbIdx = (i + lbSrcs.length) % lbSrcs.length;
@@ -1095,7 +1095,8 @@
     lbLast = document.activeElement;
     lbSrcs = lbCollectSrcs(galleryElId);
     if (!lbSrcs.length) return;
-    lbShow(idx || 0);
+    const tile = document.getElementById(galleryElId).querySelectorAll('img')[idx || 0];
+    lbShow(Math.max(0, lbSrcs.indexOf(tile.dataset.full))); // open the photo that was clicked
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
     lbClose.focus();
