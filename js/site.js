@@ -50,7 +50,7 @@
   const form = $('#newsletterForm'), status = $('#nlStatus');
   form?.addEventListener('submit', async e => {
     e.preventDefault();
-    const [first, last, mail] = ['firstName', 'surname', 'email'].map(id => $('#' + id, form).value.trim());
+    const [first, last, mail] = ['firstName', 'surname', 'email'].map(name => form.elements[name].value.trim());
     if (!first || !last || !mail) { status.textContent = 'Please fill in all fields.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { status.textContent = 'Please enter a valid email address.'; return; }
     status.textContent = 'Signing you up…';

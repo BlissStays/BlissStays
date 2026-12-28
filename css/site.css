@@ -112,6 +112,28 @@ footer { background: var(--stone); color: var(--cream); padding-block: clamp(60p
 .social-icons { display: flex; }
 .social-icons a { display: grid; place-items: center; width: 44px; height: 44px; }
 
+/* Questions */
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-of-type { border-bottom: 1px solid var(--line); }
+.qa summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 80px; padding: 18px 0; font-size: clamp(1.15rem, 1.6vw, 1.38rem); line-height: 1.35; cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa .answer { padding: 0 48px 28px 0; max-width: 60ch; color: var(--warm); }
+.qa .answer p + p { margin-top: 10px; }
+
+/* Photo viewer */
+.lb { position: fixed; inset: 0; z-index: 9999; background: var(--ink); color: var(--cream); display: none; }
+.lb.open { display: block; }
+.lb-stage { position: absolute; inset: 72px 92px 28px; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+.lb-stage.is-dragging { cursor: grabbing; }
+.lb-slide { position: absolute; inset: 0; will-change: transform; }
+.lb-slide img { width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.lb-count { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; }
+.lb-close, .lb-prev, .lb-next { position: absolute; border: 1px solid var(--line-dark); border-radius: 50%; background: none; cursor: pointer; transition: background .2s; }
+.lb-close { top: 14px; right: 20px; }
+.lb-prev, .lb-next { top: 50%; margin-top: -24px; }
+.lb-prev { left: 20px; } .lb-next { right: 20px; }
+.lb button:hover { background: rgba(250,248,244,.14); }
+
 /* WhatsApp */
 #wa-widget { position: fixed; right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 800; }
 #wa-fab { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #22c55e; color: #0b4126; }
@@ -135,6 +157,10 @@ footer { background: var(--stone); color: var(--cream); padding-block: clamp(60p
   html { scroll-padding-top: 82px; }
   .main-nav, .btn-book { display: none; }
   .mnav-btn { display: grid; }
+  .qa .answer { padding-right: 0; }
+  .lb-stage { inset: 68px 0 92px; }
+  .lb-prev, .lb-next { top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); margin: 0; }
+  .lb-close { right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

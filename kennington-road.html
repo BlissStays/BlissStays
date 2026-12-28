@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/icons.css">
-  <link rel="stylesheet" href="css/stay.css">
+  <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
@@ -19,6 +19,7 @@
   <script src="js/site.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr" id="flatpickr-js" async></script>
   <script src="js/stay.js" defer></script>
+  <script src="js/viewer.js" defer></script>
 </head>
 
 <body>
@@ -86,15 +87,15 @@
 
 <main>
   <article aria-labelledby="bd-title">
-    <div class="wrap stay-photos">
+    <div class="wrap stay-photos" data-photos>
       <div class="bd-gallery" id="bd-gallery">
-      <a class="photo" href="img/property3/web-6-1800.webp"><picture><source type="image/avif" srcset="img/property3/web-6-840.avif 840w, img/property3/web-6-1200.avif 1200w, img/property3/web-6-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 840px"><img src="img/property3/web-6-1200.webp" srcset="img/property3/web-6-840.webp 840w, img/property3/web-6-1200.webp 1200w, img/property3/web-6-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 840px" width="1800" height="1200" alt="Living room" fetchpriority="high"></picture></a>
-      <a class="photo" href="img/property3/web-7-1800.webp"><picture><source type="image/avif" srcset="img/property3/web-7-480.avif 480w, img/property3/web-7-840.avif 840w, img/property3/web-7-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property3/web-7-840.webp" srcset="img/property3/web-7-480.webp 480w, img/property3/web-7-840.webp 840w, img/property3/web-7-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Bedroom" loading="lazy"></picture></a>
-      <a class="photo" href="img/property3/web-8-1800.webp"><picture><source type="image/avif" srcset="img/property3/web-8-480.avif 480w, img/property3/web-8-840.avif 840w, img/property3/web-8-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property3/web-8-840.webp" srcset="img/property3/web-8-480.webp 480w, img/property3/web-8-840.webp 840w, img/property3/web-8-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Kitchen" loading="lazy"></picture></a>
+        <a class="photo" href="img/property3/web-6-1800.webp"><picture><source type="image/avif" srcset="img/property3/web-6-840.avif 840w, img/property3/web-6-1200.avif 1200w, img/property3/web-6-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 840px"><img src="img/property3/web-6-1200.webp" srcset="img/property3/web-6-840.webp 840w, img/property3/web-6-1200.webp 1200w, img/property3/web-6-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 840px" width="1800" height="1200" alt="Living room" fetchpriority="high"></picture></a>
+        <a class="photo" href="img/property3/web-7-1800.webp"><picture><source type="image/avif" srcset="img/property3/web-7-480.avif 480w, img/property3/web-7-840.avif 840w, img/property3/web-7-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property3/web-7-840.webp" srcset="img/property3/web-7-480.webp 480w, img/property3/web-7-840.webp 840w, img/property3/web-7-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Bedroom" loading="lazy"></picture></a>
+        <a class="photo" href="img/property3/web-8-1800.webp"><picture><source type="image/avif" srcset="img/property3/web-8-480.avif 480w, img/property3/web-8-840.avif 840w, img/property3/web-8-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property3/web-8-840.webp" srcset="img/property3/web-8-480.webp 480w, img/property3/web-8-840.webp 840w, img/property3/web-8-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Kitchen" loading="lazy"></picture></a>
       </div>
       <button class="solid view" type="button" id="bd-view"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#photo_library"></use></svg>View all 10 photos</button>
       <!-- Every photo in the viewer, in order -->
-      <div id="bd-photos" hidden>
+      <div id="bd-photos" data-list hidden>
           <a href="img/property3/web-6-1800.webp">Living room</a>
           <a href="img/property3/web-7-1800.webp">Bedroom</a>
           <a href="img/property3/web-8-1800.webp">Kitchen</a>
@@ -112,13 +113,13 @@
       <div class="stay-top">
         <div>
           <a class="where" href="/kennington"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg>Kennington, London</a>
-          <h1 id="bd-title">Kennington Road<span class="vh">:</span> <small>Luxury Central London Living</small></h1>
+          <h1 id="bd-title">Kennington Road<span class="vh">: </span> <small>Luxury Central London Living</small></h1>
         </div>
         <div class="facts">
-      <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><strong>4</strong>Bedrooms</div>
-      <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><strong>1</strong>Bathroom</div>
-      <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#king_bed"></use></svg><strong>6</strong>Beds</div>
-      <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg><strong><span class="vh">Sleeps </span>10</strong><span aria-hidden="true">Sleeps</span></div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><strong>4</strong>Bedrooms</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><strong>1</strong>Bathroom</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#king_bed"></use></svg><strong>6</strong>Beds</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg><strong><span class="vh">Sleeps </span>10</strong><span aria-hidden="true">Sleeps</span></div>
         </div>
       </div>
       <nav class="jump" aria-label="On this page">
@@ -318,16 +319,16 @@
       <div class="wrap">
         <h2 class="big" id="more-title">Explore your next stay</h2>
         <div class="more-two">
-        <a href="/nine-elms-modern-duplex-living">
-          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property2/elms5/web3-840.avif 840w, img/property2/elms5/web3-1200.avif 1200w, img/property2/elms5/web3-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 780px"><img src="img/property2/elms5/web3-1200.webp" srcset="img/property2/elms5/web3-840.webp 840w, img/property2/elms5/web3-1200.webp 1200w, img/property2/elms5/web3-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 780px" width="1800" height="1200" alt="Bedroom and yellow sofa at Modern Duplex Living" loading="lazy"></picture></span>
-          <h3>Modern Duplex Living</h3>
-          <p>Nine Elms, 2 Bedrooms, Sleeps 8</p>
-        </a>
-        <a href="/nine-elms-luxury-two-bedroom-duplex">
-          <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property2/flatk/web-1-840.avif 840w, img/property2/flatk/web-1-1200.avif 1200w, img/property2/flatk/web-1-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 720px"><img src="img/property2/flatk/web-1-1200.webp" srcset="img/property2/flatk/web-1-840.webp 840w, img/property2/flatk/web-1-1200.webp 1200w, img/property2/flatk/web-1-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 720px" width="1800" height="1200" alt="Living room at the Luxury Two Bedroom Duplex" loading="lazy"></picture></span>
-          <h3>Luxury Two Bedroom Duplex</h3>
-          <p>Nine Elms, 2 Bedrooms, Sleeps 7</p>
-        </a>
+          <a href="/nine-elms-modern-duplex-living">
+            <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property2/elms5/web3-840.avif 840w, img/property2/elms5/web3-1200.avif 1200w, img/property2/elms5/web3-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 780px"><img src="img/property2/elms5/web3-1200.webp" srcset="img/property2/elms5/web3-840.webp 840w, img/property2/elms5/web3-1200.webp 1200w, img/property2/elms5/web3-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 780px" width="1800" height="1200" alt="Modern Duplex Living" loading="lazy"></picture></span>
+            <h3>Modern Duplex Living</h3>
+            <p>Nine Elms, 2 Bedrooms, Sleeps 8</p>
+          </a>
+          <a href="/nine-elms-luxury-two-bedroom-duplex">
+            <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property2/flatk/web-1-840.avif 840w, img/property2/flatk/web-1-1200.avif 1200w, img/property2/flatk/web-1-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 720px"><img src="img/property2/flatk/web-1-1200.webp" srcset="img/property2/flatk/web-1-840.webp 840w, img/property2/flatk/web-1-1200.webp 1200w, img/property2/flatk/web-1-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 720px" width="1800" height="1200" alt="Luxury Two Bedroom Duplex" loading="lazy"></picture></span>
+            <h3>Luxury Two Bedroom Duplex</h3>
+            <p>Nine Elms, 2 Bedrooms, Sleeps 7</p>
+          </a>
         </div>
       </div>
     </section>
@@ -371,9 +372,9 @@
         <h2>Newsletter</h2>
         <p>Subscribe for exclusive deals and local tips from Bliss Living.</p>
         <form class="news" id="newsletterForm" action="https://formspree.io/f/mvgqjpkv" method="POST" novalidate>
-      <input type="text" id="firstName" aria-label="First Name" name="firstName" placeholder="First Name" required />
-        <input type="text" id="surname" aria-label="Surname" name="surname" placeholder="Surname" required />
-      <input type="email" id="email" aria-label="Email" name="email" placeholder="Enter your email address" required />
+      <input type="text" id="nl-firstName" aria-label="First Name" name="firstName" placeholder="First Name" required />
+        <input type="text" id="nl-surname" aria-label="Surname" name="surname" placeholder="Surname" required />
+      <input type="email" id="nl-email" aria-label="Email" name="email" placeholder="Enter your email address" required />
       <button type="submit" class="outline">Sign up</button>
       <input type="text" name="_gotcha" class="nl-hp" tabindex="-1" autocomplete="off" />
       <input type="hidden" name="_subject" value="New Newsletter Signup – Bliss Living" />
