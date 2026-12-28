@@ -311,34 +311,94 @@
     @media (max-width: 520px) { #wa-card { right: 0; bottom: 76px; width: min(92vw, 360px); } }
 
     /* =====================================================================
-       HERO — static image, logo always visible (no video)
+       OPENING — headline, enquiry links, locations
     ===================================================================== */
-    .hero {
-      position: relative;
-      width: 100%; height: 100vh;
-      min-height: 520px;
-      overflow: hidden;
+    html { scroll-padding-top: 96px; }
+    .opening {
+      background: var(--cream);
+      min-height: 100vh; min-height: 100svh;
+      padding: 112px 40px 0;
+      display: flex; flex-direction: column;
     }
-    .hero-bg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: center;
-      z-index: 0;
+    .opening-main {
+      flex: 1;
+      width: 100%; max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: clamp(32px, 5vw, 80px);
+      align-items: center;
     }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: rgba(0,0,0,.28);
-      z-index: 1;
+    .opening h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6.1vw, 88px);
+      font-weight: 500; line-height: 1.02; letter-spacing: -.015em;
+      color: var(--ink);
     }
-    .hero-logo {
-      position: relative; z-index: 2;
-      height: 100%;
-      display: grid; place-items: center;
+    .opening h1 span { display: block; }
+    .opening h1 span:nth-child(2) { padding-left: .7em; }
+    .opening-lead {
+      margin-top: 28px; max-width: 25em;
+      font-size: 17px; line-height: 1.65; color: var(--warm); text-wrap: pretty;
     }
-    .hero-logo img {
-      width: clamp(180px, 28vw, 320px);
-      height: auto;
-      filter: drop-shadow(0 2px 10px rgba(0,0,0,.3));
+    .opening-actions { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
+    .opening-enquire {
+      display: inline-flex; align-items: center; min-height: 50px; padding: 0 28px;
+      background: var(--stone); color: var(--white);
+      font-size: 15px; font-weight: 600; border-radius: 8px;
+      transition: background .2s;
+    }
+    .opening-enquire:hover { background: var(--warm); }
+    .opening-explore {
+      display: inline-flex; align-items: center; min-height: 50px;
+      font-size: 15px; font-weight: 500; color: var(--stone);
+      text-decoration: underline; text-decoration-color: var(--gold);
+      text-decoration-thickness: 1px; text-underline-offset: 7px;
+      transition: text-decoration-color .2s;
+    }
+    .opening-explore:hover { text-decoration-color: var(--stone); }
+    .opening-photo {
+      height: clamp(340px, 66vh, 640px);
+      border-radius: 14px; overflow: hidden; background: var(--parch);
+    }
+    .opening-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+    .opening-places {
+      width: 100%; max-width: 1240px; margin: 36px auto 0;
+      border-top: 1px solid rgba(184,164,122,.45);
+      display: flex; gap: clamp(24px, 3vw, 44px); /* kept left, clear of the WhatsApp card */
+      list-style: none;
+    }
+    .opening-places a {
+      display: flex; align-items: center; min-height: 76px;
+      font-family: var(--font-display); font-size: 21px; font-weight: 500; color: var(--stone);
+      transition: color .2s, background .2s;
+    }
+    .opening-places a:hover { color: var(--warm); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 7px; }
+    .opening a:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; border-radius: 6px; }
+
+    .opening h1 span, .opening-lead, .opening-actions { animation: opening-rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
+    .opening h1 span:nth-child(1) { animation-delay: .08s; }
+    .opening h1 span:nth-child(2) { animation-delay: .26s; }
+    .opening h1 span:nth-child(3) { animation-delay: .44s; }
+    .opening-lead    { animation-delay: .66s; }
+    .opening-actions { animation-delay: .8s; }
+    @keyframes opening-rise { from { opacity: 0; transform: translateY(20px); } }
+
+    @media (max-width: 900px) {
+      .opening { min-height: 0; padding: 104px 20px 0; }
+      .opening-main { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+      .opening h1 { font-size: clamp(44px, 13.4vw, 76px); }
+      .opening-lead { margin-top: 20px; font-size: 16px; }
+      .opening-actions { margin-top: 24px; gap: 8px 26px; }
+      .opening-photo { height: clamp(250px, 70vw, 520px); }
+      .opening-places { margin-top: 18px; border-top: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; padding-bottom: 28px; }
+      .opening-places a { min-height: 56px; border-bottom: 1px solid rgba(184,164,122,.4); }
+      .opening-places li:last-child { grid-column: 1 / -1; }
+    }
+
+    /* Reduced motion: nothing on this page moves by itself */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      #wa-card.show { opacity: 1; transform: none; }
     }
 
     /* =====================================================================
@@ -617,11 +677,6 @@
       .header-inner { padding: 11px 16px; border-radius: 14px; gap: 12px; }
       .logo { font-size: 19px; }
 
-      /* ── Hero: shorter on phone, logo visible ── */
-      .hero { height: 80vh; min-height: 420px; }
-      .hero-overlay { background: rgba(0,0,0,.35); }
-      .hero-logo img { width: clamp(150px, 55vw, 240px); }
-
       /* ── Home message: stack cleanly ── */
       .home-message { padding: 44px 20px; }
       .home-message-inner { gap: 16px; }
@@ -817,25 +872,34 @@
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════
-     HERO — static image + logo (no video, instant load)
+     OPENING — headline, enquiry links, locations
 ════════════════════════════════════════════════════════════ -->
-<div class="hero">
-  <picture>
-    <source media="(max-aspect-ratio: 9/16)" srcset="img/site/hero-phone.webp" type="image/webp">
-    <source srcset="img/site/hero.webp" type="image/webp">
-    <img
-      class="hero-bg"
-      src="assets/hero-poster.jpg"
-      alt="Bliss Living London"
-      width="1920" height="1080"
-      fetchpriority="high"
-    >
-  </picture>
-  <div class="hero-overlay"></div>
-  <div class="hero-logo">
-    <img src="img/site/logo-white.webp" alt="Bliss Living" width="320" height="120" fetchpriority="high">
+<section class="opening" aria-labelledby="opening-title">
+  <div class="opening-main">
+    <div>
+      <h1 id="opening-title"><span>Feel at home </span><span>in the heart </span><span>of London</span></h1>
+      <p class="opening-lead">Fully furnished serviced apartments for short stays, whether you're here for business or leisure.</p>
+      <div class="opening-actions">
+        <a class="opening-enquire" href="booknow.html">Enquire about a stay</a>
+        <a class="opening-explore" href="#properties-section">See our properties</a>
+      </div>
+    </div>
+    <div class="opening-photo">
+      <img src="img/property4/gh6/web-main-840.webp"
+           srcset="img/property4/gh6/web-main-480.webp 480w, img/property4/gh6/web-main-840.webp 840w, img/property4/gh6/web-main-1200.webp 1200w, img/property4/gh6/web-main-1800.webp 1800w"
+           sizes="(max-width: 900px) 110vw, 960px"
+           alt="Bedroom at The Wimbledon Residence, with a blue throw, folded towels and bedside lamps"
+           width="1800" height="1200" fetchpriority="high">
+    </div>
   </div>
-</div>
+  <ul class="opening-places" aria-label="Our locations">
+    <li><a href="property.html">Maida Vale</a></li>
+    <li><a href="property1.html">Paddington</a></li>
+    <li><a href="property2.html">Nine Elms</a></li>
+    <li><a href="property3.html">Kennington</a></li>
+    <li><a href="property4.html">Wimbledon</a></li>
+  </ul>
+</section>
 
 <!-- ═══════════════════════════════════════════════════════════
      HOME MESSAGE (unchanged)
@@ -1160,6 +1224,7 @@
 ════════════════════════════════════════════════════════════ -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Header scroll ----
   const header = document.getElementById('site-header');
@@ -1245,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!e.isIntersecting) return;
       const el = e.target;
       const target = +el.dataset.target;
-      const dur = 1400;
+      const dur = reduceMotion ? 1 : 1400;
       const start = performance.now();
       const fmt = new Intl.NumberFormat();
       function tick(now) {
@@ -1316,11 +1381,11 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('#reviews-banner .arrow').forEach(btn => {
       btn.addEventListener('click', () => goTo(current + +btn.dataset.dir));
     });
-    let autoTimer = setInterval(() => goTo(current + 1), 6000);
+    let autoTimer = reduceMotion ? null : setInterval(() => goTo(current + 1), 6000);
     slides.closest('.slider').addEventListener('mouseenter', () => clearInterval(autoTimer));
     slides.closest('.slider').addEventListener('mouseleave', () => {
       clearInterval(autoTimer);
-      autoTimer = setInterval(() => goTo(current + 1), 6000);
+      if (!reduceMotion) autoTimer = setInterval(() => goTo(current + 1), 6000);
     });
   }
 
