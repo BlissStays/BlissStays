@@ -426,6 +426,12 @@ footer { padding-left: var(--gutter); padding-right: var(--gutter); padding-bott
 .amen-list img, .policies img, .bd-facts img { mix-blend-mode: multiply; } /* some icons have a white background */
 .amen-fold.is-shut .is-more { display: none; }
 
+/* Booking.com and Airbnb buttons */
+.listings { display: flex; flex-wrap: wrap; gap: 16px 20px; }
+.listings a { display: block; width: 260px; border-radius: 10px; transition: opacity .2s; }
+.listings a:hover { opacity: .88; }
+.listings img { width: 100%; height: auto; }
+
 .policies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
 .policies h4 { display: flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: .95rem; font-weight: 700; color: var(--warm); margin-bottom: 12px; }
 .policies ul { list-style: none; display: grid; gap: 12px; }
@@ -519,6 +525,7 @@ footer { padding-left: var(--gutter); padding-right: var(--gutter); padding-bott
   .apt-section { padding: 36px 0; }
   .bd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
   .amen-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+  .listings { flex-direction: column; }
   .policies { grid-template-columns: minmax(0, 1fr); }
   #wa-fab { width: 56px; height: 56px; }
   #wa-fab svg { width: 28px; height: 28px; }
