@@ -1,0 +1,21 @@
+/*
+ * The site's one font: Coconat by Collletttivo (SIL Open Font License, see fonts/coconat/LICENSE.txt).
+ * The weights are set by hand because the font files label themselves wrongly.
+ * All text uses Regular. Demi and Bold are very wide, so they are defined but not used,
+ * and browsers only download a weight that a page uses.
+ */
+@font-face { font-family: 'Coconat'; src: url('../fonts/coconat/Coconat-Regular.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Coconat'; src: url('../fonts/coconat/Coconat-Demi.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Coconat'; src: url('../fonts/coconat/Coconat-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Never let the browser fake a bold or a slant */
+html { font-synthesis: none; }
+h1, h2, h3, h4, h5, h6, strong, b, th, button, input, select, textarea { font-weight: 400; }
+em, i, cite, address { font-style: normal; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Bold text stands out by size and colour instead */
+strong, b { font-size: 1.08em; color: var(--ink, inherit); }
+
+/* The date picker brings its own styles */
+.flatpickr-calendar, .flatpickr-calendar * { font-family: 'Coconat', Georgia, serif !important; font-weight: 400 !important; }

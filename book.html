@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#faf8f4" />
   <title>Book Now – Bliss Living</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/coconat/Coconat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
   <style>
@@ -29,8 +29,8 @@
       --shadow-sm:  0 2px 12px rgba(30,30,27,.08);
       --shadow-md:  0 8px 32px rgba(30,30,27,.12);
       --shadow-lg:  0 20px 60px rgba(30,30,27,.16);
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-body:    'DM Sans', sans-serif;
+      --font-display: 'Coconat', Georgia, serif;
+      --font-body:    'Coconat', Georgia, serif;
       --header-h:   72px;
       --safe-b:     env(safe-area-inset-bottom, 0px);
     }
@@ -74,8 +74,8 @@
     }
     .logo {
       font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 600;
+      font-size: 19px;
+      font-weight: 400;
       color: var(--stone);
       letter-spacing: .5px;
       white-space: nowrap;
@@ -83,7 +83,7 @@
     .spacer { flex: 1; }
     .main-nav ul { display: flex; list-style: none; gap: 36px; }
     .main-nav a {
-      font-size: 14px; font-weight: 500;
+      font-size: 15px; font-weight: 400;
       color: var(--stone); letter-spacing: .3px;
       padding-bottom: 2px; position: relative;
       transition: color .2s;
@@ -116,14 +116,14 @@
     .main-nav .drop-panel.open { display: block; }
     .drop-panel a {
       display: block; padding: 9px 18px;
-      font-size: 13.5px; color: var(--stone); transition: background .15s;
+      font-size: 14.5px; color: var(--stone); transition: background .15s;
     }
     .drop-panel a:hover { background: var(--mist); }
 
     .btn-book {
       background: var(--stone); color: var(--white);
-      font-family: var(--font-body); font-weight: 600;
-      font-size: 14px; padding: 10px 22px;
+      font-family: var(--font-body); font-weight: 400;
+      font-size: 15px; padding: 10px 22px;
       border-radius: 8px; letter-spacing: .3px;
       transition: background .2s, transform .15s, box-shadow .2s;
       box-shadow: 0 2px 10px rgba(58,58,48,.2); white-space: nowrap;
@@ -169,7 +169,7 @@
       .mnav-head {
         display: flex; align-items: center; justify-content: space-between;
         padding: 20px 22px; border-bottom: 1px solid var(--parch);
-        font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--stone);
+        font-family: var(--font-display); font-size: 17px; font-weight: 400; color: var(--stone);
       }
       .mnav-close {
         all: unset; width: 34px; height: 34px; display: grid; place-items: center;
@@ -177,11 +177,11 @@
       }
       .mnav-close:hover { background: var(--mist); }
       .mnav-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 22px 100px; display: grid; gap: 28px; }
-      .mnav-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); margin-bottom: 8px; }
+      .mnav-label { font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); margin-bottom: 8px; }
       .mnav-group { display: grid; gap: 2px; }
       .mnav-item {
         display: block; padding: 13px 0;
-        font-size: 16px; color: var(--stone); font-weight: 500;
+        font-size: 16px; color: var(--stone); font-weight: 400;
         border-bottom: 1px solid var(--parch);
       }
       .mnav-cta {
@@ -192,7 +192,7 @@
       .mnav-book {
         display: block; width: 100%; text-align: center;
         background: var(--stone); color: var(--white);
-        font-weight: 700; font-size: 16px; padding: 16px;
+        font-weight: 400; font-size: 16px; padding: 16px;
         border-radius: 12px; letter-spacing: .3px;
         box-shadow: var(--shadow-md);
       }
@@ -221,13 +221,13 @@
       text-align: center; color: var(--white); padding: 0 20px;
     }
     .contact-hero__eyebrow {
-      font-size: 12px; font-weight: 600;
+      font-size: 13px; font-weight: 400;
       letter-spacing: .14em; text-transform: uppercase;
       color: var(--gold-lt); margin-bottom: 10px;
     }
     .contact-hero__title {
       font-family: var(--font-display);
-      font-size: clamp(32px, 5vw, 58px);
+      font-size: clamp(28px, 4.35vw, 50px);
       font-weight: 400; line-height: 1.1;
       text-shadow: 0 3px 14px rgba(0,0,0,.5);
     }
@@ -263,9 +263,9 @@
     }
     .ch-icon svg { width: 20px; height: 20px; }
     .ch-body { line-height: 1.2; min-width: 0; }
-    .ch-title { font-weight: 600; font-size: 13px; color: var(--stone); text-transform: uppercase; letter-spacing: .06em; }
-    .ch-main { font-size: 14px; color: var(--ink); margin-top: 3px; font-weight: 500; }
-    .ch-sub { font-size: 12px; color: var(--warm); margin-top: 2px; }
+    .ch-title { font-weight: 400; font-size: 14px; color: var(--stone); text-transform: uppercase; letter-spacing: .06em; }
+    .ch-main { font-size: 15px; color: var(--ink); margin-top: 3px; font-weight: 400; }
+    .ch-sub { font-size: 13px; color: var(--warm); margin-top: 2px; }
 
     /* ─── Form card ──────────────────────────────────────────── */
     .contact-card {
@@ -285,12 +285,12 @@
     /* Fields */
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label {
-      font-size: 13px; font-weight: 500;
+      font-size: 14px; font-weight: 400;
       color: var(--warm); letter-spacing: .02em;
     }
     .field label span[aria-hidden] { color: var(--gold); margin-left: 2px; }
     .sub-label {
-      font-size: 12px; font-weight: 500; color: var(--warm);
+      font-size: 13px; font-weight: 400; color: var(--warm);
       letter-spacing: .02em; margin-top: 12px; margin-bottom: 4px; display: block;
     }
 
@@ -323,7 +323,7 @@
     .select-wrap select { padding-right: 36px; cursor: pointer; }
     .sel-caret {
       position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      pointer-events: none; color: var(--warm); font-size: 12px;
+      pointer-events: none; color: var(--warm); font-size: 13px;
     }
 
     /* Date picker */
@@ -336,31 +336,31 @@
       position: relative;
       border: 1px solid var(--parch); background: var(--white); color: var(--stone);
       padding: 8px 12px; border-radius: 999px;
-      font-family: var(--font-body); font-size: 14px; font-weight: 500;
+      font-family: var(--font-body); font-size: 15px; font-weight: 400;
       cursor: pointer; transition: all .18s ease; min-height: 36px;
       -webkit-tap-highlight-color: transparent;
     }
     .loc-chip:hover { border-color: var(--gold); background: var(--mist); }
-    .loc-chip.active { background: var(--mist); border-color: var(--warm); color: var(--stone); font-weight: 600; }
+    .loc-chip.active { background: var(--mist); border-color: var(--warm); color: var(--stone); font-weight: 400; }
     .loc-chip .badge {
       display: none; margin-left: 6px;
       min-width: 18px; height: 18px; line-height: 18px;
       border-radius: 9px; background: var(--warm);
-      color: var(--white); font-size: 11px; font-weight: 700;
+      color: var(--white); font-size: 12px; font-weight: 400;
       text-align: center; padding: 0 5px;
     }
     .loc-chip.active .badge { display: inline-block; }
 
     .loc-selected { margin: 10px 0 4px; padding-left: 1.2rem; color: var(--stone); }
     .loc-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
-    .loc-item .rank { font-size: 12px; color: var(--warm); }
-    .loc-item .name { font-weight: 600; font-size: 14px; flex: 1; }
+    .loc-item .rank { font-size: 13px; color: var(--warm); }
+    .loc-item .name { font-weight: 400; font-size: 15px; flex: 1; }
     .loc-actions { display: inline-flex; gap: 4px; margin-left: auto; }
     .loc-btn {
       border: 1px solid var(--parch); background: var(--white); color: var(--stone);
       width: 30px; height: 30px; border-radius: 8px;
       display: grid; place-items: center; cursor: pointer;
-      font-size: 13px; transition: all .18s ease;
+      font-size: 14px; transition: all .18s ease;
       -webkit-tap-highlight-color: transparent;
     }
     .loc-btn:hover { border-color: var(--gold); background: var(--mist); }
@@ -369,15 +369,15 @@
     .pref-row {
       display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 4px;
     }
-    .pref-label { font-size: 13px; color: var(--warm); font-weight: 500; }
+    .pref-label { font-size: 14px; color: var(--warm); font-weight: 400; }
     .radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px; }
     .radio input { accent-color: var(--warm); width: 18px; height: 18px; cursor: pointer; }
-    .radio span { font-size: 14px; color: var(--stone); }
+    .radio span { font-size: 15px; color: var(--stone); }
 
     /* Consent */
     .consent {
       display: flex; align-items: flex-start; gap: 12px;
-      margin-top: 10px; font-size: 14px; color: var(--warm); cursor: pointer;
+      margin-top: 10px; font-size: 15px; color: var(--warm); cursor: pointer;
     }
     .consent input { accent-color: var(--warm); width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; cursor: pointer; }
 
@@ -390,7 +390,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 14px 24px; min-height: 50px;
       border-radius: var(--radius-sm);
-      font-family: var(--font-body); font-weight: 600; font-size: 15px;
+      font-family: var(--font-body); font-weight: 400; font-size: 15px;
       letter-spacing: .2px; cursor: pointer;
       transition: background .2s, transform .15s, box-shadow .2s;
       border: none; white-space: nowrap;
@@ -407,7 +407,7 @@
     }
 
     /* Form messages */
-    .form-msg { margin-top: 12px; font-size: 14px; padding: 12px 16px; border-radius: var(--radius-sm); }
+    .form-msg { margin-top: 12px; font-size: 15px; padding: 12px 16px; border-radius: var(--radius-sm); }
     .form-msg.ok { background: #f0faf4; color: #2f6b4b; border: 1px solid #c3e6d2; }
     .form-msg.err { background: #fef4f3; color: #a13b2a; border: 1px solid #f1c4be; }
 
@@ -437,14 +437,14 @@
     #wa-close {
       all: unset; position: absolute; top: 10px; right: 12px;
       width: 26px; height: 26px; display: grid; place-items: center;
-      cursor: pointer; font-weight: 700; color: #94a3b8; border-radius: 50%;
+      cursor: pointer; font-weight: 400; color: #94a3b8; border-radius: 50%;
     }
     #wa-close:hover { background: var(--mist); }
     .wa-row { display: flex; gap: 12px; align-items: flex-start; }
     .wa-icon-wrap { width: 38px; height: 38px; flex-shrink: 0; background: #dcfce7; border-radius: 50%; display: grid; place-items: center; }
     .wa-icon-wrap svg { width: 20px; height: 20px; color: #16a34a; }
-    .wa-title { font-weight: 700; font-size: 15px; color: var(--stone); margin-bottom: 5px; }
-    .wa-cta { font-size: 14px; color: #2563eb; font-weight: 500; }
+    .wa-title { font-weight: 400; font-size: 16px; color: var(--stone); margin-bottom: 5px; }
+    .wa-cta { font-size: 15px; color: #2563eb; font-weight: 400; }
     .wa-cta:hover { text-decoration: underline; }
     @keyframes waBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     @keyframes waIn { to { opacity: 1; transform: translateY(0); } }
@@ -462,13 +462,13 @@
     }
     .footer-links-group { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
     .footer-column h4 {
-      font-family: var(--font-display); font-size: 13px; font-weight: 600;
+      font-family: var(--font-display); font-size: 14px; font-weight: 400;
       letter-spacing: .1em; text-transform: uppercase; color: var(--gold-lt);
       margin-bottom: 14px; padding-bottom: 8px;
       border-bottom: 1px solid rgba(255,255,255,.12);
     }
     .footer-column ul { list-style: none; display: grid; gap: 9px; }
-    .footer-column a { font-size: 14px; color: rgba(255,255,255,.62); transition: color .2s; }
+    .footer-column a { font-size: 15px; color: rgba(255,255,255,.62); transition: color .2s; }
     .footer-column a:hover { color: var(--gold-lt); }
     .footer-logo-section { text-align: right; display: grid; gap: 14px; justify-items: end; }
     .footer-logo { opacity: .85; height: auto; }
@@ -478,7 +478,7 @@
     .footer-bottom {
       max-width: 1240px; margin: 0 auto;
       padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1);
-      text-align: center; font-size: 13px; color: rgba(255,255,255,.35);
+      text-align: center; font-size: 14px; color: rgba(255,255,255,.35);
     }
     @media (max-width: 700px) {
       .footer-container { grid-template-columns: 1fr; }
@@ -492,7 +492,7 @@
       .contact-hero { margin-bottom: 20px; }
       .contact-card { padding: 18px 16px; border-radius: var(--radius-sm); }
       .loc-options { gap: 6px; }
-      .loc-chip { padding: 8px 10px; font-size: 13px; }
+      .loc-chip { padding: 8px 10px; font-size: 14px; }
       .pref-row { gap: 10px; }
     }
 
@@ -507,17 +507,17 @@
     @media (max-width: 768px) {
       header { padding: 8px 12px; }
       .header-inner { padding: 11px 16px; border-radius: 14px; gap: 10px; }
-      .logo { font-size: 19px; }
+      .logo { font-size: 17px; }
 
       /* FAQ accordion */
       details.faq-item summary { font-size: 1.05rem; padding: 16px 18px; }
-      .faq-answer p { font-size: 14px; }
+      .faq-answer p { font-size: 15px; }
       .faq-wrap { padding: 48px 16px 72px; }
 
       /* Content cards */
       .tc-block { padding: 18px 16px; border-radius: 14px; }
-      .tc-block h3 { font-size: 1.15rem; }
-      .tc-block p, .tc-block li { font-size: 14px; }
+      .tc-block h3 { font-size: 1rem; }
+      .tc-block p, .tc-block li { font-size: 15px; }
       .content-section { padding: 48px 16px 72px; }
 
       /* Contact form */
@@ -527,7 +527,7 @@
 
       /* Hero */
       .page-hero { padding: 52px 20px 44px; }
-      .page-hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+      .page-hero h1 { font-size: clamp(1.74rem, 6.96vw, 2.44rem); }
 
       /* WA */
       #wa-fab { width: 52px; height: 52px; }
@@ -538,7 +538,7 @@
     }
 
     @media (max-width: 390px) {
-      .page-hero h1 { font-size: 1.9rem; }
+      .page-hero h1 { font-size: 1.65rem; }
       .faq-wrap { padding: 36px 12px 60px; }
       details.faq-item summary { font-size: 1rem; padding: 14px 16px; }
     }
@@ -546,6 +546,7 @@
   <link rel="stylesheet" href="lib/lenis/lenis.css">
   <script src="lib/lenis/lenis.min.js" defer></script>
   <script src="js/smooth-scroll.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
 </head>
 
 <body>
@@ -1008,19 +1009,6 @@
     }
   });
 
-  // ─── WhatsApp teaser widget
-  (function () {
-    const card  = document.getElementById('wa-card');
-    const close = document.getElementById('wa-close');
-    const KEY   = 'waHiddenUntil';
-    if (Date.now() > Number(localStorage.getItem(KEY) || 0)) {
-      setTimeout(() => card?.classList.add('show'), 1200);
-    }
-    close?.addEventListener('click', () => {
-      localStorage.setItem(KEY, String(Date.now() + 86400000));
-      card?.remove();
-    });
-  })();
 })();
 </script>
 
