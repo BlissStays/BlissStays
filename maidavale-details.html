@@ -1959,9 +1959,6 @@ document.addEventListener('DOMContentLoaded', function () {
         <section class="card pad" aria-labelledby="loc-head">
           <h3 id="loc-head" class="h4">Location</h3>
           <div class="map-holder">
-            <!-- JS map (hidden until API loads) -->
-            <div id="bliss-map" class="map-card" hidden></div>
-            <!-- Fallback embed shown by default -->
             <iframe id="bliss-embed" class="map-card" loading="lazy" allowfullscreen
               referrerpolicy="no-referrer-when-downgrade"
               src="https://www.google.com/maps?q=Maida%20Vale%20London&output=embed">
@@ -2122,42 +2119,6 @@ document.addEventListener('DOMContentLoaded', function () {
     #bd-title { scroll-margin-top: var(--header-clear, 100px); }
   </style>
 
-  <!-- Google Maps (JS) + fallback swap -->
-  <script>
-    const BLISS_COORDS = { lat: 51.5308, lng: -0.1869 };
-    const BLISS_MAP_STYLE = [
-      { elementType: "geometry", stylers: [{ color: "#f5f5f2" }] },
-      { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
-      { elementType: "labels.text.fill", stylers: [{ color: "#5f665a" }] },
-      { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
-      { featureType: "poi", elementType: "geometry", stylers: [{ color: "#e9ede6" }] },
-      { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-      { featureType: "water", elementType: "geometry", stylers: [{ color: "#d6e4f2" }] }
-    ];
-    window.initBlissMap = function(){
-      const mapEl = document.getElementById('bliss-map');
-      const iframe = document.getElementById('bliss-embed');
-      if(!mapEl) return;
-      try{
-        const map = new google.maps.Map(mapEl, {
-          center: BLISS_COORDS, zoom: 13, disableDefaultUI: false,
-          mapTypeControl: false, streetViewControl: false, fullscreenControl: false,
-          styles: BLISS_MAP_STYLE
-        });
-        new google.maps.Marker({
-          position: BLISS_COORDS, map, title: "Bliss Living – Property",
-          icon: { path: google.maps.SymbolPath.CIRCLE, scale: 10, fillColor: "#2a5b53", fillOpacity: .95, strokeColor: "#183a34", strokeWeight: 2 }
-        });
-        // show JS map / hide iframe fallback
-        mapEl.hidden = false;
-        if (iframe) iframe.hidden = true;
-      }catch(err){
-        // leave iframe visible
-        console.warn("Maps JS failed; using embed fallback.", err);
-      }
-    };
-  </script>
-  <script async defer src="https://maps.googleapis.com/maps/api/AIzaSyAT3swfJRUdAPsPoFLdcN06vGiqsnNreug"></script>
 </section>
 <!-- ==================== /Bliss Stays · Property Details ==================== -->
 
