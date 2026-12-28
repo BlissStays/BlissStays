@@ -26,6 +26,13 @@
   // Switched off here only, so it still applies when Lenis isn't running.
   html.style.scrollBehavior = 'auto';
 
+  // Lenis can miss a single jump, such as the Back button after a section link,
+  // and then overshoot on the next one. Make it re-read the position first.
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('a[href*="#"]')) lenis.resize();
+  }, true);
+  window.addEventListener('popstate', () => lenis.reset());
+
   // Stop while a menu, pop-up or photo viewer is open. Most lock the page by
   // setting overflow on body, which Lenis can't see, and some don't lock it at all.
   const popups = document.querySelectorAll('.mnav-sheet, .lightbox, .lb');
