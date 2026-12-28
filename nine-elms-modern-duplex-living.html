@@ -5,8 +5,9 @@
   <link rel="icon" type="image/png" sizes="64x64" href="img/site/favicon-64.png" />
   <meta name="theme-color" content="#faf8f4" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Kennington Road – Bliss Living</title>
+  <title>Modern Duplex Living – Bliss Living</title>
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -393,7 +394,7 @@
       background: var(--cream);
       color: var(--ink);
       font-family: var(--font-body);
-      font-size: .9rem;
+      font-size: 16px;
       transition: border-color .2s;
     }
     .f input:focus, .f textarea:focus, .f select:focus {
@@ -724,31 +725,31 @@
 <!-- ═══ HEADER ════════════════════════════════════════════════ -->
 <header id="site-header">
   <div class="header-inner">
-    <a href="index.html" class="logo">Bliss Living</a>
+    <a href="/" class="logo">Bliss Living</a>
     <div class="spacer"></div>
     <nav class="main-nav">
       <ul>
         <li class="has-dropdown">
           <a href="#">Locations <span>▾</span></a>
           <div class="drop-panel">
-            <a href="property.html">Maida Vale</a>
-            <a href="property1.html">Paddington</a>
-            <a href="property2.html">Nine Elms</a>
-            <a href="property3.html">Kennington</a>
-            <a href="property4.html">Wimbledon</a>
+            <a href="/maida-vale">Maida Vale</a>
+            <a href="/paddington">Paddington</a>
+            <a href="/nine-elms">Nine Elms</a>
+            <a href="/kennington">Kennington</a>
+            <a href="/wimbledon">Wimbledon</a>
           </div>
         </li>
         <li class="has-dropdown">
           <a href="#">Menu <span>▾</span></a>
           <div class="drop-panel">
-            <a href="faq.html">FAQs</a>
-            <a href="terms.html">Terms &amp; Conditions</a>
-            <a href="privacy.html">Privacy Policy</a>
+            <a href="/faq">FAQs</a>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/privacy">Privacy Policy</a>
           </div>
         </li>
       </ul>
     </nav>
-    <a class="btn-book" href="booknow.html">Book now</a>
+    <a class="btn-book" href="/book">Book now</a>
     <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -761,25 +762,25 @@
   <div class="mnav-panel" role="dialog" aria-modal="true">
     <div class="mnav-head">
       Bliss Living
-      <button id="mnavClose" class="mnav-close" aria-label="Close">&#x2715;</button>
+      <button id="mnavClose" class="mnav-close" aria-label="Close">✕</button>
     </div>
     <div class="mnav-body">
       <div class="mnav-group">
         <div class="mnav-label">Locations</div>
-        <a class="mnav-item" href="property.html">Maida Vale</a>
-        <a class="mnav-item" href="property1.html">Paddington</a>
-        <a class="mnav-item" href="property2.html">Nine Elms</a>
-        <a class="mnav-item" href="property3.html">Kennington</a>
-        <a class="mnav-item" href="property4.html">Wimbledon</a>
+        <a class="mnav-item" href="/maida-vale">Maida Vale</a>
+        <a class="mnav-item" href="/paddington">Paddington</a>
+        <a class="mnav-item" href="/nine-elms">Nine Elms</a>
+        <a class="mnav-item" href="/kennington">Kennington</a>
+        <a class="mnav-item" href="/wimbledon">Wimbledon</a>
       </div>
       <div class="mnav-group">
         <div class="mnav-label">Menu</div>
-        <a class="mnav-item" href="faq.html">FAQs</a>
-        <a class="mnav-item" href="terms.html">Terms &amp; Conditions</a>
-        <a class="mnav-item" href="privacy.html">Privacy Policy</a>
+        <a class="mnav-item" href="/faq">FAQs</a>
+        <a class="mnav-item" href="/terms">Terms &amp; Conditions</a>
+        <a class="mnav-item" href="/privacy">Privacy Policy</a>
       </div>
       <div class="mnav-cta">
-        <a class="mnav-book" href="booknow.html">Book now</a>
+        <a class="mnav-book" href="/book">Book now</a>
       </div>
     </div>
   </div>
@@ -789,36 +790,57 @@
 <main>
   <section id="bliss-details" aria-labelledby="bd-title">
     <div class="bd-wrap">
-      <h2 id="bd-title" class="bd-title">Kennington Road: Luxury Central London Living</h2>
+      <h2 id="bd-title" class="bd-title">Modern Duplex Living: Nine Elms, London</h2>
 
       <!-- ================= GALLERY ================= -->
+      <!-- Hero: WEB2.jpg | Top-right: WEB KITCHEN 3.jpg | Mid-right: WEB3.jpg | Bottom-left-small: WEB BATH2.jpg | Bottom-right: IMG_3660.jpg -->
       <div class="bd-gallery" id="bd-gallery">
-        <a class="g-item g-hero" href="img/property3/web-1-1800.webp"><img src="img/property3/web-6-840.webp" srcset="img/property3/web-6-480.webp 480w, img/property3/web-6-840.webp 840w, img/property3/web-6-1200.webp 1200w, img/property3/web-6-1800.webp 1800w" sizes="(max-width: 768px) 88vw, (max-width: 1599px) 590px, 760px" fetchpriority="high" alt="Living room"></a>
-        <a class="g-item g-2"   href="img/property3/web-2-1800.webp"><img src="img/property3/web-7-840.webp" srcset="img/property3/web-7-480.webp 480w, img/property3/web-7-840.webp 840w, img/property3/web-7-1200.webp 1200w, img/property3/web-7-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Bedroom"></a>
-        <a class="g-item g-3"   href="img/property3/web-3-1800.webp"><img src="img/property3/web-8-840.webp" srcset="img/property3/web-8-480.webp 480w, img/property3/web-8-840.webp 840w, img/property3/web-8-1200.webp 1200w, img/property3/web-8-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Kitchen"></a>
-        <a class="g-item g-4"   href="img/property3/web-4-1800.webp"><img src="img/property3/web-9-840.webp" srcset="img/property3/web-9-480.webp 480w, img/property3/web-9-840.webp 840w, img/property3/web-9-1200.webp 1200w, img/property3/web-9-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Bathroom"></a>
-        <a class="g-item g-5"   href="img/property3/web-5-1800.webp">
-          <img src="img/property3/web-10-840.webp" srcset="img/property3/web-10-480.webp 480w, img/property3/web-10-840.webp 840w, img/property3/web-10-1200.webp 1200w, img/property3/web-10-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Exterior">
+        <a class="g-item g-hero" href="img/property2/elms5/web2-1800.webp"><img src="img/property2/elms5/web2-840.webp" srcset="img/property2/elms5/web2-480.webp 480w, img/property2/elms5/web2-840.webp 840w, img/property2/elms5/web2-1200.webp 1200w, img/property2/elms5/web2-1800.webp 1800w" sizes="(max-width: 768px) 88vw, (max-width: 1599px) 590px, 760px" fetchpriority="high" alt="Living area"></a>
+        <a class="g-item g-2"   href="img/property2/elms5/web-kitchen-3-1800.webp"><img src="img/property2/elms5/web-kitchen-3-840.webp" srcset="img/property2/elms5/web-kitchen-3-480.webp 480w, img/property2/elms5/web-kitchen-3-840.webp 840w, img/property2/elms5/web-kitchen-3-1200.webp 1200w, img/property2/elms5/web-kitchen-3-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Kitchen"></a>
+        <a class="g-item g-3"   href="img/property2/elms5/web3-1800.webp"><img src="img/property2/elms5/web3-840.webp" srcset="img/property2/elms5/web3-480.webp 480w, img/property2/elms5/web3-840.webp 840w, img/property2/elms5/web3-1200.webp 1200w, img/property2/elms5/web3-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Bedroom"></a>
+        <a class="g-item g-4"   href="img/property2/elms5/web-bath2-1800.webp"><img src="img/property2/elms5/web-bath2-840.webp" srcset="img/property2/elms5/web-bath2-480.webp 480w, img/property2/elms5/web-bath2-840.webp 840w, img/property2/elms5/web-bath2-1200.webp 1200w, img/property2/elms5/web-bath2-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Bathroom"></a>
+        <a class="g-item g-5"   href="img/property2/elms5/img-3660-1800.webp">
+          <img src="img/property2/elms5/img-3660-840.webp" srcset="img/property2/elms5/img-3660-480.webp 480w, img/property2/elms5/img-3660-840.webp 840w, img/property2/elms5/img-3660-1200.webp 1200w, img/property2/elms5/img-3660-1800.webp 1800w" sizes="(max-width: 768px) 82vw, (max-width: 1599px) 290px, 380px" loading="lazy" alt="Interior detail">
           <button class="view-all" type="button" id="bd-view">View all photos</button>
         </a>
       </div>
 
-      <!-- Lightbox -->
+      <!-- Lightbox – all 16 images -->
       <div class="lb" id="bd-lb" aria-hidden="true">
         <div class="lb-inner">
           <img class="lb-img" id="lb-img" alt="">
-          <button class="lb-close" id="lb-close" aria-label="Close">&#x2715;</button>
-          <button class="lb-prev"  id="lb-prev"  aria-label="Previous">&#8249;</button>
-          <button class="lb-next"  id="lb-next"  aria-label="Next">&#8250;</button>
+          <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+          <button class="lb-prev"  id="lb-prev"  aria-label="Previous">‹</button>
+          <button class="lb-next"  id="lb-next"  aria-label="Next">›</button>
         </div>
+      </div>
+
+      <!-- Hidden anchors for all 16 lightbox images (not visible, used by JS) -->
+      <div id="lb-all-images" style="display:none">
+        <a href="img/property2/elms5/web2-1800.webp"></a>
+        <a href="img/property2/elms5/web-kitchen-3-1800.webp"></a>
+        <a href="img/property2/elms5/web3-1800.webp"></a>
+        <a href="img/property2/elms5/web-bath2-1800.webp"></a>
+        <a href="img/property2/elms5/img-3660-1800.webp"></a>
+        <a href="img/property2/elms5/web4-1800.webp"></a>
+        <a href="img/property2/elms5/web6-1800.webp"></a>
+        <a href="img/property2/elms5/web7-1800.webp"></a>
+        <a href="img/property2/elms5/web-kitchen-2-1800.webp"></a>
+        <a href="img/property2/elms5/web-kitchen1-1800.webp"></a>
+        <a href="img/property2/elms5/img-3385-1800.webp"></a>
+        <a href="img/property2/elms5/img-3444-1800.webp"></a>
+        <a href="img/property2/elms5/img-3469-1800.webp"></a>
+        <a href="img/property2/elms5/img-3502-1800.webp"></a>
+        <a href="img/property2/elms5/img-3537-1800.webp"></a>
+        <a href="img/property2/elms5/img-3670-1800.webp"></a>
       </div>
 
       <!-- ================= PROPERTY FACTS ================= -->
       <div class="bd-facts">
-        <div class="fact"><img src="img/site/bed.webp" alt="Bedrooms"><span><strong>4</strong> Bedrooms</span></div>
-        <div class="fact"><img src="img/site/bath.webp" alt="Bathrooms"><span><strong>1</strong> Bathroom</span></div>
-        <div class="fact"><img src="img/site/sofa.webp" alt="Beds"><span><strong>6</strong> Beds</span></div>
-        <div class="fact"><img src="img/site/peep.webp" alt="Sleeps"><span>Sleeps <strong>10</strong></span></div>
+        <div class="fact"><img src="img/site/bed.webp" alt="Bedrooms"><span><strong>2</strong> Bedrooms</span></div>
+        <div class="fact"><img src="img/site/bath.webp" alt="Bathrooms"><span><strong>2</strong> Bathrooms</span></div>
+        <div class="fact"><img src="img/site/sofa.webp" alt="Beds"><span><strong>5</strong> Beds</span></div>
+        <div class="fact"><img src="img/site/peep.webp" alt="Sleeps"><span>Sleeps <strong>8</strong></span></div>
       </div>
 
       <!-- ================= TWO COLUMN ================= -->
@@ -832,15 +854,15 @@
             <h3 id="about-head" class="h4">About this property</h3>
             <div class="clamp-wrap clamped" id="about-wrap">
               <div class="about-body">
-                Welcome to Kennington Road – a spacious and stylishly appointed 4-bedroom apartment perfectly situated in vibrant South London, just moments from the River Thames and with excellent transport links into the heart of the city.
+                Step into this beautifully designed duplex apartment, perfectly positioned in the heart of Nine Elms. Blending sleek contemporary style with homely comfort, this spacious two-bedroom property offers the ideal base for families, business travellers, contractors, and groups visiting London.
                 <br><br>
-                The beautifully furnished living space is bright and welcoming, with comfortable seating, ample natural light, and a modern aesthetic. The fully equipped kitchen features a hob, oven, grill, fridge/freezer, dishwasher, microwave, kettle, and all the cookware you need to prepare meals with ease.
+                From the moment you arrive, you're welcomed by a bright open-plan layout, elegant décor, and generous natural light flowing across two thoughtfully arranged levels — offering privacy, comfort, and ample space for everyone to relax and unwind.
                 <br><br>
-                Both bedrooms offer luxurious, hotel-quality beds and linen, ensuring a restful night's sleep. Guests also benefit from fast Wi-Fi, a Smart TV, central heating, and seamless self check-in—making it effortless to settle in from day one.
+                The spacious living area is designed with comfort and functionality in mind, making it easy to socialise, work remotely, or simply wind down after a day in the city. Two full bathrooms add everyday convenience and privacy, particularly appreciated by larger groups and business travellers.
                 <br><br>
-                Whether you're visiting London for business, a family stay, or an extended city break, Kennington Road provides a spacious, well-connected base in one of South London's most desirable locations.
+                Exceptionally well connected, Nine Elms Underground Station is just 2–3 minutes' walk away, Vauxhall Station around 5–10 minutes on foot, and local bus stops within metres of the door — putting the whole of London within easy reach. Whether you're staying for a few nights or several months, this stylish duplex delivers space, comfort, and unbeatable connectivity in one of London's most exciting neighbourhoods.
                 <br><br>
-                <strong>A generous 2-bedroom apartment offering stylish comfort and outstanding connectivity for families or groups exploring Central London.</strong>
+                <strong>A contemporary two-bedroom duplex offering space, style, and seamless connectivity in the heart of Nine Elms.</strong>
               </div>
               <div class="fade" aria-hidden="true"></div>
             </div>
@@ -891,9 +913,15 @@
                 <div class="amen amen-extra"><img loading="lazy" src="prop icon/37.png" alt=""><span>Dining table</span></div>
                 <div class="amen amen-extra"><img loading="lazy" src="prop icon/38.png" alt=""><span>Private entrance</span></div>
                 <div class="amen amen-extra"><img loading="lazy" src="prop icon/39.png" alt=""><span>Launderette nearby</span></div>
-                <div class="amen amen-extra"><img loading="lazy" src="prop icon/40.png" alt=""><span>Luggage drop-off allowed</span></div>
-                <div class="amen amen-extra"><img loading="lazy" src="prop icon/41.png" alt=""><span>Long-term stays allowed</span></div>
-                <div class="amen amen-extra"><img loading="lazy" src="prop icon/42.png" alt=""><span>Cleaning available during stay</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/40.png" alt=""><span>Private back garden</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/41.png" alt=""><span>Outdoor furniture</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/42.png" alt=""><span>Free parking on premises</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/43.png" alt=""><span>Paid street parking off premises</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/44.png" alt=""><span>Single level home</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/45.png" alt=""><span>Pets allowed</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/46.png" alt=""><span>Luggage drop-off allowed</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/47.png" alt=""><span>Long-term stays allowed</span></div>
+                <div class="amen amen-extra"><img loading="lazy" src="prop icon/48.png" alt=""><span>Cleaning available during stay</span></div>
               </div>
               <div class="amen-fade" aria-hidden="true"></div>
             </div>
@@ -929,7 +957,7 @@
             <div class="map-holder">
               <iframe class="map-card" loading="lazy" allowfullscreen
                 referrerpolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=Kennington+Road+London+SE11&output=embed"></iframe>
+                src="https://www.google.com/maps?q=Nine+Elms+London+SW8&output=embed"></iframe>
             </div>
             <p style="margin-top:10px; font-size:.85rem; color:var(--muted);">Exact address is shared after booking.</p>
           </section>
@@ -973,7 +1001,7 @@
               <label for="q-msg">Message</label>
               <textarea id="q-msg" name="message" rows="3" placeholder="Tell us anything helpful…"></textarea>
             </div>
-            <input type="hidden" name="_subject" value="Bliss Living – Kennington Road enquiry">
+            <input type="hidden" name="_subject" value="Bliss Living – Nine Elms Duplex enquiry">
             <button class="btn primary" type="submit">Check availability</button>
             <div class="note">Instant confirmation for eligible bookings.</div>
           </form>
@@ -1017,13 +1045,13 @@
     <svg viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/></svg>
   </a>
   <div id="wa-card" role="dialog" aria-label="WhatsApp quick chat">
-    <button id="wa-close" aria-label="Dismiss">&#215;</button>
+    <button id="wa-close" aria-label="Dismiss">×</button>
     <div class="wa-row">
       <div class="wa-icon">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 13.6c-.2-.1-1.1-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.6.7c-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.3.2-.4s0-.3-.1-.5-.5-1.2-.7-1.7c-.2-.4-.4-.3-.6-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.7-.8 1.8s.8 2.1.9 2.2c.1.1 1.5 2.3 3.7 3.3.5.2.9.4 1.2.5.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.3 2 11.6c0 2 .6 3.9 1.6 5.4L2 22l5.1-1.3c1.5.8 3.2 1.2 4.9 1.2 5.5 0 10-4.3 10-9.6S17.5 2 12 2z"/></svg>
       </div>
       <div class="wa-text">
-        <div class="wa-title">Have a question? &#x1F44B;</div>
+        <div class="wa-title">Have a question? 👋</div>
         <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Stays%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on WhatsApp</a>
       </div>
     </div>
@@ -1037,18 +1065,18 @@
       <div class="footer-column">
         <h4>Bliss Living</h4>
         <ul>
-          <li><a href="property.html">Properties</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          <li><a href="faq.html">FAQs</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="/maida-vale">Properties</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="/faq">FAQs</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="footer-column">
         <h4>Enquiries</h4>
         <ul>
-          <li><a href="booknow.html">Corporate Bookings</a></li>
-          <li><a href="booknow.html">Group Bookings</a></li>
-          <li><a href="booknow.html">Apart-hotels</a></li>
+          <li><a href="/book">Corporate Bookings</a></li>
+          <li><a href="/book">Group Bookings</a></li>
+          <li><a href="/book">Apart-hotels</a></li>
         </ul>
       </div>
     </div>
@@ -1166,37 +1194,47 @@
     btn.addEventListener('click', () => set(wrap.classList.contains('clamped')));
   })();
 
-  // Gallery lightbox
+  // Gallery lightbox – uses all 16 images from #lb-all-images
   (function(){
-    const gal     = document.getElementById('bd-gallery');
-    const links   = gal ? Array.from(gal.querySelectorAll('a')) : [];
-    const lb      = document.getElementById('bd-lb');
-    const img     = document.getElementById('lb-img');
+    const allImagesContainer = document.getElementById('lb-all-images');
+    const gal      = document.getElementById('bd-gallery');
+    const links    = allImagesContainer ? Array.from(allImagesContainer.querySelectorAll('a')) : [];
+    const galLinks = gal ? Array.from(gal.querySelectorAll('a')) : [];
+    const lb       = document.getElementById('bd-lb');
+    const img      = document.getElementById('lb-img');
     const closeBtn = document.getElementById('lb-close');
     const prevBtn  = document.getElementById('lb-prev');
     const nextBtn  = document.getElementById('lb-next');
-    const viewBtn  = document.getElementById('bd-view');
 
-    if (!gal || !lb || !img || links.length === 0) return;
+    if (!lb || !img || links.length === 0) return;
 
     let idx = 0;
     function show(i) { idx = (i + links.length) % links.length; img.src = links[idx].href; }
-    function openAt(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; closeBtn.focus(); }
+    function openAt(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; }
     function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
 
-    links.forEach((a, i) => {
-      a.addEventListener('click', e => { e.preventDefault(); openAt(i); });
+    // Clicking a gallery thumbnail opens at matching index in full list
+    gal?.addEventListener('click', (e) => {
+      const viewAllBtn = e.target.closest('#bd-view');
+      if (viewAllBtn) { e.preventDefault(); openAt(0); return; }
+      const a = e.target.closest('a');
+      if (!a) return;
+      e.preventDefault();
+      // Match gallery href to full list
+      const href = a.href;
+      const matchIdx = links.findIndex(l => l.href === href);
+      openAt(matchIdx >= 0 ? matchIdx : 0);
     });
-    viewBtn?.addEventListener('click', e => { e.stopPropagation(); openAt(0); });
-    closeBtn.addEventListener('click', closeLb);
-    prevBtn.addEventListener('click', () => show(idx - 1));
-    nextBtn.addEventListener('click', () => show(idx + 1));
-    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-    document.addEventListener('keydown', e => {
+
+    prevBtn?.addEventListener('click', () => show(idx - 1));
+    nextBtn?.addEventListener('click', () => show(idx + 1));
+    closeBtn?.addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => {
       if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') closeLb();
-      if (e.key === 'ArrowRight') show(idx + 1);
       if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
     });
   })();
 </script>

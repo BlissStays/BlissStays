@@ -19,7 +19,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* ── Unified palette (matches property1.html) ── */
+      /* ── Unified palette (matches paddington.html) ── */
       --ink:       #1e1e1b;
       --stone:     #3a3a30;
       --warm:      #5c5843;
@@ -71,7 +71,7 @@
     }
 
     /* =====================================================================
-       HEADER — glassmorphic pill (matches property1.html exactly)
+       HEADER — glassmorphic pill (matches paddington.html exactly)
     ===================================================================== */
     header {
       position: fixed;
@@ -612,7 +612,7 @@
     }
 
     /* =====================================================================
-       FOOTER — dark stone, matches property1.html exactly
+       FOOTER — dark stone, matches paddington.html exactly
     ===================================================================== */
     footer {
       background: var(--stone);
@@ -783,35 +783,35 @@
 <body>
 
 <!-- ═══════════════════════════════════════════════════════════
-     HEADER — glassmorphic pill (matches property1.html)
+     HEADER — glassmorphic pill (matches paddington.html)
 ════════════════════════════════════════════════════════════ -->
 <header id="site-header">
   <div class="header-inner">
-    <a href="index.html" class="logo">Bliss Living</a>
+    <a href="/" class="logo">Bliss Living</a>
     <div class="spacer"></div>
     <nav class="main-nav" aria-label="Primary">
       <ul>
         <li class="has-dropdown">
           <a href="#">Locations <span>▾</span></a>
           <div class="drop-panel">
-            <a href="property.html">Maida Vale</a>
-            <a href="property1.html">Paddington</a>
-            <a href="property2.html">Nine Elms</a>
-            <a href="property3.html">Kennington</a>
-            <a href="property4.html">Wimbledon</a>
+            <a href="/maida-vale">Maida Vale</a>
+            <a href="/paddington">Paddington</a>
+            <a href="/nine-elms">Nine Elms</a>
+            <a href="/kennington">Kennington</a>
+            <a href="/wimbledon">Wimbledon</a>
           </div>
         </li>
         <li class="has-dropdown">
           <a href="#">Menu <span>▾</span></a>
           <div class="drop-panel">
-            <a href="faq.html">FAQs</a>
-            <a href="terms.html">Terms &amp; Conditions</a>
-            <a href="privacy.html">Privacy Policy</a>
+            <a href="/faq">FAQs</a>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/privacy">Privacy Policy</a>
           </div>
         </li>
       </ul>
     </nav>
-    <a class="btn-book" href="booknow.html">Book now</a>
+    <a class="btn-book" href="/book">Book now</a>
     <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -829,20 +829,20 @@
     <div class="mnav-body">
       <div class="mnav-group">
         <div class="mnav-label">Locations</div>
-        <a class="mnav-item" href="property.html">Maida Vale</a>
-        <a class="mnav-item" href="property1.html">Paddington</a>
-        <a class="mnav-item" href="property2.html">Nine Elms</a>
-        <a class="mnav-item" href="property3.html">Kennington</a>
-        <a class="mnav-item" href="property4.html">Wimbledon</a>
+        <a class="mnav-item" href="/maida-vale">Maida Vale</a>
+        <a class="mnav-item" href="/paddington">Paddington</a>
+        <a class="mnav-item" href="/nine-elms">Nine Elms</a>
+        <a class="mnav-item" href="/kennington">Kennington</a>
+        <a class="mnav-item" href="/wimbledon">Wimbledon</a>
       </div>
       <div class="mnav-group">
         <div class="mnav-label">Menu</div>
-        <a class="mnav-item" href="faq.html">FAQs</a>
-        <a class="mnav-item" href="terms.html">Terms &amp; Conditions</a>
-        <a class="mnav-item" href="privacy.html">Privacy Policy</a>
+        <a class="mnav-item" href="/faq">FAQs</a>
+        <a class="mnav-item" href="/terms">Terms &amp; Conditions</a>
+        <a class="mnav-item" href="/privacy">Privacy Policy</a>
       </div>
       <div class="mnav-cta">
-        <a class="mnav-book" href="booknow.html">Book now</a>
+        <a class="mnav-book" href="/book">Book now</a>
       </div>
     </div>
   </div>
@@ -880,7 +880,7 @@
       <h1 id="opening-title"><span>Feel at home </span><span>in the heart </span><span>of London</span></h1>
       <p class="opening-lead">Fully furnished serviced apartments for short stays, whether you're here for business or leisure.</p>
       <div class="opening-actions">
-        <a class="opening-enquire" href="booknow.html">Enquire about a stay</a>
+        <a class="opening-enquire" href="/book">Enquire about a stay</a>
         <a class="opening-explore" href="#properties-section">See our properties</a>
       </div>
     </div>
@@ -893,11 +893,11 @@
     </div>
   </div>
   <ul class="opening-places" aria-label="Our locations">
-    <li><a href="property.html">Maida Vale</a></li>
-    <li><a href="property1.html">Paddington</a></li>
-    <li><a href="property2.html">Nine Elms</a></li>
-    <li><a href="property3.html">Kennington</a></li>
-    <li><a href="property4.html">Wimbledon</a></li>
+    <li><a href="/maida-vale">Maida Vale</a></li>
+    <li><a href="/paddington">Paddington</a></li>
+    <li><a href="/nine-elms">Nine Elms</a></li>
+    <li><a href="/kennington">Kennington</a></li>
+    <li><a href="/wimbledon">Wimbledon</a></li>
   </ul>
 </section>
 
@@ -981,11 +981,11 @@
       <div class="ps-viewport">
         <div class="ps-shift" id="psShift">
           <div class="ps-track" id="psTrack">
-            <div class="slide"><a href="property.html"><img src="img/property/1-840.webp" srcset="img/property/1-480.webp 480w, img/property/1-840.webp 840w, img/property/1-1200.webp 1200w, img/property/1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Maida Vale" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Maida Vale</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="property1.html"><img src="img/property1/f1/web-1-840.webp" srcset="img/property1/f1/web-1-480.webp 480w, img/property1/f1/web-1-840.webp 840w, img/property1/f1/web-1-1200.webp 1200w, img/property1/f1/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Paddington" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Paddington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="property2.html"><img src="img/property2/web-1-840.webp" srcset="img/property2/web-1-480.webp 480w, img/property2/web-1-840.webp 840w, img/property2/web-1-1200.webp 1200w, img/property2/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Nine Elms" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Nine Elms</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="property3.html"><img src="img/property3/web-1-840.webp" srcset="img/property3/web-1-480.webp 480w, img/property3/web-1-840.webp 840w, img/property3/web-1-1200.webp 1200w, img/property3/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Kennington" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Kennington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
-            <div class="slide"><a href="property4.html"><img src="img/property4/266/web-1-840.webp" srcset="img/property4/266/web-1-480.webp 480w, img/property4/266/web-1-840.webp 840w, img/property4/266/web-1-1200.webp 1200w, img/property4/266/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Wimbledon" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Wimbledon</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/maida-vale"><img src="img/property/1-840.webp" srcset="img/property/1-480.webp 480w, img/property/1-840.webp 840w, img/property/1-1200.webp 1200w, img/property/1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Maida Vale" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Maida Vale</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/paddington"><img src="img/property1/f1/web-1-840.webp" srcset="img/property1/f1/web-1-480.webp 480w, img/property1/f1/web-1-840.webp 840w, img/property1/f1/web-1-1200.webp 1200w, img/property1/f1/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Paddington" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Paddington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/nine-elms"><img src="img/property2/web-1-840.webp" srcset="img/property2/web-1-480.webp 480w, img/property2/web-1-840.webp 840w, img/property2/web-1-1200.webp 1200w, img/property2/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Nine Elms" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Nine Elms</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/kennington"><img src="img/property3/web-1-840.webp" srcset="img/property3/web-1-480.webp 480w, img/property3/web-1-840.webp 840w, img/property3/web-1-1200.webp 1200w, img/property3/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Kennington" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Kennington</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
+            <div class="slide"><a href="/wimbledon"><img src="img/property4/266/web-1-840.webp" srcset="img/property4/266/web-1-480.webp 480w, img/property4/266/web-1-840.webp 840w, img/property4/266/web-1-1200.webp 1200w, img/property4/266/web-1-1800.webp 1800w" sizes="(max-width: 768px) 300px, 420px" alt="Wimbledon" loading="lazy" width="270" height="280"><div class="caption"><img src="img/site/pinn.webp" alt="" class="pin-icon" width="18" height="18"><span class="name">Wimbledon</span><span class="dot">·</span><span class="walk">London</span></div></a></div>
           </div>
         </div>
       </div>
@@ -1177,7 +1177,7 @@
       <input type="email" id="email" name="email" placeholder="Enter your email address" required />
       <input type="text" name="_gotcha" class="nl-hp" tabindex="-1" autocomplete="off" />
       <input type="hidden" name="_subject" value="New Newsletter Signup – Bliss Living" />
-      <p class="disclaimer">By clicking Sign Up you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+      <p class="disclaimer">By clicking Sign Up you agree to our <a href="/privacy">Privacy Policy</a>.</p>
       <button type="submit" class="nl-btn">Sign up</button>
       <p class="nl-status" id="nlStatus" aria-live="polite"></p>
     </form>
@@ -1185,7 +1185,7 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     FOOTER — dark stone panel, matches property1.html exactly
+     FOOTER — dark stone panel, matches paddington.html exactly
 ════════════════════════════════════════════════════════════ -->
 <footer>
   <div class="footer-container">
@@ -1193,18 +1193,18 @@
       <div class="footer-column">
         <h4>Bliss Living</h4>
         <ul>
-          <li><a href="property.html">Properties</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          <li><a href="faq.html">FAQs</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="/maida-vale">Properties</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="/faq">FAQs</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="footer-column">
         <h4>Enquiries</h4>
         <ul>
-          <li><a href="booknow.html">Corporate Bookings</a></li>
-          <li><a href="booknow.html">Group Bookings</a></li>
-          <li><a href="booknow.html">Apart-hotels</a></li>
+          <li><a href="/book">Corporate Bookings</a></li>
+          <li><a href="/book">Group Bookings</a></li>
+          <li><a href="/book">Apart-hotels</a></li>
         </ul>
       </div>
     </div>
