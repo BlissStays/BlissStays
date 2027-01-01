@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/site/favicon-64.png" />
+  <meta name="theme-color" content="#faf8f4" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Junction House – Bliss Living</title>
+  <link rel="preload" href="fonts/coconat/Coconat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="lib/lenis/lenis.css">
+  <script src="lib/lenis/lenis.min.js" defer></script>
+  <script src="js/smooth-scroll.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr" id="flatpickr-js" async></script>
+  <script src="js/stay.js" defer></script>
+  <script src="js/viewer.js" defer></script>
+</head>
+
+<body>
+
+<header id="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">Bliss Living</a>
+    <div class="spacer"></div>
+    <nav class="main-nav">
+      <ul>
+        <li class="has-dropdown">
+          <a href="#">Locations<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
+          <div class="drop-panel">
+            <a href="/maida-vale">Maida Vale</a>
+            <a href="/paddington">Paddington</a>
+            <a href="/nine-elms">Nine Elms</a>
+            <a href="/kennington">Kennington</a>
+            <a href="/wimbledon">Wimbledon</a>
+            <a href="/clapham-junction">Clapham Junction</a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="#">Menu<svg class="icon icon-20 icon-turn" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></a>
+          <div class="drop-panel">
+            <a href="/faq">FAQs</a>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/privacy">Privacy Policy</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <a class="btn-book" href="/book">Book now</a>
+    <button id="mnavBtn" class="mnav-btn" aria-label="Open menu" aria-expanded="false"><svg class="icon icon-24 when-closed" aria-hidden="true"><use href="icons/material/sprite.svg#menu"></use></svg><svg class="icon icon-24 when-open" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
+  </div>
+</header>
+
+<!-- Mobile sheet -->
+<aside id="mnav" class="mnav-sheet" aria-hidden="true">
+  <div class="mnav-backdrop"></div>
+  <div class="mnav-panel" role="dialog" aria-modal="true">
+    <div class="mnav-head">
+      Bliss Living
+      <button id="mnavClose" class="mnav-close" aria-label="Close"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
+    </div>
+    <div class="mnav-body">
+      <div class="mnav-group">
+        <div class="mnav-label">Locations</div>
+        <a class="mnav-item" href="/maida-vale">Maida Vale</a>
+        <a class="mnav-item" href="/paddington">Paddington</a>
+        <a class="mnav-item" href="/nine-elms">Nine Elms</a>
+        <a class="mnav-item" href="/kennington">Kennington</a>
+        <a class="mnav-item" href="/wimbledon">Wimbledon</a>
+        <a class="mnav-item" href="/clapham-junction">Clapham Junction</a>
+      </div>
+      <div class="mnav-group">
+        <div class="mnav-label">Menu</div>
+        <a class="mnav-item" href="/faq">FAQs</a>
+        <a class="mnav-item" href="/terms">Terms &amp; Conditions</a>
+        <a class="mnav-item" href="/privacy">Privacy Policy</a>
+      </div>
+      <div class="mnav-cta">
+        <a class="mnav-book" href="/book">Book now</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <article aria-labelledby="bd-title">
+    <div class="wrap stay-photos" data-photos>
+      <div class="bd-gallery" id="bd-gallery">
+        <a class="photo" href="img/property5/web-1-1800.webp"><picture><source type="image/avif" srcset="img/property5/web-1-840.avif 840w, img/property5/web-1-1200.avif 1200w, img/property5/web-1-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 840px"><img src="img/property5/web-1-1200.webp" srcset="img/property5/web-1-840.webp 840w, img/property5/web-1-1200.webp 1200w, img/property5/web-1-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 840px" width="1800" height="1200" alt="Living and dining area" fetchpriority="high"></picture></a>
+        <a class="photo" href="img/property5/web-2-1800.webp"><picture><source type="image/avif" srcset="img/property5/web-2-480.avif 480w, img/property5/web-2-840.avif 840w, img/property5/web-2-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property5/web-2-840.webp" srcset="img/property5/web-2-480.webp 480w, img/property5/web-2-840.webp 840w, img/property5/web-2-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Living and dining area" loading="lazy"></picture></a>
+        <a class="photo" href="img/property5/web-3-1800.webp"><picture><source type="image/avif" srcset="img/property5/web-3-480.avif 480w, img/property5/web-3-840.avif 840w, img/property5/web-3-1200.avif 1200w" sizes="(max-width: 768px) 70vw, 480px"><img src="img/property5/web-3-840.webp" srcset="img/property5/web-3-480.webp 480w, img/property5/web-3-840.webp 840w, img/property5/web-3-1200.webp 1200w" sizes="(max-width: 768px) 70vw, 480px" width="1800" height="1200" alt="Living room" loading="lazy"></picture></a>
+      </div>
+      <button class="solid view" type="button" id="bd-view"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#photo_library"></use></svg>View all 16 photos</button>
+      <!-- Every photo in the viewer, in order -->
+      <div id="bd-photos" data-list hidden>
+          <a href="img/property5/web-1-1800.webp">Living and dining area</a>
+          <a href="img/property5/web-2-1800.webp">Living and dining area</a>
+          <a href="img/property5/web-3-1800.webp">Living room</a>
+          <a href="img/property5/web-4-1800.webp">Bedroom with double and single beds</a>
+          <a href="img/property5/web-5-1800.webp">Bedroom</a>
+          <a href="img/property5/web-6-1800.webp">Kitchen</a>
+          <a href="img/property5/web-7-1800.webp">Bathroom</a>
+          <a href="img/property5/web-8-1800.webp">Dining area</a>
+          <a href="img/property5/web-9-1800.webp">Living and dining area</a>
+          <a href="img/property5/web-10-1800.webp">Bedroom with double and single beds</a>
+          <a href="img/property5/web-11-1800.webp">Bedroom</a>
+          <a href="img/property5/web-12-1800.webp">Kitchen</a>
+          <a href="img/property5/web-13-1800.webp">Kitchen</a>
+          <a href="img/property5/web-14-1800.webp">Dining table</a>
+          <a href="img/property5/web-15-1800.webp">Bathroom</a>
+          <a href="img/property5/web-16-1800.webp">Hallway</a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stay-top">
+        <div>
+          <a class="where" href="/clapham-junction"><svg class="icon icon-18" aria-hidden="true"><use href="icons/material/sprite.svg#location_on"></use></svg>Clapham Junction, London, SW11</a>
+          <h1 id="bd-title" class="long">Junction House<span class="vh">: </span> <small>Luxe Two Bedroom Apartment</small></h1>
+        </div>
+        <div class="facts">
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><strong>2</strong>Bedrooms</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><strong>1</strong>Bathroom</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#king_bed"></use></svg><strong>5</strong>Beds</div>
+          <div><svg class="icon icon-28" aria-hidden="true"><use href="icons/material/sprite.svg#group"></use></svg><strong><span class="vh">Sleeps </span>7</strong><span aria-hidden="true">Sleeps</span></div>
+        </div>
+      </div>
+      <nav class="jump" aria-label="On this page">
+        <a href="#about">About</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#policies">Stay Policies</a>
+        <a href="#location">Location</a>
+      </nav>
+
+      <div class="stay-cols">
+        <div>
+        <section class="apt-section" id="about">
+          <h2>About this property</h2>
+          <div class="fold about-fold" id="about-wrap">
+            <div class="about-body">
+              Welcome to Junction House, a beautifully renovated two-bedroom apartment just a 2 to 4 minute walk from Clapham Junction station. With space for up to 7 guests, it suits families, groups, contractors and longer stays.
+                <br><br>
+                The first bedroom has a double and a single bed, the second has a double, and two sofa beds in the living room give you room for more. The fully equipped kitchen has an oven, induction hob, dishwasher, and fridge freezer, so cooking at home is easy.
+                <br><br>
+                Direct trains run from Clapham Junction to Victoria and Waterloo, and buses towards Chelsea and Battersea stop nearby. Cafes, restaurants and bars are close by too.
+                <br><br>
+                Please note: the apartment is on the first floor, up one flight of stairs, with a few more steps inside. There is no lift.
+            </div>
+          </div>
+          <button class="link text-link" id="about-toggle" type="button" aria-controls="about-wrap" hidden>Read more</button>
+        </section>
+
+        <section class="apt-section" id="amenities">
+          <h2>Amenities</h2>
+          <div class="fold amen-fold" id="amen-wrap">
+              <div class="amen-group">
+                <h3>Bathroom</h3>
+                <ul class="amen-list">
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#bathtub"></use></svg><span>Bath</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#self_care"></use></svg><span>Hair Dryer</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#water_heater"></use></svg><span>Hot Water</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#soap"></use></svg><span>Towels and toiletries</span></li>
+                </ul>
+              </div>
+              <div class="amen-group">
+                <h3>Kitchen</h3>
+                <ul class="amen-list">
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#countertops"></use></svg><span>Kitchen</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#oven_gen"></use></svg><span>Oven</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#cooking"></use></svg><span>Induction hob</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#microwave"></use></svg><span>Microwave</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#kitchen"></use></svg><span>Fridge</span></li>
+                  <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#ac_unit"></use></svg><span>Freezer</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#dishwasher"></use></svg><span>Dishwasher</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#skillet"></use></svg><span>Cooking basics</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#flatware"></use></svg><span>Dishes and cutlery</span></li>
+                </ul>
+              </div>
+              <div class="amen-group is-more">
+                <h3>Bedroom and laundry</h3>
+                <ul class="amen-list">
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#bed"></use></svg><span>Bed Linen</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#local_laundry_service"></use></svg><span>Washing Machine</span></li>
+                </ul>
+              </div>
+              <div class="amen-group is-more">
+                <h3>Entertainment and work</h3>
+                <ul class="amen-list">
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#wifi"></use></svg><span>Wi-Fi</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#tv"></use></svg><span>TV</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#desk"></use></svg><span>Dedicated workspace</span></li>
+                </ul>
+              </div>
+              <div class="amen-group is-more">
+                <h3>Safety</h3>
+                <ul class="amen-list">
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#detector_smoke"></use></svg><span>Smoke alarm</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#detector_co"></use></svg><span>Carbon monoxide alarm</span></li>
+                </ul>
+              </div>
+              <div class="amen-group is-more">
+                <h3>Parking</h3>
+                <ul class="amen-list">
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#local_parking"></use></svg><span>Parking on request</span></li>
+                </ul>
+              </div>
+              <div class="amen-group is-more">
+                <h3>Your stay</h3>
+                <ul class="amen-list">
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#key"></use></svg><span>Self check-in</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#pets"></use></svg><span>Pets on request</span></li>
+                  <li class="is-more"><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg><span>Long-term stays allowed</span></li>
+                </ul>
+              </div>
+          </div>
+          <button class="link text-link" id="amen-toggle" type="button" aria-controls="amen-wrap" hidden>View all</button>
+        </section>
+
+        <section class="apt-section" id="listings">
+          <h2>See this apartment on</h2>
+          <a class="listing-link" href="https://www.airbnb.co.uk/rooms/1632557954641915359" target="_blank" rel="noopener"><img src="logos/booking-sites/airbnb-button.png" alt="See Junction House on Airbnb" width="160" height="32" style="width:160px;height:auto" loading="lazy"></a>
+        </section>
+
+        <section class="apt-section" id="policies">
+          <h2>Stay Policies</h2>
+          <div class="policies">
+            <div>
+              <h3><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#schedule"></use></svg>Check-in &amp; Check-out</h3>
+              <ul>
+                <li><span>Check-in time</span>4:00 PM</li>
+                <li><span>Check-out time</span>10:00 AM</li>
+              </ul>
+            </div>
+            <div>
+              <h3><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#rule"></use></svg>House Rules</h3>
+              <ul>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#smoke_free"></use></svg>No smoking</li>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#pets"></use></svg>Pets on request</li>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#music_off"></use></svg>No parties or events</li>
+                <li><svg class="icon icon-22" aria-hidden="true"><use href="icons/material/sprite.svg#payments"></use></svg>Security deposit required</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="apt-section" id="location">
+          <h2>Location</h2>
+          <iframe class="map-card" title="Map of the area" loading="lazy" allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Clapham%20Junction%20London%20SW11&output=embed"></iframe>
+          <p class="map-note">Clapham Junction, London, SW11. Exact address is shared after booking.</p>
+        </section>
+        </div>
+
+        <aside class="book-card" id="book" aria-label="Book your stay">
+          <h2 class="book-head">Book your stay</h2>
+          <form class="book-body" action="https://formspree.io/f/mvgqjpkv" method="POST">
+          <div class="f">
+          <label for="q-name">Full name</label>
+          <input id="q-name" name="name" type="text" placeholder="Jane Doe" required>
+          </div>
+          <div class="f">
+          <label for="q-email">Email</label>
+          <input id="q-email" name="email" type="email" placeholder="jane@email.com" required>
+          </div>
+          <div class="f">
+          <label for="q-phone">Phone (optional)</label>
+          <input id="q-phone" name="phone" type="tel" placeholder="+44 7XXX XXX XXX">
+          </div>
+          <div class="f f--dates">
+          <label for="q-dates">Select dates</label>
+          <span class="field-icon"><input id="q-dates" name="dates" type="text" placeholder="e.g., 14–17 Oct (3 nights)"><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#calendar_month"></use></svg></span>
+          </div>
+          <div class="f f--guests">
+          <label for="q-guests">Guests</label>
+          <span class="field-icon field-icon--select"><select id="q-guests" name="guests">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option selected>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>7</option>
+          </select><svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#keyboard_arrow_down"></use></svg></span>
+          </div>
+          <div class="f">
+          <label for="q-msg">Message</label>
+          <textarea id="q-msg" name="message" rows="3" placeholder="Tell us anything helpful…"></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="Bliss Living – Junction House enquiry">
+          <button class="solid" type="submit">Check availability</button>
+          <div class="note">This is an enquiry. We'll reply to confirm availability.</div>
+          </form>
+        </aside>
+      </div>
+    </div>
+
+    <section class="band more" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 class="big" id="more-title">Explore your next stay</h2>
+        <div class="more-two">
+          <a href="/nine-elms-modern-duplex-living">
+            <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property2/elms5/web3-840.avif 840w, img/property2/elms5/web3-1200.avif 1200w, img/property2/elms5/web3-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 780px"><img src="img/property2/elms5/web3-1200.webp" srcset="img/property2/elms5/web3-840.webp 840w, img/property2/elms5/web3-1200.webp 1200w, img/property2/elms5/web3-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 780px" width="1800" height="1200" alt="Bedroom with sofa bed" loading="lazy"></picture></span>
+            <h3>Modern Duplex Living</h3>
+            <p>Nine Elms, 2 Bedrooms, Sleeps 8</p>
+          </a>
+          <a href="/nine-elms-luxury-two-bedroom-duplex">
+            <span class="photo" data-reveal><picture><source type="image/avif" srcset="img/property2/flatk/web-1-840.avif 840w, img/property2/flatk/web-1-1200.avif 1200w, img/property2/flatk/web-1-1800.avif 1800w" sizes="(max-width: 768px) 92vw, 720px"><img src="img/property2/flatk/web-1-1200.webp" srcset="img/property2/flatk/web-1-840.webp 840w, img/property2/flatk/web-1-1200.webp 1200w, img/property2/flatk/web-1-1800.webp 1800w" sizes="(max-width: 768px) 92vw, 720px" width="1800" height="1200" alt="Living room" loading="lazy"></picture></span>
+            <h3>Luxury Two Bedroom Duplex</h3>
+            <p>Nine Elms, 2 Bedrooms, Sleeps 7</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<a class="solid book-jump" href="#book">Enquire</a>
+
+<!-- Photo viewer -->
+<div class="lb" id="bd-lb" role="dialog" aria-modal="true" aria-label="Photos" aria-hidden="true">
+  <div class="lb-stage"></div>
+  <p class="lb-count" aria-live="polite"></p>
+  <button class="lb-prev" id="lb-prev" type="button" aria-label="Previous photo"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_left"></use></svg></button>
+  <button class="lb-next" id="lb-next" type="button" aria-label="Next photo"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#chevron_right"></use></svg></button>
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close photos"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
+</div>
+
+<div id="wa-widget" aria-live="polite">
+  <a id="wa-fab" href="https://wa.me/447365208676?text=Hi%20Bliss%20Living!%20I%20have%20a%20question." target="_blank" rel="noopener" aria-label="WhatsApp chat">
+    <svg viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.71c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.68 4.14.65.28 1.15.45 1.54.59.65.21 1.25.18 1.72.11.52-.08 1.6-.65 1.82-1.29.22-.64.22-1.18.16-1.29-.07-.11-.23-.18-.5-.32zM16.02 3.2c-6.99 0-12.66 5.67-12.66 12.66 0 2.23.59 4.32 1.62 6.12L3 29l7.19-1.89c1.72.94 3.69 1.47 5.83 1.47 6.99 0 12.66-5.67 12.66-12.66S23.01 3.2 16.02 3.2zm0 22.88c-1.95 0-3.76-.57-5.29-1.55l-.38-.24-4.28 1.12 1.15-4.17-.25-.43a9.98 9.98 0 0 1-1.49-5.25c0-5.53 4.5-10.02 10.02-10.02s10.02 4.5 10.02 10.02-4.5 10.02-10.02 10.02z"/></svg>
+  </a>
+  <div id="wa-card" role="dialog" aria-label="WhatsApp quick chat">
+    <button id="wa-close" aria-label="Dismiss"><svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#close"></use></svg></button>
+    <div class="wa-row">
+      <div class="wa-icon">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.2 13.6c-.2-.1-1.1-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.6.7c-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.5l.4-.4c.1-.1.1-.3.2-.4s0-.3-.1-.5-.5-1.2-.7-1.7c-.2-.4-.4-.3-.6-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.7-.8 1.8s.8 2.1.9 2.2c.1.1 1.5 2.3 3.7 3.3.5.2.9.4 1.2.5.5.2 1 .1 1.3.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3zM12 2C6.5 2 2 6.3 2 11.6c0 2 .6 3.9 1.6 5.4L2 22l5.1-1.3c1.5.8 3.2 1.2 4.9 1.2 5.5 0 10-4.3 10-9.6S17.5 2 12 2z"/></svg>
+      </div>
+      <div class="wa-text">
+        <div class="wa-title">Have a question?<svg class="icon icon-20" aria-hidden="true"><use href="icons/material/sprite.svg#waving_hand"></use></svg></div>
+        <a class="wa-cta" href="https://wa.me/447365208676?text=Hi%20Bliss%20Living%2C%20I%27d%20like%20to%20enquire..." target="_blank" rel="noopener">Start a conversation on <span class="keep">WhatsApp<svg class="icon icon-16" aria-hidden="true"><use href="icons/material/sprite.svg#open_in_new"></use></svg></span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="label">Stay Updated</p>
+        <h2>Newsletter</h2>
+        <p>Subscribe for exclusive deals and local tips from Bliss Living.</p>
+        <form class="news" id="newsletterForm" action="https://formspree.io/f/mvgqjpkv" method="POST" novalidate>
+      <input type="text" id="nl-firstName" aria-label="First Name" name="firstName" placeholder="First Name" required />
+        <input type="text" id="nl-surname" aria-label="Surname" name="surname" placeholder="Surname" required />
+      <input type="email" id="nl-email" aria-label="Email" name="email" placeholder="Enter your email address" required />
+      <button type="submit" class="outline">Sign up</button>
+      <input type="text" name="_gotcha" class="nl-hp" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_subject" value="New Newsletter Signup – Bliss Living" />
+      <p>By clicking Sign Up you agree to our <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="nl-status" id="nlStatus" aria-live="polite"></p>
+    </form>
+      </div>
+      <div>
+        <h3>Bliss Living</h3>
+        <ul>
+          <li><a href="/maida-vale">Properties</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
+          <li><a href="/faq">FAQs</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Enquiries</h3>
+        <ul>
+          <li><a href="/book">Corporate Bookings</a></li>
+          <li><a href="/book">Group Bookings</a></li>
+          <li><a href="/book">Apart-hotels</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-end">
+      <img src="img/site/logo-footer.webp" alt="Bliss Living" class="footer-logo" width="200" loading="lazy">
+      <p>&copy; Bliss Living. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram"><img loading="lazy" src="img/site/insta.webp" alt="" width="22" height="22"></a>
+        <a href="#" aria-label="Facebook"><img loading="lazy" src="img/site/fb.webp" alt="" width="22" height="22"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
