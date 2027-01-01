@@ -1,4 +1,4 @@
-/* Homepage: benefits and reviews. */
+/* Homepage: opening light, figures, benefits and reviews. */
 (function () {
   const list = document.querySelector('.benefits'), all = document.getElementById('wayAll');
   list.classList.add('few');
@@ -27,4 +27,36 @@
   });
   window.addEventListener('pointercancel', () => { x = null; });
   show(0);
+})();
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // A soft light follows the mouse across the opening photo.
+  const hero = document.querySelector('.hero');
+  if (window.matchMedia('(hover: hover)').matches) {
+    let frame = 0;
+    hero.addEventListener('pointermove', e => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const box = hero.getBoundingClientRect();
+        hero.style.setProperty('--x', `${e.clientX - box.left}px`);
+        hero.style.setProperty('--y', `${e.clientY - box.top}px`);
+        hero.classList.add('lit');
+      });
+    });
+    hero.addEventListener('pointerleave', () => { cancelAnimationFrame(frame); hero.classList.remove('lit'); });
+  }
+
+  // The figures count up once. The real numbers are in the page, so nothing is lost without this.
+  const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    seen.unobserve(target);
+    const text = target.textContent, end = parseInt(text.replace(/\D/g, ''), 10), start = performance.now();
+    (function step(t) {
+      const p = Math.min(Math.max((t - start) / 800, 0), 1);
+      target.textContent = p < 1 ? Math.round(end * (1 - (1 - p) ** 3)).toLocaleString('en-GB') + '+' : text;
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }), { threshold: .6 });
+  document.querySelectorAll('.figures b').forEach(b => seen.observe(b));
 })();
