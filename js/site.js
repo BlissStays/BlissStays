@@ -5,7 +5,9 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const header = $('#site-header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  // Only a bar that follows the page changes colour. On touch screens it scrolls away.
+  const follows = getComputedStyle(header).position === 'fixed';
+  const onScroll = () => header.classList.toggle('scrolled', follows && window.scrollY > 40);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 

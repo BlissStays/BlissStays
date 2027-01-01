@@ -73,6 +73,11 @@ header { position: fixed; inset: 0 0 auto; z-index: 900; background: var(--cream
 .over-photo header:not(.scrolled) .btn-book { border-color: var(--cream); }
 .over-photo header:not(.scrolled) .btn-book:hover { background: var(--cream); color: var(--stone); }
 .over-photo header:not(.scrolled) .drop-panel { --icon-color: #3a3a30; }
+/* Phones and tablets: the bar stays at the top of the page. iPhone Safari can draw a following bar partway down the screen. */
+@media (hover: none) and (pointer: coarse) {
+  html { scroll-padding-top: 64px; }
+  header { position: absolute; }
+}
 
 /* Phone menu */
 .mnav-sheet { position: fixed; inset: 0; z-index: 1500; visibility: hidden; transition: visibility .35s; }
