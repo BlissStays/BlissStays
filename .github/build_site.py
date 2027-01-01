@@ -5,8 +5,12 @@ Copies the pages plus only the files those pages use, so full-size original
 photos stay in the repository without being published. Stops the deployment if
 a page uses a file that does not exist, or if the site gets too big.
 
+Style and script links get a version, such as css/site.css?v=1a2b3c4d, so a
+browser never shows a new page with an old saved style file.
+
 Usage: python3 .github/build_site.py [output folder, default _site]
 """
+import hashlib
 import re
 import shutil
 import sys
@@ -20,6 +24,7 @@ MAX_MB = 500  # GitHub Pages allows 1 GB
 ATTR = re.compile(r'\b(?:src|href|poster|data-full)\s*=\s*"([^"]*)"|\b(?:src|href|poster|data-full)\s*=\s*\'([^\']*)\'')
 SRCSET = re.compile(r'\bsrcset\s*=\s*"([^"]*)"')
 CSS_URL = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)')
+ASSET = re.compile(r'(\b(?:src|href)=")((?:css|js|lib)/[^"?#]+\.(?:css|js))"')
 META = re.compile(r'<meta[^>]+content="(https://blissliving\.uk/[^"]+\.(?:jpe?g|png|webp))"')
 
 
@@ -52,6 +57,14 @@ def find(link, page):
             if option.name in {p.name for p in option.parent.iterdir()}:
                 return option.resolve()
     raise FileNotFoundError
+
+
+def with_versions(page):
+    """The page's HTML, with a version taken from each file's contents."""
+    def stamp(m):
+        version = hashlib.sha256((ROOT / m[2]).read_bytes()).hexdigest()[:8]
+        return f'{m[1]}{m[2]}?v={version}"'
+    return ASSET.sub(stamp, page.read_text(encoding="utf-8"))
 
 
 def main():
@@ -87,7 +100,10 @@ def main():
     for source in publish:
         target = OUT / source.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+        if source.suffix == ".html":
+            target.write_text(with_versions(source), encoding="utf-8")
+        else:
+            shutil.copyfile(source, target)
     print(f"Site ready: {len(publish)} files, {size:.1f} MB")
 
 
