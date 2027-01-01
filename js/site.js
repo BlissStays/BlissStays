@@ -12,15 +12,30 @@
   onScroll();
 
   const menu = $('#mnav'), menuBtn = $('#mnavBtn'), menuClose = $('#mnavClose');
+  let opener = menuBtn;
   function setMenu(open) {
     if (menu.classList.contains('open') === open) return;
     menu.classList.toggle('open', open);
     menu.setAttribute('aria-hidden', String(!open));
     menuBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
-    (open ? menuClose : menuBtn).focus({ preventScroll: true });
+    (open ? menuClose : opener).focus({ preventScroll: true });
   }
-  menuBtn.addEventListener('click', () => setMenu(true));
+  menuBtn.addEventListener('click', () => { opener = menuBtn; setMenu(true); });
+
+  // On touch screens the bar scrolls away, so a floating button opens the same menu.
+  if (!follows) {
+    const float = document.createElement('button');
+    float.type = 'button';
+    float.className = 'mnav-float';
+    float.setAttribute('aria-label', 'Open menu');
+    float.innerHTML = '<svg class="icon icon-24" aria-hidden="true"><use href="icons/material/sprite.svg#menu"></use></svg>';
+    float.addEventListener('click', () => { opener = float; setMenu(true); });
+    header.after(float);
+    const showFloat = () => float.classList.toggle('show', window.scrollY > header.offsetHeight);
+    window.addEventListener('scroll', showFloat, { passive: true });
+    showFloat();
+  }
   [menuClose, $('.mnav-backdrop', menu), ...$$('a', menu)].forEach(el => el.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
