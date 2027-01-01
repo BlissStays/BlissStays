@@ -90,7 +90,7 @@ header { position: fixed; inset: 0 0 auto; z-index: 900; background: var(--cream
 .mnav-sheet { position: fixed; inset: 0; z-index: 1500; visibility: hidden; transition: visibility .35s; }
 .mnav-sheet.open { visibility: visible; }
 .mnav-backdrop { position: absolute; inset: 0; background: rgba(30,30,27,.5); opacity: 0; transition: opacity .35s; }
-.mnav-panel { position: absolute; inset: 0 auto 0 0; width: min(86%, 400px); display: flex; flex-direction: column; background: var(--cream); transform: translateX(-100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.mnav-panel { position: absolute; inset: 0 0 0 auto; width: min(86%, 400px); display: flex; flex-direction: column; background: var(--cream); transform: translateX(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .mnav-sheet.open .mnav-backdrop { opacity: 1; }
 .mnav-sheet.open .mnav-panel { transform: none; }
 .mnav-head { display: flex; justify-content: space-between; align-items: center; height: calc(var(--header) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) var(--gutter) 0; font-size: 25px; border-bottom: 1px solid var(--line); flex: none; }
