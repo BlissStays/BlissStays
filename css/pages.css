@@ -12,6 +12,13 @@ body:not(.over-photo) main { padding-top: var(--header); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px clamp(32px, 6vw, 100px); align-items: end; padding-block: 140px 96px; }
 .hero h1 { font-size: clamp(2.9rem, 7.3vw, 6.9rem); line-height: .99; letter-spacing: -.025em; }
 .hero h1 span { display: block; }
+/* Opening effects, inspired by reactbits.dev: words sharpen into place, the photo settles, a soft light follows the mouse, kept above the words so they stay readable. */
+.hero h1 .w { display: inline-block; animation: word .5s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 40ms) both; }
+@keyframes word { from { opacity: .15; filter: blur(14px); transform: translateY(.28em); } }
+.hero img { animation: settle .8s cubic-bezier(.2,.7,.2,1); }
+@keyframes settle { from { transform: scale(1.06); } }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; mix-blend-mode: color-dodge; transition: opacity .6s ease; background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), #8a7a58, #000 100%); -webkit-mask-image: linear-gradient(#000 26%, transparent 52%); mask-image: linear-gradient(#000 26%, transparent 52%); }
+.hero.lit::before { opacity: .8; }
 .hero p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; margin-bottom: 26px; max-width: 26em; }
 .hero .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .hero .text-link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -30,6 +37,13 @@ body:not(.over-photo) main { padding-top: var(--header); }
 .place:nth-child(3) .photo, .place:nth-child(4) .photo { height: clamp(340px, 36vw, 500px); }
 .place:nth-child(5) { grid-column: 1 / 8; }
 .place:nth-child(6) { grid-column: 8 / 13; }
+.place:nth-child(6) img { object-position: 68% 50%; }
+/* A band of light crosses a location photo when the mouse moves onto it. */
+@media (hover: hover) {
+  .place .photo { position: relative; }
+  .place .photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255,250,235,.55) 50%, transparent 62%); transform: translateX(-100%); }
+  .place:hover .photo::after { transform: translateX(100%); transition: transform .75s ease; }
+}
 .place-name { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; }
 .place-name h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
 .place-name span { color: var(--warm); white-space: nowrap; }
